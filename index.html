@@ -75,7 +75,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 /* hero */
 #hero{height:100svh;position:relative;overflow:hidden;--cx:68%;--cy:50%;--lh:min(58svh,44vw,560px);--cr:calc(var(--lh)*.505);--rx:150vmax;--meo:-43%}
 .stage{position:absolute;inset:0;perspective:1100px;perspective-origin:var(--cx) var(--cy)}
-.portal{position:absolute;inset:-1px;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
+.portal{position:absolute;inset:-1px;--pi:1;--bf:0;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--bf)*80%),rgba(0,0,0,.35) calc(100% - var(--bf)*30%),transparent calc(100% - var(--bf)*6%));mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--bf)*80%),rgba(0,0,0,.35) calc(100% - var(--bf)*30%),transparent calc(100% - var(--bf)*6%));--po:0;clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
 .portal .par{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-18px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-4deg));transform-style:preserve-3d}
 #heroArt .bg{left:calc(var(--cx) - 50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 .name{position:absolute;z-index:3;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none;transform-style:preserve-3d;height:var(--lh);aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
@@ -529,6 +529,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.3)
+  .fromTo('.portal',{'--bf':0},{'--bf':1,duration:.4,ease:'none',immediateRender:false},.3)
   .fromTo('.hdim',{opacity:0},{opacity:.3,duration:.3,ease:'none',immediateRender:false},.45);
 
  /* manifesto words light up */
