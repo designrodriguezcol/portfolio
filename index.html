@@ -51,7 +51,8 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;disp
 .art .l2{transform:translateZ(60px) scale(.94)}
 .art picture{position:absolute;inset:0;transform-origin:50% 45%}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-#heroArt{background:#2a0f06}
+#heroArt{}
+.portal{background:#2a0f06}
 .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(11,7,8,.62) 0,rgba(11,7,8,.5) 18%,rgba(11,7,8,.15) 40%,rgba(11,7,8,0) 60%)}
 .art .l3{transform:translateZ(130px) scale(.86)}
 /* hero */
@@ -104,7 +105,8 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;disp
 /* stele mask */
 #stele{height:100svh;position:relative;overflow:hidden}
 #stele .mask{position:absolute;inset:0;--m:1;clip-path:inset(calc(var(--m)*18%) calc(var(--m)*36%) calc(var(--m)*8%) calc(var(--m)*36%) round calc(var(--m)*50vw) calc(var(--m)*50vw) 0 0);will-change:clip-path;perspective:1100px}
-#stele .mask .art{transform-style:preserve-3d;background:#120509}
+#stele .mask .art{transform-style:preserve-3d}
+#stele .mask{background:#120509}
 #stele .fade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(11,7,8,.9) 0,rgba(11,7,8,.55) 22%,rgba(11,7,8,0) 45%);opacity:0}
 #stele .mask picture{transform-origin:50% 50%}
 #stele .mask picture img{object-position:50% 55%}
@@ -460,7 +462,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=240%',scrub:1.2,pin:true}})
   .fromTo('#stele .mask',{'--m':1},{'--m':0,duration:.75,ease:'power2.inOut'},0)
   .fromTo('#stele .mask .art',{scale:1.35},{scale:1,duration:.8,ease:'power1.out'},0)
-  .fromTo('#steleArt picture',{z:-120},{z:60,duration:1,ease:'none'},0)
+  .fromTo('#steleArt picture',{z:0},{z:90,duration:1,ease:'none'},0)
   .fromTo('#stele .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
   .fromTo('#stele .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
   .fromTo('#stele .fade',{opacity:0},{opacity:1,duration:.2},.65)
