@@ -103,7 +103,8 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .hero-meta small{color:var(--dim);font-size:14px}
 /* manifesto */
 #about{position:relative;z-index:6;margin-top:-18svh;padding-top:0}
-.hfade{position:absolute;left:0;right:0;bottom:-2px;height:38svh;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 40%,var(--bg) 88%);opacity:0}
+.hfade{position:absolute;left:0;right:0;bottom:-2px;height:75svh;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,0.02) 12%,rgba(11,7,8,0.07) 24%,rgba(11,7,8,0.15) 36%,rgba(11,7,8,0.27) 48%,rgba(11,7,8,0.43) 60%,rgba(11,7,8,0.6) 70%,rgba(11,7,8,0.77) 80%,rgba(11,7,8,0.92) 90%,rgba(11,7,8,1) 100%);opacity:0}
+.hdim{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--bg);opacity:0}
 #about .say,#about h2{text-shadow:0 2px 28px rgba(11,7,8,.9),0 0 2px rgba(11,7,8,.6)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,5vw,80px)}
 #about h2{font-size:clamp(20px,2vw,24px);font-family:Archivo,sans-serif;font-weight:700;text-transform:none;color:var(--red)}
@@ -234,6 +235,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
    <svg class="lgsvg lg lg-s" viewBox="0 0 377.62 448.91" aria-hidden="true"><use href="#jg-sig"/></svg>
   </div>
  </div>
+ <div class="hdim" aria-hidden="true"></div>
  <div class="hfade" aria-hidden="true"></div>
  <div class="hero-meta">
   <p>Javier E. Rodríguez. Diseñador, ilustrador y artista 3D en Bogotá, creando para marcas locales e internacionales.</p>
@@ -526,7 +528,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
-  .fromTo('.hfade',{opacity:0},{opacity:1,duration:.35,ease:'none',immediateRender:false},.35);
+  .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.3)
+  .fromTo('.hdim',{opacity:0},{opacity:.3,duration:.3,ease:'none',immediateRender:false},.45);
 
  /* manifesto words light up */
  gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:'top 80%',end:'bottom 45%',scrub:true}});
