@@ -19,6 +19,8 @@
    COLOUR obsidian #0b0708 ground, bone #efe6dc ink, crimson #e0122b accent, oxblood #5a0712 support
    TYPE Anton display + Archivo text
    LAYOUT pinned full-screen scenes: hero portal, manifesto, horizontal gallery, stele mask, services, contact; phones stack */
+@property --nw{syntax:'<number>';inherits:false;initial-value:0}
+@property --pk{syntax:'<number>';inherits:false;initial-value:0}
 :root{color-scheme:dark;--bg:#0b0708;--ink:#efe6dc;--dim:#a89a8f;--red:#e0122b;--ox:#5a0712;--line:rgba(239,230,220,.14);--mx:0;--my:0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -30,8 +32,8 @@ h1,h2,h3,.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:40
 .wrap{max-width:1240px;margin:0 auto}
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);mix-blend-mode:difference}
-nav .logo{display:inline-flex;align-items:center;text-decoration:none;padding:4px 0;clip-path:inset(0 100% 0 0);transform:translateY(-8px);visibility:hidden;transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s}
-nav .logo.on{clip-path:inset(-10% -4% -10% 0);transform:none;visibility:visible;transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s}
+nav .logo{display:inline-flex;align-items:center;text-decoration:none;padding:4px 0;--nw:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--nw)*130% - 30%),transparent calc(var(--nw)*130%));mask-image:linear-gradient(90deg,#000 calc(var(--nw)*130% - 30%),transparent calc(var(--nw)*130%));transform:translateY(-8px);visibility:hidden;transition:--nw .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s}
+nav .logo.on{--nw:1;transform:none;visibility:visible;transition:--nw 1.3s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s}
 nav .logo svg{height:52px;width:auto;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 nav .logo:hover svg{transform:scale(1.05)}
 @media(max-width:600px){nav .logo svg{height:40px}}
@@ -41,7 +43,7 @@ nav .logo:hover svg{transform:scale(1.05)}
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;display:inline-block}
 /* loader */
-#load{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:end start;padding:max(5vw,16px);clip-path:inset(0 0 0 0)}
+#load{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:end start;padding:max(5vw,16px);--lu:0;-webkit-mask-image:linear-gradient(0deg,transparent calc(var(--lu)*125% - 25%),#000 calc(var(--lu)*125%));mask-image:linear-gradient(0deg,transparent calc(var(--lu)*125% - 25%),#000 calc(var(--lu)*125%))}
 #load{place-items:center;color:var(--bg)}
 #load .lm{height:min(46vh,360px);width:auto;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
 #load b{position:absolute;left:max(5vw,16px);bottom:max(4vw,16px);font-family:Anton,Impact,sans-serif;font-size:clamp(48px,9vw,120px);line-height:.8;font-weight:400}
@@ -118,6 +120,8 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .frame{aspect-ratio:4/5;perspective:900px;position:relative}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card .art .l1{border-radius:6px}
+.frame{--rv:0}
+.card .art>svg,.card .art>img{-webkit-mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%))}
 .card .art .l2,.card .art .l3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art .l2{transform:translateZ(70px) scale(.92)}
 .card:hover .art .l3{transform:translateZ(160px) scale(.82)}
@@ -145,8 +149,8 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .svc li h3{font-size:clamp(36px,6vw,92px);transition:color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .svc li p{margin:0;color:var(--dim);max-width:44ch}
 .svc li:hover h3{color:var(--red);transform:translateX(18px)}
-#peek{position:fixed;left:0;top:0;width:260px;height:320px;pointer-events:none;z-index:40;clip-path:inset(50% 50% 50% 50%);transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
-#peek.on{clip-path:inset(0 0 0 0)}
+#peek{position:fixed;left:0;top:0;width:260px;height:320px;pointer-events:none;z-index:40;--pk:0;-webkit-mask-image:radial-gradient(closest-corner circle at 50% 50%,#000 calc(var(--pk)*125% - 25%),transparent calc(var(--pk)*125%));mask-image:radial-gradient(closest-corner circle at 50% 50%,#000 calc(var(--pk)*125% - 25%),transparent calc(var(--pk)*125%));transition:--pk .55s cubic-bezier(.2,.7,.2,1)}
+#peek.on{--pk:1}
 @media(hover:none){#peek{display:none}}
 .svc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .svc-head h2{font-size:clamp(56px,10vw,150px)}
@@ -478,7 +482,7 @@ function intro(){
   .to('#load .lm',{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},0)
   .to('#load .lm',{fillOpacity:1,duration:.4},'-=.2')
   .to('#load .lm',{scale:.9,duration:.3,ease:'power2.in'})
-  .to(load,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'})
+  .fromTo(load,{'--lu':0},{'--lu':1,duration:1.15,ease:'power3.inOut'})
   .fromTo('.name',{'--in':1,'--ia':0},{'--in':0,'--ia':1,duration:1.6,ease:'expo.out'},'-=.6')
   .fromTo('.portal',{'--pi':0},{'--pi':1,duration:1.6,ease:'expo.out'},'<')
   .fromTo('.me',{'--rv':1},{'--rv':0,duration:1.5,ease:'expo.out'},'<+.15')
@@ -515,12 +519,12 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const dist=()=>track.scrollWidth-innerWidth;
   const h=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#works',start:'top top',end:()=>'+='+dist(),scrub:1,pin:true,invalidateOnRefresh:true}});
   track.querySelectorAll('.card').forEach(c=>{
-   gsap.fromTo(c.querySelector('.frame'),{clipPath:'inset(100% -40% -40% -40%)'},{clipPath:'inset(-40% -40% -40% -40%)',ease:'none',scrollTrigger:{trigger:c,containerAnimation:h,start:'left 100%',end:'left 55%',scrub:true}});
+   gsap.fromTo(c.querySelector('.frame'),{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:h,start:'left 100%',end:'left 55%',scrub:true}});
    gsap.fromTo(c.querySelector('.art'),{scale:1.4,rotate:-4},{scale:1,rotate:0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:h,start:'left 100%',end:'right 0%',scrub:true}});
   });
  });
  mm.add('(max-width:760px)',()=>{
-  document.querySelectorAll('.card .frame').forEach(t=>gsap.fromTo(t,{clipPath:'inset(30% 10% 30% 10%)'},{clipPath:'inset(-40% -40% -40% -40%)',ease:'none',scrollTrigger:{trigger:t,start:'top 95%',end:'top 40%',scrub:true}}));
+  document.querySelectorAll('.card .frame').forEach(t=>gsap.fromTo(t,{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:t,start:'top 95%',end:'top 40%',scrub:true}}));
  });
 
  /* stele: arched mask grows to full screen, title splits */
