@@ -66,8 +66,6 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 #heroArt .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hbg video{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;transform:translate3d(calc(var(--mx)*12px),calc(var(--my)*12px),0)}
-@keyframes ember{0%{filter:hue-rotate(0deg) saturate(1)}100%{filter:hue-rotate(24deg) saturate(1.08)}}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hbg video{animation:ember 18s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:filter}}
 .hblur{position:absolute;inset:0;--px:50%;--py:45%;--lr:0px;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1));mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1))}
 .hbg::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 56% at 50% 48%,rgba(11,7,8,.22) 0,rgba(11,7,8,.38) 40%,rgba(11,7,8,.72) 70%,rgba(11,7,8,.94) 88%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,0) 20%),linear-gradient(180deg,rgba(11,7,8,.7) 0,rgba(11,7,8,0) 16%)}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
@@ -504,6 +502,29 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
    }
    requestAnimationFrame(lens)};
   lens();
+ }
+}
+/* hero video: slow red→orange tint plus highlight flashes on a 4/4 beat (96 bpm) */
+{
+ const vid=document.getElementById('heroVid'),hero=document.getElementById('hero');
+ const BPM=96,STEP=60/BPM/4,DECAY=.17;
+ // one bar in sixteenths: kick on 1, snare-ish on 3, light hats on some off-beats
+ const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
+ let on=true;
+ const vio2=new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting));vio2.observe(hero);
+ if(fineP&&!reduce){
+  const t0=performance.now();let lastF='';
+  const tick=now=>{
+   if(on){
+    const t=(now-t0)/1000,idx=Math.floor(t/STEP);
+    let f=0;
+    for(let k=0;k<16;k++){const i=idx-k;if(i<0)break;const w=BAR[((i%16)+16)%16];if(w){const bar=Math.floor(i/16),acc=(i%16===0&&bar%4===0)?1.4:1;f=w*acc*Math.exp(-(t-i*STEP)/DECAY);break}}
+    const hue=12-12*Math.cos(t*2*Math.PI/36);
+    const flt=`hue-rotate(${hue.toFixed(1)}deg) saturate(${(1+hue/300+f*.18).toFixed(3)}) brightness(${(1+f*.42).toFixed(3)}) contrast(${(1+f*.26).toFixed(3)})`;
+    if(flt!==lastF){lastF=flt;vid.style.filter=flt}
+   }
+   requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
  }
 }
 /* services hover preview with mask */
