@@ -66,6 +66,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 #heroArt .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hbg video{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;transform:translate3d(calc(var(--mx)*12px),calc(var(--my)*12px),0)}
+.wave{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hblur{position:absolute;inset:0;--px:50%;--py:45%;--lr:0px;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1));mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1))}
 .hbg{--hit:0}
 .hbg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--hit)*.4);background:radial-gradient(ellipse 78% 56% at 50% 48%,rgba(11,7,8,.22) 0,rgba(11,7,8,.38) 40%,rgba(11,7,8,.72) 70%,rgba(11,7,8,.94) 88%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,0) 20%),linear-gradient(180deg,rgba(11,7,8,.7) 0,rgba(11,7,8,0) 16%)}
@@ -229,6 +230,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp"></video><div class="hblur" id="hblur"></div></div>
  <div class="stage">
   <div class="portal"><div class="par"><div class="art" id="heroArt"><picture class="bg"><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
+  <canvas class="wave" id="wave" aria-hidden="true"></canvas>
   <div class="me-glow" aria-hidden="true"></div>
   <picture class="me"><source type="image/webp" srcset="img/javi-sm.webp?v=2 900w, img/javi-lg.webp?v=2 1600w" sizes="(max-width:760px) 150vw, 66vw"><img src="img/javi-sm.png?v=2" width="900" height="626" alt="Javier E. Rodríguez, Javigraphero, sentado en su moto" fetchpriority="high"></picture>
   <div class="name">
@@ -505,24 +507,66 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
   lens();
  }
 }
-/* hero video: slow red→orange tint plus highlight flashes on a 4/4 beat (96 bpm) */
+/* hero video: slow red→orange tint plus highlight flashes on a 4/4 beat (96 bpm),
+   and a circular sound ring around the mask driven by the same clock */
 {
  const vid=document.getElementById('heroVid'),hero=document.getElementById('hero'),hbgEl=document.querySelector('.hbg');
+ const portal=document.querySelector('.portal'),cv=document.getElementById('wave'),g=cv.getContext('2d');
  const BPM=96,STEP=60/BPM/4,DECAY=.2;
- // one bar in sixteenths: kick on 1, snare-ish on 3, light hats on some off-beats
  const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
- let on=true;
+ const N=168,rings=[];
+ let on=true,dpr=1,lastHit=-1;
  const vio2=new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting));vio2.observe(hero);
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(hero.clientWidth*dpr);cv.height=Math.round(hero.clientHeight*dpr)};
+ size();addEventListener('resize',size);
+ const mix=(k)=>[Math.round(232+23*k),Math.round(22+84*k),Math.round(48-22*k)]; // crimson → ember orange
  if(fineP&&!reduce){
   const t0=performance.now();let lastF='';
   const tick=now=>{
    if(on){
     const t=(now-t0)/1000,idx=Math.floor(t/STEP);
-    let f=0;
-    for(let k=0;k<16;k++){const i=idx-k;if(i<0)break;const w=BAR[((i%16)+16)%16];if(w){const bar=Math.floor(i/16),acc=(i%16===0&&bar%4===0)?1.4:1;f=w*acc*Math.exp(-(t-i*STEP)/DECAY);break}}
+    let f=0,hitI=-1,hitW=0;
+    for(let k=0;k<16;k++){const i=idx-k;if(i<0)break;const w=BAR[((i%16)+16)%16];if(w){const bar=Math.floor(i/16),acc=(i%16===0&&bar%4===0)?1.4:1;hitI=i;hitW=w*acc;f=hitW*Math.exp(-(t-i*STEP)/DECAY);break}}
+    if(hitI!==lastHit){lastHit=hitI;if(hitW>=.6)rings.push({t:t,s:hitW})}
     const hue=12-12*Math.cos(t*2*Math.PI/36);
     const flt=`hue-rotate(${hue.toFixed(1)}deg) saturate(${(1+hue/300+f*.3).toFixed(3)}) brightness(${(1+f*1.05).toFixed(3)}) contrast(${(1+f*.5).toFixed(3)})`;
     if(flt!==lastF){lastF=flt;vid.style.filter=flt;hbgEl.style.setProperty('--hit',Math.min(1,f).toFixed(3))}
+    /* sound ring */
+    const cs=getComputedStyle(portal),m=/circle\(([\d.]+)px at ([\d.]+)% ([\d.]+)%/.exec(cs.clipPath);
+    const po=+cs.getPropertyValue('--po')||0,pi=cs.getPropertyValue('--pi')===''?1:+cs.getPropertyValue('--pi');
+    const W=cv.width/dpr,H=cv.height/dpr;
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const alpha=Math.max(0,1-po*4)*Math.min(1,pi);
+    if(m&&alpha>0.01){
+     const R=+m[1],cx=W*m[2]/100,cy=H*m[3]/100,[r,gr,b]=mix(hue/24);
+     g.globalCompositeOperation='lighter';g.lineCap='round';
+     // radial equalizer bars
+     const amp=5+f*58;
+     for(let j=0;j<2;j++){
+      g.lineWidth=j?1.6:5;g.strokeStyle=`rgba(${r},${gr},${b},${(j?.85:.14)*alpha})`;g.beginPath();
+      for(let i=0;i<N;i++){
+       const a=i/N*Math.PI*2,n=.55+.25*Math.sin(3*a+t*1.3)+.12*Math.sin(7*a-t*2.1)+.08*Math.sin(13*a+t*3.7+f*4);
+       const r0=R+6,r1=r0+Math.max(1,amp*n);
+       const ca=Math.cos(a),sa=Math.sin(a);g.moveTo(cx+ca*r0,cy+sa*r0);g.lineTo(cx+ca*r1,cy+sa*r1);
+      }
+      g.stroke();
+     }
+     // thin waveform outline riding on the bars
+     g.lineWidth=1.2;g.strokeStyle=`rgba(255,214,222,${.55*alpha})`;g.beginPath();
+     for(let i=0;i<=N;i++){
+      const a=i/N*Math.PI*2,n=.55+.25*Math.sin(3*a+t*1.3)+.12*Math.sin(7*a-t*2.1)+.08*Math.sin(13*a+t*3.7+f*4);
+      const rr=R+6+Math.max(1,amp*n)+3;i?g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):g.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);
+     }
+     g.stroke();
+     // shockwaves on strong beats
+     for(let k=rings.length-1;k>=0;k--){
+      const age=t-rings[k].t,life=1.15;if(age>life){rings.splice(k,1);continue}
+      const p=age/life,rr=R+10+p*Math.min(W,H)*.32*rings[k].s;
+      g.lineWidth=(1-p)*4*rings[k].s+.5;g.strokeStyle=`rgba(${r},${gr},${b},${(1-p)**2*.75*alpha})`;
+      g.beginPath();g.arc(cx,cy,rr,0,Math.PI*2);g.stroke();
+     }
+     g.globalCompositeOperation='source-over';
+    }
    }
    requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
