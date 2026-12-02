@@ -457,14 +457,15 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  });
 
  /* stele: arched mask grows to full screen, title splits */
- gsap.timeline({scrollTrigger:{trigger:'#stele',start:'top top',end:'+=150%',scrub:1,pin:true}})
-  .fromTo('#stele .mask',{'--m':1},{'--m':0,ease:'power1.inOut',immediateRender:false},0)
-  .fromTo('#stele .mask .art',{scale:1.35},{scale:1,ease:'none',immediateRender:false},0)
-  .fromTo('#steleArt picture',{z:-120},{z:60,ease:'none',immediateRender:false},0)
-  .to('#stele .t h2:first-child',{xPercent:-60,opacity:0,ease:'power1.in'},0)
-  .to('#stele .t h2:last-child',{xPercent:60,opacity:0,ease:'power1.in'},0)
-  .to('#stele .fade',{opacity:1},.45)
-  .to('#stele .info',{opacity:1,y:-10},.55);
+ gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=240%',scrub:1.2,pin:true}})
+  .fromTo('#stele .mask',{'--m':1},{'--m':0,duration:.75,ease:'power2.inOut'},0)
+  .fromTo('#stele .mask .art',{scale:1.35},{scale:1,duration:.8,ease:'power1.out'},0)
+  .fromTo('#steleArt picture',{z:-120},{z:60,duration:1,ease:'none'},0)
+  .fromTo('#stele .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
+  .fromTo('#stele .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
+  .fromTo('#stele .fade',{opacity:0},{opacity:1,duration:.2},.65)
+  .fromTo('#stele .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},.75)
+  .to({},{duration:.05},.95);
 
  gsap.from('.svc li',{y:80,opacity:0,rotateX:-50,transformPerspective:800,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
  gsap.to('#talk',{backgroundPosition:'0% 0',ease:'none',scrollTrigger:{trigger:'#contact',start:'top 75%',end:'top 15%',scrub:true}});
