@@ -531,6 +531,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const BPM=96,STEP=60/BPM/4,DECAY=.2,N=168;
  const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
  const rings=[],vals=new Float32Array(N);
+ const TS=360,trR=new Float32Array(TS),trT=new Float32Array(TS).fill(-9),REV=.6;let head=0,prevT=0,td=null;
  let on=true,dpr=1,lastHit=-1;
  /* music */
  const VOL=.85,FADE_OUT=4.5,FADE_IN=3;let looping=false;
@@ -540,7 +541,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
    if(!actx){
     const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
     const src=actx.createMediaElementSource(song);an=actx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.35;an.minDecibels=-85;an.maxDecibels=-8;
-    gain=actx.createGain();gain.gain.value=0;src.connect(an);an.connect(gain);gain.connect(actx.destination);data=new Uint8Array(an.frequencyBinCount);
+    gain=actx.createGain();gain.gain.value=0;src.connect(an);an.connect(gain);gain.connect(actx.destination);data=new Uint8Array(an.frequencyBinCount);td=new Uint8Array(an.fftSize);
    }
    if(actx.state==='suspended')await actx.resume();
    if(!playing){song.preload='auto';await song.play();playing=true;fadeTo(VOL,1.2)}
@@ -567,7 +568,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
   const tick=now=>{
    if(on){
     const t=(now-t0)/1000;let f=0,hi=0;
-    let live=false;
+    let live=false,lv=1;
     if(playing&&an){an.getByteFrequencyData(data);let sum=0;for(let i=0;i<64;i++)sum+=data[i];deaf=sum?0:deaf+1;live=deaf<90}
     if(live){
      const hz=actx.sampleRate/an.fftSize;
@@ -576,7 +577,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
      const thr=Math.max(.018,fluxAvg*2.4);
      if(flux>thr&&t-lastOn>.3){const r=flux/(fluxAvg+.004);onS=Math.min(1.4,.45+r*.09);lastOn=t;if(onS>.85)rings.push({t:t,s:Math.min(1.3,onS)})}
      fluxAvg=fluxAvg*.92+flux*.08;
-     const lvl=Math.min(1,gain.gain.value/VOL);
+     const lvl=Math.min(1,gain.gain.value/VOL);lv=lvl;
      f=Math.max(onS*Math.exp(-(t-lastOn)/DECAY),hi*.06)*lvl;hi*=lvl;
      for(let i=0;i<N;i++){const k=i<N/2?i:N-1-i,fr=60*Math.pow(200,k/(N/2)),v=data[Math.min(data.length-1,Math.round(fr/hz))]/255;sm[i]=sm[i]*.55+v*.45;vals[i]=sm[i]*sm[i]*1.5*lvl}
     }else{
@@ -598,13 +599,33 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
      const R=+m[1],cx=W*m[2]/100,cy=H*m[3]/100,[r,gr,b]=mix(hue/24),r0=R+6;
      g.globalCompositeOperation='lighter';g.lineCap='round';
      for(let j=0;j<2;j++){
-      g.lineWidth=j?1.6:5;g.strokeStyle=`rgba(${r},${gr},${b},${(j?.85:.14)*alpha})`;g.beginPath();
+      g.lineWidth=j?1.4:5;g.strokeStyle=`rgba(${r},${gr},${b},${(j?.5:.08)*alpha})`;g.beginPath();
       for(let i=0;i<N;i++){const a=i/N*Math.PI*2,r1=r0+Math.max(1.5,4+vals[i]*62),ca=Math.cos(a),sa=Math.sin(a);g.moveTo(cx+ca*r0,cy+sa*r0);g.lineTo(cx+ca*r1,cy+sa*r1)}
       g.stroke();
      }
-     g.lineWidth=1.2;g.strokeStyle=`rgba(255,214,222,${(.4+hi*.6)*alpha})`;g.beginPath();
-     for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,rr=r0+Math.max(1.5,4+vals[i%N]*62)+3;i?g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):g.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
-     g.stroke();
+     /* oscilloscope trace: a bright head sweeps around and draws the wave, the trail fades behind it */
+     if(live&&td)an.getByteTimeDomainData(td);
+     const steps=Math.max(1,Math.round(((t-prevT)/REV)*TS));prevT=t;
+     for(let k=0;k<steps&&k<TS;k++){
+      head=(head+1)%TS;const a=head/TS*Math.PI*2;let d;
+      if(live&&td){const j=Math.floor((k/steps)*(td.length-1));d=(td[j]-128)/128*(26+lv*30)*lv}
+      else d=(Math.sin(a*9+t*21)*.55+Math.sin(a*23-t*33)*.3+Math.sin(a*41+t*47)*.15)*(4+f*30);
+      trR[head]=r0+30+d;trT[head]=t;
+     }
+     g.lineJoin='round';
+     for(let pass=0;pass<2;pass++){
+      g.lineWidth=pass?1.8:7;
+      for(let k=1;k<TS*.92;k++){
+       const i=(head-k+TS)%TS,i2=(i+1)%TS,age=t-trT[i];if(age>REV*.95||trT[i2]<0)continue;
+       const fa=(1-k/(TS*.92))**1.6;
+       const a1=i/TS*Math.PI*2,a2=i2/TS*Math.PI*2;
+       g.strokeStyle=pass?`rgba(255,${Math.round(200+40*fa)},${Math.round(205+30*fa)},${(.95*fa)*alpha})`:`rgba(${r},${gr},${b},${(.28*fa)*alpha})`;
+       g.beginPath();g.moveTo(cx+Math.cos(a1)*trR[i],cy+Math.sin(a1)*trR[i]);g.lineTo(cx+Math.cos(a2)*trR[i2],cy+Math.sin(a2)*trR[i2]);g.stroke();
+      }
+     }
+     {const ah=head/TS*Math.PI*2,hx=cx+Math.cos(ah)*trR[head],hy=cy+Math.sin(ah)*trR[head];
+      const rg=g.createRadialGradient(hx,hy,0,hx,hy,14);rg.addColorStop(0,`rgba(255,240,240,${alpha})`);rg.addColorStop(.35,`rgba(${r},${gr},${b},${.6*alpha})`);rg.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=rg;g.beginPath();g.arc(hx,hy,14,0,Math.PI*2);g.fill()}
      for(let k=rings.length-1;k>=0;k--){
       const age=t-rings[k].t,life=1.15;if(age>life||age<0){rings.splice(k,1);continue}
       const p=age/life,rr=R+10+p*Math.min(W,H)*.32*rings[k].s;
