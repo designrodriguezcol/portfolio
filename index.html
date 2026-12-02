@@ -62,7 +62,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .art picture{position:absolute;inset:0;transform-origin:50% 45%}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #heroArt{}
-.portal{background:#2a0f06}
+.portal{background:var(--bg)}
 .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--cx) calc(var(--cy) + 3%),rgba(11,7,8,.62) 0,rgba(11,7,8,.5) 18%,rgba(11,7,8,.15) 40%,rgba(11,7,8,0) 60%)}
 .art .l3{transform:translateZ(130px) scale(.86)}
 /* hero */
@@ -70,7 +70,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .stage{position:absolute;inset:0;perspective:1100px;perspective-origin:var(--cx) var(--cy)}
 .portal{position:absolute;inset:0;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
 .portal .par{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-18px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-4deg));transform-style:preserve-3d}
-#heroArt picture{left:calc(var(--cx) - 50%);right:calc(50% - var(--cx))}
+#heroArt picture{left:calc(var(--cx) - 50%);right:calc(50% - var(--cx));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 .name{position:absolute;z-index:3;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none;transform-style:preserve-3d;height:var(--lh);aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
 .name .lg{opacity:calc(var(--ia)*var(--oa))}
 .name .lg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
