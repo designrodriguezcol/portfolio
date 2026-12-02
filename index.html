@@ -62,17 +62,18 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .art>svg,.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .l2{transform:translateZ(60px) scale(.94)}
 .art picture{position:absolute;inset:0;transform-origin:50% 45%}
+#heroArt .bg{position:absolute;top:0;height:100%;width:100%;object-fit:cover;transform-origin:50% 50%;display:block}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #heroArt{}
 .portal{background:var(--bg)}
-.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--cx) calc(var(--cy) + 3%),rgba(11,7,8,.62) 0,rgba(11,7,8,.5) 18%,rgba(11,7,8,.15) 40%,rgba(11,7,8,0) 60%)}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--cx) calc(var(--cy) + 3%),rgba(11,7,8,.38) 0,rgba(11,7,8,.28) 18%,rgba(11,7,8,.08) 40%,rgba(11,7,8,0) 60%)}
 .art .l3{transform:translateZ(130px) scale(.86)}
 /* hero */
 #hero{height:100svh;position:relative;overflow:hidden;--cx:68%;--cy:50%;--lh:min(58svh,44vw,560px);--cr:calc(var(--lh)*.505);--rx:150vmax;--meo:-43%}
 .stage{position:absolute;inset:0;perspective:1100px;perspective-origin:var(--cx) var(--cy)}
 .portal{position:absolute;inset:0;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
 .portal .par{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-18px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-4deg));transform-style:preserve-3d}
-#heroArt picture{left:calc(var(--cx) - 50%);right:calc(50% - var(--cx));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+#heroArt .bg{left:calc(var(--cx) - 50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 .name{position:absolute;z-index:3;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none;transform-style:preserve-3d;height:var(--lh);aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
 .name .lg{opacity:calc(var(--ia)*var(--oa))}
 .name .lg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -215,7 +216,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <main>
 <section id="hero">
  <div class="stage">
-  <div class="portal"><div class="par"><div class="art" id="heroArt"><picture><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
+  <div class="portal"><div class="par"><div class="art" id="heroArt"><video class="bg" id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp" aria-hidden="true"></video></div></div><div class="shade"></div></div>
   <div class="me-glow" aria-hidden="true"></div>
   <picture class="me"><source type="image/webp" srcset="img/javi-sm.webp 900w, img/javi-lg.webp 1600w" sizes="(max-width:760px) 150vw, 66vw"><img src="img/javi-sm.png" width="900" height="626" alt="Javier E. Rodríguez, Javigraphero, sentado en su moto" fetchpriority="high"></picture>
   <div class="name">
@@ -464,6 +465,13 @@ document.querySelectorAll('.card').forEach(c=>{
 const navLogo=document.getElementById('navLogo'),about=document.getElementById('about');
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
 addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
+/* hero video: lighter file on small screens, paused when off-screen or with reduced motion */
+const hv=document.getElementById('heroVid');
+hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');
+if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
+ const play=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
+ const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():hv.pause()),{threshold:0});vio.observe(document.getElementById('hero'));
+}
 /* services hover preview with mask */
 const peek=document.getElementById('peek');let pk='';
 document.querySelectorAll('.svc li').forEach(li=>{
@@ -503,7 +511,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=160%',scrub:1,pin:true}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
-  .fromTo('#heroArt picture',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
+  .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
   .fromTo('.shade',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hero-meta',{opacity:1,y:0},{opacity:0,y:40,immediateRender:false},0)
   .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
