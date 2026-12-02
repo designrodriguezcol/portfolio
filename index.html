@@ -66,12 +66,12 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--cx) calc(var(--cy) + 3%),rgba(11,7,8,.62) 0,rgba(11,7,8,.5) 18%,rgba(11,7,8,.15) 40%,rgba(11,7,8,0) 60%)}
 .art .l3{transform:translateZ(130px) scale(.86)}
 /* hero */
-#hero{height:100svh;position:relative;overflow:hidden;--cx:68%;--cy:50%;--r:22%;--rx:90%;--meo:0%}
+#hero{height:100svh;position:relative;overflow:hidden;--cx:68%;--cy:50%;--lh:min(58svh,44vw,560px);--cr:calc(var(--lh)*.505);--rx:150vmax;--meo:0%}
 .stage{position:absolute;inset:0;perspective:1100px;perspective-origin:var(--cx) var(--cy)}
-.portal{position:absolute;inset:0;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*var(--r) + var(--po)*(var(--rx) - var(--r))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
+.portal{position:absolute;inset:0;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));will-change:clip-path;perspective:1100px}
 .portal .par{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-18px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-4deg));transform-style:preserve-3d}
 #heroArt picture{left:calc(var(--cx) - 50%);right:calc(50% - var(--cx))}
-.name{position:absolute;z-index:3;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none;transform-style:preserve-3d;height:min(clamp(240px,58svh,560px),calc((100vw - 48px)*1.1888));aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
+.name{position:absolute;z-index:3;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none;transform-style:preserve-3d;height:var(--lh);aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
 .name .lg{opacity:calc(var(--ia)*var(--oa))}
 .name .lg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .name .lg-g{transform:translate3d(calc(var(--mx)*18px),calc(var(--my)*18px),calc(30px - (var(--sp) + var(--in))*200px)) scale(.9727);color:var(--ink)}
@@ -84,10 +84,12 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .me-glow{position:absolute;z-index:1;left:-12vw;bottom:-25svh;width:72vw;height:100svh;pointer-events:none;background:radial-gradient(closest-side,rgba(120,10,28,.5),rgba(90,7,18,.18) 55%,transparent)}
 .hero-meta{position:absolute;z-index:4;right:max(5vw,16px);bottom:28px;width:min(36vw,420px);display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:8px}
 .hero-meta p{margin:0;max-width:34ch;font-size:17px}
-@media(max-width:760px){
- #hero{--cx:50%;--cy:30%;--r:26.5%;--rx:140%;--meo:-44%}
- .name{height:min(36svh,calc((100vw - 48px)*1.1888))}
- .me{left:50%;height:min(54svh,150vw*.6959)}
+@media(max-width:1180px){.hero-meta{width:min(30vw,340px)}.hero-meta p{font-size:15px}}
+@media(max-height:520px){.hero-meta p{display:none}}
+@media(max-width:760px),(max-aspect-ratio:5/4){
+ #hero{--cx:50%;--cy:27%;--lh:min(34svh,74vw,500px);--meo:-44%}
+ .me{left:50%;height:min(53svh,150vw*.6959)}
+ .me img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
  .me-glow{left:-30vw;width:160vw;bottom:-30svh}
  .hero-meta{display:none}
 }
