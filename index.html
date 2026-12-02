@@ -104,7 +104,10 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;disp
 /* stele mask */
 #stele{height:100svh;position:relative;overflow:hidden}
 #stele .mask{position:absolute;inset:0;clip-path:inset(18% 36% 8% 36% round 50vw 50vw 0 0);will-change:clip-path;perspective:1100px}
-#stele .mask .art{transform-style:preserve-3d}
+#stele .mask .art{transform-style:preserve-3d;background:#120509}
+#stele .fade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(11,7,8,.9) 0,rgba(11,7,8,.55) 22%,rgba(11,7,8,0) 45%);opacity:0}
+#stele .mask picture{transform-origin:50% 50%}
+#stele .mask picture img{object-position:50% 55%}
 #stele .mask .art{transform:scale(1.35)}
 #stele .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #stele .t h2{font-size:clamp(48px,11vw,190px)}
@@ -224,7 +227,8 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 </section>
 
 <section id="stele">
- <div class="mask"><div class="art" id="steleArt"></div></div>
+ <div class="mask"><div class="art" id="steleArt"><picture><source type="image/webp" srcset="img/stele-sm.webp 960w, img/stele-lg.webp 1920w" sizes="100vw"><img src="img/stele-lg.jpg" srcset="img/stele-sm.jpg 960w, img/stele-lg.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Render del superdeportivo Crimson Stele" loading="lazy" decoding="async"></picture></div></div>
+ <div class="fade"></div>
  <div class="t"><h2 class="disp">Crimson</h2><h2 class="disp">Stele</h2></div>
  <div class="info">
   <span class="tag">Pumping Blood · abril 2026</span>
@@ -362,7 +366,6 @@ const SVC=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-document.getElementById('steleArt').innerHTML=art('stele',5);
 document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" href="https://javigraphero.com/portfolio" data-hover>
  <div class="frame"><div class="tilt"><div class="art">${art(w.k,i+1,w.img&&esc(w.img))}</div></div></div>
  <div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
@@ -457,9 +460,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.timeline({scrollTrigger:{trigger:'#stele',start:'top top',end:'+=150%',scrub:1,pin:true}})
   .to('#stele .mask',{clipPath:'inset(0% 0% 0% 0% round 0vw 0vw 0 0)',ease:'power1.inOut'},0)
   .to('#stele .mask .art',{scale:1,ease:'none'},0)
-  .to('#steleArt .l3',{z:260,ease:'none'},0)
+  .fromTo('#steleArt picture',{z:-120},{z:60,ease:'none',immediateRender:false},0)
   .to('#stele .t h2:first-child',{xPercent:-60,opacity:0,ease:'power1.in'},0)
   .to('#stele .t h2:last-child',{xPercent:60,opacity:0,ease:'power1.in'},0)
+  .to('#stele .fade',{opacity:1},.45)
   .to('#stele .info',{opacity:1,y:-10},.55);
 
  gsap.from('.svc li',{y:80,opacity:0,rotateX:-50,transformPerspective:800,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
@@ -470,6 +474,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  document.querySelectorAll('#say .w').forEach(w=>w.style.opacity=1);
  document.querySelector('#stele .mask').style.clipPath='none';
  document.querySelector('#stele .info').style.opacity=1;
+ document.querySelector('#stele .fade').style.opacity=1;
+ document.querySelector('#stele .mask .art').style.transform='none';
  document.getElementById('talk').style.backgroundPosition='0 0';
 }
 intro();
