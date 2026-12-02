@@ -51,9 +51,10 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;disp
 /* hero */
 #hero{height:100svh;position:relative;overflow:hidden}
 .stage{position:absolute;inset:0;perspective:1100px;display:grid;place-items:center}
-.portal{position:absolute;inset:0;clip-path:circle(22% at 50% 52%);will-change:clip-path;perspective:1100px}
+.portal{position:absolute;inset:0;--pi:1;--po:0;clip-path:circle(calc(var(--pi)*22% + var(--po)*63%) at 50% 52%);will-change:clip-path;perspective:1100px}
 .portal .par{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-18px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-4deg));transform-style:preserve-3d}
-.name{position:relative;z-index:2;pointer-events:none;transform-style:preserve-3d;height:min(clamp(240px,62svh,600px),calc((100vw - 48px)*1.1888));aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0}
+.name{position:relative;z-index:2;pointer-events:none;transform-style:preserve-3d;height:min(clamp(240px,62svh,600px),calc((100vw - 48px)*1.1888));aspect-ratio:377.62/448.91;color:var(--ink);--in:0;--sp:0;--ia:1;--oa:1}
+.name .lg{opacity:calc(var(--ia)*var(--oa))}
 .name .lg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .name .lg-g{transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-14px),calc(-40px - (var(--sp) + var(--in))*200px)) scale(1.0364);color:var(--ink)}
 .name .lg-m{transform:translate3d(calc(var(--mx)*10px),calc(var(--my)*10px),calc(var(--in)*-120px));filter:drop-shadow(0 24px 36px rgba(0,0,0,.6))}
@@ -402,9 +403,8 @@ function intro(){
   .to('#load .lm',{fillOpacity:1,duration:.4},'-=.2')
   .to('#load .lm',{scale:.9,duration:.3,ease:'power2.in'})
   .to(load,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'})
-  .fromTo('.name',{'--in':1},{'--in':0,duration:1.6,ease:'expo.out'},'-=.6')
-  .fromTo('.name .lg',{opacity:0},{opacity:1,duration:1,stagger:.1,ease:'power2.out'},'<')
-  .from('.portal',{clipPath:'circle(0% at 50% 52%)',duration:1.6,ease:'expo.out'},'<')
+  .fromTo('.name',{'--in':1,'--ia':0},{'--in':0,'--ia':1,duration:1.6,ease:'expo.out'},'-=.6')
+  .fromTo('.portal',{'--pi':0},{'--pi':1,duration:1.6,ease:'expo.out'},'<')
   .add(()=>load.remove());
 }
 
@@ -419,12 +419,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  /* hero: portal opens, name flies through the screen */
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=160%',scrub:1,pin:true}})
-  .to('.portal',{clipPath:'circle(85% at 50% 52%)',ease:'none'},0)
-  .fromTo('.name',{'--sp':0},{'--sp':1,ease:'power2.in'},0)
-  .to('.name .lg',{opacity:0,ease:'power2.in'},.25)
-  .to('#heroArt .l3',{z:420,scale:1.2,ease:'none'},0)
-  .to('#heroArt .l2',{z:180,ease:'none'},0)
-  .to('.hero-meta',{opacity:0,y:40},0);
+  .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
+  .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
+  .fromTo('#heroArt .l3',{z:130,scale:.86},{z:420,scale:1.2,ease:'none',immediateRender:false},0)
+  .fromTo('#heroArt .l2',{z:60,scale:.94},{z:180,scale:.94,ease:'none',immediateRender:false},0)
+  .fromTo('.hero-meta',{opacity:1,y:0},{opacity:0,y:40,immediateRender:false},0);
 
  /* manifesto words light up */
  gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:'top 80%',end:'bottom 45%',scrub:true}});
