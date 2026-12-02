@@ -66,6 +66,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 #heroArt .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hbg video{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;transform:translate3d(calc(var(--mx)*12px),calc(var(--my)*12px),0)}
+.hblur{position:absolute;inset:0;--px:50%;--py:45%;--lr:0px;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1));mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1))}
 .hbg::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(11,7,8,.35) 0,rgba(11,7,8,.62) 60%,rgba(11,7,8,.95) 100%),linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,0) 22%)}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #heroArt{}
@@ -102,7 +103,8 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 }
 .hero-meta small{color:var(--dim);font-size:14px}
 /* manifesto */
-#about{position:relative;z-index:6;margin-top:-52svh;padding-top:0}
+#about{position:relative;z-index:6}
+html.gs #about{margin-top:-52svh;padding-top:0}
 .hfade{position:absolute;left:0;right:0;bottom:-2px;height:75svh;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,0.02) 12%,rgba(11,7,8,0.07) 24%,rgba(11,7,8,0.15) 36%,rgba(11,7,8,0.27) 48%,rgba(11,7,8,0.43) 60%,rgba(11,7,8,0.6) 70%,rgba(11,7,8,0.77) 80%,rgba(11,7,8,0.92) 90%,rgba(11,7,8,1) 100%);opacity:0}
 .hdim{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--bg);opacity:0}
 #about .say,#about h2{text-shadow:0 2px 28px rgba(11,7,8,.9),0 0 2px rgba(11,7,8,.6)}
@@ -223,7 +225,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
 <main>
 <section id="hero">
- <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp"></video></div>
+ <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp"></video><div class="hblur" id="hblur"></div></div>
  <div class="stage">
   <div class="portal"><div class="par"><div class="art" id="heroArt"><picture class="bg"><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
   <div class="me-glow" aria-hidden="true"></div>
@@ -483,6 +485,25 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const play=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
  const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():hv.pause()),{threshold:0});vio.observe(document.getElementById('hero'));
 }
+/* hero video focus lens: blurred backdrop, sharp area that trails the pointer */
+{
+ const hb=document.getElementById('hblur'),hero=document.getElementById('hero');
+ let lx=innerWidth*.5,ly=innerHeight*.45,lr=0,tr=0,seen=true,last='';
+ const lio=new IntersectionObserver(es=>es.forEach(e=>seen=e.isIntersecting));lio.observe(hero);
+ if(fineP&&!reduce){
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tr=Math.max(110,Math.min(innerWidth,innerHeight)*.16)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>tr=0);
+  const lens=()=>{
+   if(seen){
+    const r=hero.getBoundingClientRect();
+    lx+=(tx-lx)*.09;ly+=(ty-r.top-ly)*.09;lr+=(tr-lr)*.06;
+    const v=`${lx.toFixed(1)}|${ly.toFixed(1)}|${lr.toFixed(1)}`;
+    if(v!==last){last=v;hb.style.setProperty('--px',lx.toFixed(1)+'px');hb.style.setProperty('--py',ly.toFixed(1)+'px');hb.style.setProperty('--lr',lr.toFixed(1)+'px')}
+   }
+   requestAnimationFrame(lens)};
+  lens();
+ }
+}
 /* services hover preview with mask */
 const peek=document.getElementById('peek');let pk='';
 document.querySelectorAll('.svc li').forEach(li=>{
@@ -511,6 +532,7 @@ function intro(){
 
 if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
+ root.classList.add('gs');
  try{
   const lenis=new Lenis({lerp:.085,smoothWheel:true});
   lenis.on('scroll',ScrollTrigger.update);
