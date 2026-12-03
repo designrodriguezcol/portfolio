@@ -1052,7 +1052,8 @@ if(!reduce){
  const play=()=>{if(!hv.src)return;const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
  hv.addEventListener('playing',()=>document.getElementById('hpost').classList.add('gone'),{once:true});
  const vio=new IntersectionObserver(es=>es.forEach(e=>{heroIn=e.isIntersecting;heroIn?play():hv.pause()}),{threshold:0});vio.observe(document.getElementById('hero'));
- const startV=()=>{hv.preload='auto';hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
+ const startV=()=>{if(hv.getAttribute('src'))return;hv.preload='auto';hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
+ window.__heroStart=startV;
  const later=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(startV,{timeout:1500}):startV()),700);
  document.readyState==='complete'?later():addEventListener('load',later,{once:true});
 }
@@ -1321,10 +1322,26 @@ function introRun(){
  let k=1,P={x:0,y:0};
  const place=z=>hg.setAttribute('transform',`translate(${P.x.toFixed(2)} ${P.y.toFixed(2)}) scale(${(k*z).toFixed(4)}) translate(${-F.x} ${-F.y})`);
  const o={v:0},zm={z:1};
- gsap.timeline()
-  .to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>cnt.textContent=Math.round(o.v)})
-  .to('#load .lm',{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},0)
-  .to('#load .lm',{fillOpacity:1,duration:.4},'-=.2')
+ /* the loader stays until every image and video clip of the page has arrived: the counter and the logo stroke
+    follow the real download progress (never faster than 1.5 s, never longer than 15 s) */
+ const PRE=(()=>{let total=0,done=0;const add=pr=>{total++;Promise.resolve(pr).then(()=>{done++})};
+  const img=u=>add(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u}));
+  document.querySelectorAll('img').forEach(im=>{if(im.loading==='lazy')im.loading='eager';if(im.complete)return;add(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}))});
+  document.querySelectorAll('video[data-poster]').forEach(v=>img(v.dataset.poster));
+  for(let i=0;i<EXSEQ.N;i++)img(`img/expresito-seq2/${String(i).padStart(3,'0')}.webp`);
+  const vid=v=>add(new Promise(r=>{if(v.readyState>=3)return r();v.preload='auto';v.addEventListener('canplaythrough',r,{once:true});v.addEventListener('error',r,{once:true});if(v.getAttribute('src'))v.load()}));
+  document.querySelectorAll('#social video').forEach(vid);
+  if(window.__heroStart){window.__heroStart();vid(hv)}
+  if(document.fonts)add(document.fonts.ready);
+  return{get p(){return total?done/total:1}}})();
+ const tl=gsap.timeline({paused:true});
+ const t0=performance.now();let shown=0;
+ const pull=()=>{const el=performance.now()-t0,tgt=el>15000?1:Math.min(PRE.p,el/1500);shown+=(tgt-shown)*.1;if(tgt>=1&&shown>.996)shown=1;
+  cnt.textContent=Math.round(shown*100);lm.style.strokeDashoffset=1-shown;
+  if(shown>=1){gsap.ticker.remove(pull);tl.play()}};
+ gsap.ticker.add(pull);
+ tl
+  .to('#load .lm',{fillOpacity:1,duration:.4})
   .add(()=>{const r=lm.getBoundingClientRect(),q=hs.getBoundingClientRect();k=r.height/448.91;P={x:r.left-q.left+F.x*k,y:r.top-q.top+F.y*k};place(1);hg.setAttribute('visibility','visible')})
   .to(lm,{opacity:0,duration:.9,ease:'sine.inOut'})
   .to('#cnt',{opacity:0,duration:.5},'<')
