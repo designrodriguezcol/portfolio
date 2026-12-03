@@ -236,12 +236,12 @@ html.lb-open{overflow:hidden}
 }
 
 /* social media */
-#social{position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px)}
-.so-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(56px,7vw,100px) max(5vw,16px) clamp(28px,4vw,56px)}
-.so-head h2{font-size:clamp(56px,10vw,150px)}
+#social{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(24px,4vw,56px)}
+.so-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(72px,9svh,110px) max(5vw,16px) clamp(16px,3svh,40px)}
+.so-head h2{font-size:clamp(52px,min(9vw,15svh),150px)}
 .so-head p{margin:0;max-width:38ch;color:var(--dim)}
 .so-rows{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px);transform:rotate(-3deg);margin:2vw -4vw 0}
-.so-row{--h:clamp(200px,24vw,360px);display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
+.so-row{--h:clamp(180px,min(22vw,30svh),340px);display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
 .so-t{position:relative;display:block;height:var(--h);flex:none;border-radius:14px;overflow:hidden;background:#1a0a0c;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);text-decoration:none;color:var(--ink)}
 .so-sq{aspect-ratio:1}.so-pt{aspect-ratio:4/5}.so-st{aspect-ratio:9/16}
 .so-t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -256,7 +256,7 @@ a.so-t:hover em{transform:none}
 .so-t video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 a.so-t:hover video{transform:scale(1.06)}
 .so-play{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/70% no-repeat;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-@media(max-width:760px){.so-row{--h:200px}.so-rows{transform:rotate(-4deg)}}
+@media(max-width:760px){.so-row{--h:min(200px,26svh)}.so-rows{transform:rotate(-4deg)}}
 
 /* services */
 .svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -577,7 +577,7 @@ const SOCIAL=[
    :`<img src="img/social/${p.img}-sm.webp" width="${p.w}" height="${p.h}" alt="${esc(p.c)} · ${esc(p.t)}" loading="lazy" decoding="async">`;
   return `<a class="so-t so-${p.f}" href="${href}" ${attrs} data-hover aria-label="Ver ${esc(p.t)} de ${esc(p.c)}">${media}<em><i class="av"></i>${esc(p.c)}<small>${esc(p.t)} · ${FMT[p.f]}</small></em></a>`};
  const A=SOCIAL.map((p,i)=>({p,i})),r1=A.filter(x=>x.i%2===0),r2=A.filter(x=>x.i%2===1);
- const row=xs=>xs.map(x=>tile(x.p,x.i)).join('')+xs.map(x=>tile(x.p,x.i,true)).join('');
+ const row=xs=>xs.map(x=>tile(x.p,x.i)).join('');
  document.getElementById('soRow1').innerHTML=row(r1);
  document.getElementById('soRow2').innerHTML=row(r2);
  document.getElementById('soRow2').removeAttribute('aria-hidden');
@@ -1044,13 +1044,15 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  mm.add('(max-width:760px)',()=>{
  });
 
- /* social: the two rows slide in opposite directions as the section passes */
+ /* social: the section pins and scrolling walks both rows to their last piece */
  {
-  const r1=document.getElementById('soRow1'),r2=document.getElementById('soRow2');
-  const span=r=>Math.max(0,r.scrollWidth-innerWidth*1.05);
-  const st={trigger:'#social',start:'top bottom',end:'bottom top',scrub:1,invalidateOnRefresh:true};
-  gsap.fromTo(r1,{x:()=>innerWidth*.04},{x:()=>-span(r1)*.55,ease:'none',scrollTrigger:st});
-  gsap.fromTo(r2,{x:()=>-span(r2)*.55},{x:()=>innerWidth*.04,ease:'none',scrollTrigger:{...st}});
+  const r1=document.getElementById('soRow1'),r2=document.getElementById('soRow2'),rows=document.querySelector('.so-rows');
+  const pad=()=>Math.max(16,innerWidth*.05);
+  const span=r=>Math.max(0,r.scrollWidth-rows.clientWidth+pad()*2);
+  const len=()=>Math.max(span(r1),span(r2));
+  gsap.timeline({scrollTrigger:{trigger:'#social',start:'top top',end:()=>'+='+Math.round(len()*1.1),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
+   .fromTo(r1,{x:()=>pad()},{x:()=>pad()-span(r1),ease:'none'},0)
+   .fromTo(r2,{x:()=>pad()+innerWidth*.06},{x:()=>pad()-span(r2),ease:'none'},0);
  }
  /* stele: arched mask grows to full screen, title splits */
  gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=240%',scrub:1.2,pin:true}})
