@@ -262,6 +262,8 @@ html.lb-open{overflow:hidden}
 #fia .mask{background:var(--bg);clip-path:circle(calc(13vmin + var(--k)*90vmax) at 50% 50%)}
 #fia .ly{position:absolute;inset:0;--w:1;clip-path:inset(calc(var(--w)*100%) 0 0 0)}
 #fia .l1{--w:0}
+#fia .ly::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 70%,rgba(11,7,8,.75) 88%,var(--bg) 100%)}
+#fia .ly .ch{z-index:2}
 #fia .l1 .blur{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(18px) brightness(.55) saturate(1.2)}
 #fia .l2{background:radial-gradient(circle at 50% 58%,#3a1018 0,#1c080c 32vmax,var(--bg) 60vmax)}
 #fia .l3{background:radial-gradient(circle at 50% 58%,#2a2326 0,#151012 32vmax,var(--bg) 60vmax)}
