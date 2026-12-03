@@ -247,7 +247,8 @@ html.lb-open{overflow:hidden}
 #expresito .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 58%,#c8742f 0,#7a3514 38%,#2a0c08 72%,#120509 100%)}
 #expresito .ch{top:4%;height:92%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 #expresito .ttl{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:center;font-size:clamp(56px,15vw,260px);pointer-events:none;white-space:nowrap}
-#expresito .ttl span{display:inline-block}
+#expresito .ttl .ln{display:block;overflow:hidden;padding:.06em .02em 0;line-height:.95}
+#expresito .ttl .ln span{display:inline-block;will-change:transform}
 /* fuck ia: a round lens opens, then render > cut-out > clay > wireframe stack up */
 #fia .mask{clip-path:circle(calc(13vmin + var(--k)*90vmax) at 50% 50%)}
 #fia .ly{position:absolute;inset:0;--w:1;clip-path:inset(calc(var(--w)*100%) 0 0 0)}
@@ -306,6 +307,7 @@ a.so-t:hover video{transform:scale(1.06)}
 .svc li:hover h3{color:var(--red);transform:translateX(18px)}
 #peek{position:fixed;left:0;top:0;width:260px;height:320px;pointer-events:none;z-index:40;--pk:0;-webkit-mask-image:radial-gradient(closest-corner circle at 50% 50%,#000 calc(var(--pk)*125% - 25%),transparent calc(var(--pk)*125%));mask-image:radial-gradient(closest-corner circle at 50% 50%,#000 calc(var(--pk)*125% - 25%),transparent calc(var(--pk)*125%));transition:--pk .55s cubic-bezier(.2,.7,.2,1)}
 #peek.on{--pk:1}
+#peek img,#peek video{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
 @media(hover:none){#peek{display:none}}
 .svc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .svc-head h2{font-size:clamp(56px,10vw,150px)}
@@ -452,8 +454,8 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="fade"></div>
  <h2 class="disp ttl" aria-label="Expresito">Expresito</h2>
  <div class="info">
-  <span class="tag">Personaje 3D · World Cargo Group</span>
-  <p>Expresito, la mascota de World Cargo Group: una caja con casco de ingeniero que protagoniza sus piezas de redes. Modelado, texturizado y render 3D.</p>
+  <span class="tag">Personaje 3D · Rigging y animación · World Cargo Group</span>
+  <p>Expresito, la mascota de World Cargo Group: una caja con casco de ingeniero que protagoniza sus piezas de redes. Modelado, texturizado, rigging, animación y render 3D.</p>
  </div>
 </section>
 
@@ -469,8 +471,8 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="t"><h2 class="disp">Fuck</h2><h2 class="disp">IA</h2></div>
  <ol class="steps" aria-hidden="true"><li class="on"><b>01</b>Render</li><li><b>02</b>Sin fondo</li><li><b>03</b>Sin materiales</li><li><b>04</b>Wireframe</li></ol>
  <div class="info">
-  <span class="tag">Personaje 3D · hecho a mano</span>
-  <p>Del render final a la malla: el mismo camaleón futbolista capa por capa, para mostrar que detrás de cada pieza hay modelado, materiales e iluminación hechos a mano, no un prompt.</p>
+  <span class="tag">Personaje 3D · Rigging y animación · hecho a mano</span>
+  <p>Del render final a la malla: el mismo camaleón futbolista capa por capa, para mostrar que detrás de cada pieza hay modelado, materiales, iluminación, rigging y animación hechos a mano, no un prompt.</p>
  </div>
 </section>
 
@@ -664,7 +666,7 @@ const SOCIAL=[
  const vids=[...document.querySelectorAll('#social video')];
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()})),{rootMargin:'200px 0px'}).observe(document.getElementById('social'));
 }
-{const t=document.querySelector('#expresito .ttl');t.innerHTML=[...t.textContent].map(c=>`<span aria-hidden="true">${c}</span>`).join('')}
+{const t=document.querySelector('#expresito .ttl');t.innerHTML='<span class="ln" aria-hidden="true">'+[...t.textContent].map(c=>`<span>${c}</span>`).join('')+'</span>'}
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
 say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -1049,9 +1051,22 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
 }
 /* services hover preview with mask */
 const peek=document.getElementById('peek');let pk='';
+/* real pieces shown beside each service on hover */
+const PEEK={
+ panther:{i:'img/art-panther-sm.webp',o:'50% 30%'},
+ maze:{i:'img/art-rider-sm.webp',o:'50% 25%'},
+ maderos:{i:'img/art-ozo2-sm.webp'},
+ cargo:{v:'video/social/ap-blackfriday-prev.mp4',p:'video/social/ap-blackfriday-poster.webp'},
+ stele:{i:'img/fia-photo-sm.webp',o:'50% 45%'},
+ snake:{i:'img/art-snake-sm.webp',o:'50% 40%'}
+};
+Object.values(PEEK).forEach(m=>{if(m.i)new Image().src=m.i});
 document.querySelectorAll('.svc li').forEach(li=>{
- li.addEventListener('pointerenter',()=>{if(pk!==li.dataset.k){pk=li.dataset.k;peek.innerHTML=`<div class="art">${art(pk,+li.dataset.i+20)}</div>`}peek.classList.add('on')});
- li.addEventListener('pointerleave',()=>peek.classList.remove('on'));
+ li.addEventListener('pointerenter',()=>{if(pk!==li.dataset.k){pk=li.dataset.k;const m=PEEK[pk];peek.innerHTML=m.v
+   ?`<video src="${m.v}" poster="${m.p}" muted loop playsinline autoplay></video>`
+   :`<img src="${m.i}" alt="" decoding="async" style="object-position:${m.o||'50% 50%'}">`}
+  const v=peek.querySelector('video');if(v){const p=v.play();p&&p.catch(()=>{})}peek.classList.add('on')});
+ li.addEventListener('pointerleave',()=>{peek.classList.remove('on');const v=peek.querySelector('video');if(v)v.pause()});
  li.addEventListener('pointermove',e=>{peek.style.transform=`translate(${e.clientX+24}px,${e.clientY-160}px) rotate(${(e.movementX||0)*.4}deg)`});
 });
 
@@ -1137,7 +1152,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  /* expresito: diamond opens, the box turns to face you, the word scatters */
  {
-  const L=[...document.querySelectorAll('#expresito .ttl span')],mid=(L.length-1)/2;
+  const L=[...document.querySelectorAll('#expresito .ttl .ln span')];
   const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=220%',scrub:1.2,pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#expresito .ch',{scale:1.35,rotate:-10,yPercent:6},{scale:1,rotate:0,yPercent:0,duration:.85,ease:'power2.out'},0)
@@ -1145,7 +1160,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    .fromTo('#expresito .fade',{opacity:0},{opacity:1,duration:.2},.65)
    .fromTo('#expresito .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},.75)
    .to({},{duration:.05},.95);
-  L.forEach((el,i)=>tl.fromTo(el,{xPercent:0,yPercent:0,rotate:0,opacity:1},{xPercent:(i-mid)*70,yPercent:(i%2?1:-1)*40,rotate:(i-mid)*6,opacity:0,duration:.55,ease:'power2.in'},.05));
+  tl.fromTo(L,{yPercent:0},{yPercent:-112,duration:.45,ease:'power3.in',stagger:{each:.025,from:'center'}},.08)
+    .fromTo('#expresito .ttl',{letterSpacing:'0em'},{letterSpacing:'.06em',duration:.5,ease:'power2.in'},.05);
  }
  /* fuck ia: lens opens on the render, then each layer wipes in from below over the last */
  {
