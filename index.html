@@ -787,9 +787,7 @@ function intro(){
  if(!window.gsap||reduce){load.remove();return}
  /* the monogram becomes a window cut through the red, then the camera dives through the J's stem */
  const hs=document.getElementById('lhole'),hb=document.getElementById('holeBg'),hr=document.getElementById('holeRed'),hg=document.getElementById('holeG'),lm=load.querySelector('.lm');
- const W=innerWidth,H=innerHeight;hs.setAttribute('viewBox',`0 0 ${W} ${H}`);
- [hb,hr].forEach(r=>{r.setAttribute('width',W);r.setAttribute('height',H)});
- const mk=document.getElementById('holeM');mk.setAttribute('width',W);mk.setAttribute('height',H);
+ [hb,hr,document.getElementById('holeM')].forEach(r=>{r.setAttribute('x',0);r.setAttribute('y',0);r.setAttribute('width','100%');r.setAttribute('height','100%')});
  const F={x:47.2,y:156.2}; // thickest point of the monogram (inside the J's stem)
  let k=1,P={x:W/2,y:H/2};
  const place=z=>hg.setAttribute('transform',`translate(${P.x.toFixed(2)} ${P.y.toFixed(2)}) scale(${(k*z).toFixed(4)}) translate(${-F.x} ${-F.y})`);
@@ -798,7 +796,7 @@ function intro(){
   .to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>cnt.textContent=Math.round(o.v)})
   .to('#load .lm',{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},0)
   .to('#load .lm',{fillOpacity:1,duration:.4},'-=.2')
-  .add(()=>{const r=lm.getBoundingClientRect();k=r.height/448.91;P={x:r.left+F.x*k,y:r.top+F.y*k};place(1);hg.setAttribute('visibility','visible');lm.style.visibility='hidden'})
+  .add(()=>{const r=lm.getBoundingClientRect(),q=hs.getBoundingClientRect();k=r.height/448.91;P={x:r.left-q.left+F.x*k,y:r.top-q.top+F.y*k};place(1);hg.setAttribute('visibility','visible');lm.style.visibility='hidden'})
   .to('#cnt',{opacity:0,duration:.3},'<')
   .to(zm,{z:140,duration:1.5,ease:'expo.in',onUpdate:()=>place(zm.z)},'+=.35')
   .fromTo('.name',{'--in':1,'--ia':0},{'--in':0,'--ia':1,duration:1.6,ease:'expo.out'},'-=.75')
