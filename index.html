@@ -113,7 +113,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .drum-head{position:absolute;left:0;right:0;top:0}
 .drum-arrow{position:absolute;left:max(4vw,16px);top:0;width:0;height:0;border-style:solid;border-width:clamp(9px,.9vw,15px) 0 clamp(9px,.9vw,15px) clamp(14px,1.4vw,24px);border-color:transparent transparent transparent var(--red);translate:0 -50%;filter:drop-shadow(0 0 10px rgba(224,18,43,.7))}
 .drum-cap{position:absolute;left:var(--wx);bottom:calc(var(--fs)*.56);font:600 clamp(14px,1.25vw,20px)/1.2 Archivo,sans-serif;color:var(--ink);opacity:.9;text-shadow:0 2px 14px rgba(11,7,8,.9);max-width:11.5em;text-wrap:balance}
-@media(max-width:760px),(max-aspect-ratio:5/4){.drum{top:55%;--fs:clamp(44px,11.5vw,120px)}}
+@media(max-width:760px),(max-aspect-ratio:5/4){.drum{top:calc(47svh - var(--fs)*.55);--fs:clamp(44px,11.5vw,120px)}}
 .hbg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--hit)*.4);background:radial-gradient(ellipse 78% 56% at 50% 48%,rgba(11,7,8,.22) 0,rgba(11,7,8,.38) 40%,rgba(11,7,8,.72) 70%,rgba(11,7,8,.94) 88%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,0) 20%),linear-gradient(180deg,rgba(11,7,8,.7) 0,rgba(11,7,8,0) 16%)}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #heroArt{}
@@ -139,7 +139,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .hbot{position:absolute;left:0;right:0;bottom:-1px;height:30svh;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,.92) 14%,rgba(11,7,8,.6) 38%,rgba(11,7,8,.25) 66%,rgba(11,7,8,0) 100%)}
 .me-glow{position:absolute;z-index:1;left:-12vw;bottom:-25svh;width:72vw;height:100svh;pointer-events:none;background:radial-gradient(closest-side,rgba(120,10,28,.5),rgba(90,7,18,.18) 55%,transparent)}
 @media(max-width:760px),(max-aspect-ratio:5/4){
- #hero{--cx:50%;--cy:27%;--lh:min(34svh,74vw,500px);--meo:-44%}
+ #hero{--cx:50%;--cy:21%;--lh:min(26svh,64vw,500px);--meo:-44%}
  .me{left:50%;height:min(53svh,150vw*.6959)}
  .me img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%);mask-composite:intersect}
  .me-glow{left:-30vw;width:160vw;bottom:-30svh}
