@@ -783,13 +783,14 @@ document.querySelectorAll('.svc li').forEach(li=>{
 
 /* loader */
 const load=document.getElementById('load'),cnt=document.getElementById('cnt');
-function intro(){
+function intro(){try{introRun()}catch(e){load&&load.remove();console.error(e)}}
+function introRun(){
  if(!window.gsap||reduce){load.remove();return}
  /* the monogram becomes a window cut through the red, then the camera dives through the J's stem */
  const hs=document.getElementById('lhole'),hb=document.getElementById('holeBg'),hr=document.getElementById('holeRed'),hg=document.getElementById('holeG'),lm=load.querySelector('.lm');
  [hb,hr,document.getElementById('holeM')].forEach(r=>{r.setAttribute('x',0);r.setAttribute('y',0);r.setAttribute('width','100%');r.setAttribute('height','100%')});
  const F={x:47.2,y:156.2}; // thickest point of the monogram (inside the J's stem)
- let k=1,P={x:W/2,y:H/2};
+ let k=1,P={x:0,y:0};
  const place=z=>hg.setAttribute('transform',`translate(${P.x.toFixed(2)} ${P.y.toFixed(2)}) scale(${(k*z).toFixed(4)}) translate(${-F.x} ${-F.y})`);
  const o={v:0},zm={z:1};
  gsap.timeline()
