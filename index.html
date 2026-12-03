@@ -81,7 +81,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .hbg{--hit:0}
 .drum{position:absolute;z-index:2;left:0;right:0;top:36%;height:0;perspective:1500px;perspective-origin:25% 50%;--fs:clamp(64px,11vw,190px);--wx:calc(max(4vw,16px) + clamp(26px,2.6vw,44px));pointer-events:none}
 .drum-wheel{position:absolute;left:var(--wx);top:0;transform-style:preserve-3d}
-.drum-wheel span{position:absolute;left:0;top:0;white-space:nowrap;font:700 var(--fs)/1 Archivo,sans-serif;letter-spacing:-.025em;color:var(--ink);transform-origin:0 50%;backface-visibility:hidden;will-change:transform,opacity,filter;opacity:0}
+.drum-wheel span{position:absolute;left:0;top:0;white-space:nowrap;font:700 var(--fs)/1 Archivo,sans-serif;letter-spacing:-.025em;color:var(--ink);will-change:transform,opacity,filter;opacity:0}
 .drum-head{position:absolute;left:0;right:0;top:0}
 .drum-arrow{position:absolute;left:max(4vw,16px);top:0;width:0;height:0;border-style:solid;border-width:clamp(9px,.9vw,15px) 0 clamp(9px,.9vw,15px) clamp(14px,1.4vw,24px);border-color:transparent transparent transparent var(--red);translate:0 -50%;filter:drop-shadow(0 0 10px rgba(224,18,43,.7))}
 .drum-cap{position:absolute;left:var(--wx);bottom:calc(var(--fs)*.56);font:600 clamp(14px,1.25vw,20px)/1.2 Archivo,sans-serif;color:var(--ink);opacity:.9;text-shadow:0 2px 14px rgba(11,7,8,.9);max-width:11.5em;text-wrap:balance}
@@ -578,19 +578,26 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
   const WORDS=['Concept Art','Vector Art','Video Editing','UI/UX Design','Modelado','Animación','Renderizado'];
   const wheel=document.getElementById('drumWheel'),n=WORDS.length,STEPD=24;
   WORDS.forEach(w=>{const e=document.createElement('span');e.textContent=w;wheel.appendChild(e)});
-  const els=[...wheel.children];let R=300,pos=0,from=0,to=0,tStart=0,dur=.7,lastBar=-1,dirty=true;
-  const measure=()=>{const fs=parseFloat(getComputedStyle(els[0]).fontSize)||120;R=(fs*1.02)/(2*Math.tan(STEPD*Math.PI/360));wheel.style.transform=`translateZ(${-R}px)`;dirty=true};
+  const els=[...wheel.children];let R=900,STEP=8,pos=0,from=0,to=0,tStart=0,dur=.7,lastBar=-1,dirty=true;
+  /* the words are spokes of a big wheel whose hub sits off-screen to the left:
+     each one turns around that hub, so they rise along an arc and tilt as they go */
+  const measure=()=>{
+   const fs=parseFloat(getComputedStyle(els[0]).fontSize)||120;
+   R=Math.max(innerHeight*1.15,fs*6);
+   STEP=2*Math.asin(Math.min(.95,(fs*1.12)/(2*R)))*180/Math.PI;
+   wheel.style.transform='none';
+   els.forEach(e=>e.style.transformOrigin=`${(-R).toFixed(1)}px 50%`);
+   dirty=true};
   measure();addEventListener('resize',measure);
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   const render=()=>{
    for(let j=0;j<n;j++){
     let rel=j-(pos%n+n)%n;if(rel>n/2)rel-=n;if(rel<-n/2)rel+=n;
-    const a=rel*STEPD,e=els[j];
-    if(Math.abs(a)>86){e.style.opacity=0;continue}
-    const c=Math.cos(a*Math.PI/180);
-    e.style.transform=`translateY(-50%) rotateX(${(-a).toFixed(2)}deg) translateZ(${R.toFixed(1)}px)`;
-    e.style.opacity=((Math.abs(rel)<.5?.95:.5)*c*c).toFixed(3);
-    e.style.filter=Math.abs(a)<2?'none':`blur(${Math.min(9,Math.abs(a)/6).toFixed(1)}px)`;
+    const a=rel*STEP,e=els[j],d=Math.abs(rel);
+    if(d>3.2){e.style.opacity=0;continue}
+    e.style.transform=`translateY(-50%) rotate(${a.toFixed(3)}deg) scale(${(1-d*.07).toFixed(3)})`;
+    e.style.opacity=(d<.5?.95:Math.max(0,.55-d*.14)).toFixed(3);
+    e.style.filter=d<.08?'none':`blur(${Math.min(10,d*3.4).toFixed(1)}px)`;
    }
   };
   const t0=performance.now();
