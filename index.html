@@ -184,7 +184,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 .tag{display:inline-block;margin-top:6px;font-size:13px;color:var(--red);font-weight:700}
 /* stele mask */
 #stele{height:100svh;position:relative;overflow:hidden}
-#stele .mask{position:absolute;inset:0;--m:1;clip-path:inset(calc(var(--m)*18%) calc(var(--m)*36%) calc(var(--m)*8%) calc(var(--m)*36%) round calc(var(--m)*50vw) calc(var(--m)*50vw) 0 0);will-change:clip-path;perspective:1100px}
+#stele .mask{position:absolute;inset:0;--m:1;clip-path:inset(calc(var(--m)*18%) calc(var(--m)*var(--sx,36%)) calc(var(--m)*8%) calc(var(--m)*var(--sx,36%)) round calc(var(--m)*50vw) calc(var(--m)*50vw) 0 0);will-change:clip-path;perspective:1100px}
 #stele .mask .art{transform-style:preserve-3d}
 #stele .mask{background:#120509}
 #stele .fade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(11,7,8,.9) 0,rgba(11,7,8,.55) 22%,rgba(11,7,8,0) 45%);opacity:0}
@@ -195,6 +195,13 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 #stele .t h2{font-size:clamp(48px,11vw,190px)}
 #stele .info{position:absolute;z-index:3;left:max(5vw,16px);bottom:28px;max-width:40ch;opacity:0}
 #stele .info p{margin:6px 0 0}
+@media(max-width:760px),(max-aspect-ratio:5/4){
+ #stele{--sx:20%}
+ #stele .info{right:max(5vw,16px);max-width:none;bottom:96px}
+ /* portrait: size the render to its own 16:9 shape so the whole car fits, and fade its top and bottom into the backdrop */
+ #stele .mask picture{inset:auto;left:50%;top:50%;width:158vw;height:auto;aspect-ratio:16/9;translate:-50% -50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+}
+
 /* services */
 .svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .svc li{display:grid;grid-template-columns:3.5em minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
