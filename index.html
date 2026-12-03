@@ -67,7 +67,7 @@ nav .logo:hover svg{transform:scale(1.05)}
 .mbtn-play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--ink);padding-left:2px;box-shadow:0 0 18px rgba(224,18,43,.6)}
 .mbtn:hover{border-color:rgba(239,230,220,.5)}
 .mbtn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.mbtn.dusting{--dz:120%;pointer-events:none;animation:none}
+.mbtn.dusting{--dz:120%;pointer-events:none}
 .mbtn.gone{visibility:hidden}
 @keyframes mFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:760px),(max-aspect-ratio:5/4){.mbtn{left:50%;top:auto;bottom:9svh;transform:translateX(-50%)}}
@@ -76,7 +76,8 @@ nav .logo:hover svg{transform:scale(1.05)}
 .snd{position:relative}
 .snd-hint{position:absolute;right:calc(100% + 10px);top:50%;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 14px;border-radius:999px;background:var(--red);color:var(--ink);box-shadow:0 0 22px rgba(224,18,43,.55);font:700 14px Archivo,sans-serif;font-style:normal;white-space:nowrap;opacity:0;translate:12px -50%;transition:opacity .35s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .snd-hint.show{opacity:1;translate:0 -50%}
-.snd-hint svg{display:block}
+.snd-hint svg{display:block;flex:none}
+.snd-hint b{display:inline-block;font-weight:700}
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;display:inline-block}
 /* loader */
@@ -739,7 +740,23 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
    if(alive)requestAnimationFrame(step);else{c.remove();el.classList.add('gone')}};
   requestAnimationFrame(step);
  };
- const show=(ms)=>{hb.textContent=isOn?'Silenciar':'Activar música';hint.classList.add('show');clearTimeout(hintT);if(ms)hintT=setTimeout(()=>hint.classList.remove('show'),ms)};
+ /* swap the hint word with a little roll: old word lifts out, new one rises in, the pill resizes smoothly */
+ let swapping=null;
+ const setText=txt=>{
+  if(hb.textContent===txt)return;
+  if(reduce||!hint.classList.contains('show')||!hb.animate){hb.textContent=txt;return}
+  if(swapping)swapping.cancel();
+  const w0=hint.getBoundingClientRect().width;
+  swapping=hb.animate([{opacity:1,transform:'translateY(0)',filter:'blur(0)'},{opacity:0,transform:'translateY(-70%)',filter:'blur(3px)'}],{duration:170,easing:'cubic-bezier(.5,0,.75,0)'});
+  swapping.onfinish=()=>{
+   hb.textContent=txt;
+   const w1=hint.getBoundingClientRect().width;
+   hint.animate([{width:w0+'px'},{width:w1+'px'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+   swapping=hb.animate([{opacity:0,transform:'translateY(70%)',filter:'blur(3px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+   swapping.onfinish=()=>swapping=null;
+  };
+ };
+ const show=(ms)=>{const txt=isOn?'Silenciar':'Activar música';if(!hint.classList.contains('show'))hb.textContent=txt;else setText(txt);hint.classList.add('show');clearTimeout(hintT);if(ms)hintT=setTimeout(()=>hint.classList.remove('show'),ms)};
  mb.addEventListener('click',()=>{if(!isOn)snd.click()});
  document.addEventListener('music',e=>{
   isOn=e.detail;
