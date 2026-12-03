@@ -583,7 +583,7 @@ const SOCIAL=[
  document.getElementById('soRow2').removeAttribute('aria-hidden');
  /* reel previews only play while the section is on screen */
  const vids=[...document.querySelectorAll('#social video')];
- if(!reduce)new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()})),{rootMargin:'200px 0px'}).observe(document.getElementById('social'));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()})),{rootMargin:'200px 0px'}).observe(document.getElementById('social'));
 }
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
