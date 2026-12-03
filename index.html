@@ -446,7 +446,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <div>
    <p class="say" id="say">Hago pósters, marcas, tatuajes y mundos en 3D con sangre carmesí y alma oscura. Cada pieza nace para salirse de la pantalla.</p>
    <div class="stats">
-    <div><b>5</b><span>disciplinas creativas</span></div>
+    <div><b>14</b><span>competencias creativas</span></div>
     <div><b>4</b><span>años de experiencia</span></div>
     <div><b>26</b><span>años de edad</span></div>
    </div>
@@ -645,7 +645,7 @@ const SVC=[
  {t:'Identidad visual',p:'Imagotipos, identificadores y sistemas de marca para negocios locales e internacionales.',k:'maderos'},
  {t:'Animación',p:'Gráficos animados y piezas en movimiento para redes sociales y campañas.',k:'cargo'},
  {t:'3D',p:'Modelado, bustos, vehículos y renderizado de producto en Blender y 3ds Max.',k:'stele'},
- {t:'Tatuaje',p:'Diseño de tatuajes a medida, desde el boceto hasta la lámina final.',k:'snake'}
+ {t:'Edición de video',p:'Montaje y edición de videos para redes sociales, productos y campañas, con ritmo, color y sonido.',k:'video'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -1142,12 +1142,12 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
 const peek=document.getElementById('peek');let pk='';
 /* real pieces shown beside each service on hover */
 const PEEK={
- panther:{i:'img/art-panther-sm.webp',o:'50% 30%'},
- maze:{i:'img/art-rider-sm.webp',o:'50% 25%'},
- maderos:{i:'img/art-ozo2-sm.webp'},
- cargo:{v:'video/social/ap-blackfriday-prev.mp4',p:'video/social/ap-blackfriday-poster.webp'},
+ panther:{i:'img/art-rider-sm.webp',o:'50% 25%'},
+ maze:{i:'img/art-panther-sm.webp',o:'50% 30%'},
+ maderos:{i:'img/social/pfa-ram-sm.webp',o:'50% 40%'},
+ cargo:{v:'video/social/wcg-gat-prev.mp4',p:'video/social/wcg-gat-poster.webp'},
  stele:{i:'img/fia-photo-sm.webp',o:'50% 45%'},
- snake:{i:'img/art-snake-sm.webp',o:'50% 40%'}
+ video:{v:'video/social/pfa-exos-prev.mp4',p:'video/social/pfa-exos-poster.webp'}
 };
 Object.values(PEEK).forEach(m=>{if(m.i)new Image().src=m.i});
 document.querySelectorAll('.svc li').forEach(li=>{
