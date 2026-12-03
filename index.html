@@ -230,7 +230,8 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 /* hero layers that move or fade with the scroll get their own GPU layer: the phone slides and fades them instead of repainting the masks every frame */
 .me,.me-glow,.shade,.hbg,.hfade,.hdim,#heroArt .bg,#mbtn,#cue,.drum{will-change:transform,opacity}
 .me.rvd{-webkit-mask-image:none;mask-image:none}
-.hero-wrap{position:relative}.hero-wrap>#hero{position:sticky;top:0}
+.hero-wrap{position:relative}
+.veil{position:fixed;inset:0;z-index:49;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .28s cubic-bezier(.4,0,.2,1)}.veil.on{opacity:1}.hero-wrap>#hero{position:sticky;top:0}
 @media (hover:none),(pointer:coarse){
  /* the portal opens by scaling a fixed circle (GPU) instead of redrawing a growing clip every frame;
     the art inside is counter-scaled so it holds still, exactly like the clip version */
@@ -1025,6 +1026,17 @@ document.querySelectorAll('.card').forEach(c=>{
 /* back-to-top arrow: shows once the hero is behind you */
 {const tt=document.getElementById('toTop');const chk=()=>tt.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',chk,{passive:true});chk();
  [tt,document.getElementById('navLogo')].forEach(a=>a.addEventListener('click',e=>{if(!window.__lenis){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}}))}
+/* long trips back to the top: instead of rushing through every scene on the way (heavy, and a blur of half-played animations),
+   a dark veil closes, the page jumps to just below the hero, the veil opens and the last stretch glides up smoothly */
+{const veil=document.createElement('div');veil.className='veil';veil.setAttribute('aria-hidden','true');document.body.appendChild(veil);let busy=false;
+ const glide=()=>{const l=window.__lenis;l?l.scrollTo(0,{duration:1.5}):scrollTo({top:0,behavior:'smooth'})};
+ const goTop=e=>{e.preventDefault();e.stopImmediatePropagation();if(busy)return;
+  const near=innerHeight*1.55;
+  if(reduce||scrollY<=innerHeight*3){glide();return}
+  busy=true;veil.classList.add('on');
+  setTimeout(()=>{const l=window.__lenis;l?l.scrollTo(near,{immediate:true,force:true}):scrollTo({top:near,behavior:'instant'});window.ScrollTrigger&&ScrollTrigger.update();
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.classList.remove('on');glide();setTimeout(()=>busy=false,600)}))},300)};
+ ['toTop','navLogo'].forEach(id=>document.getElementById(id).addEventListener('click',goTop,true))}
 /* nav logo: hidden on the hero, appears once the about section arrives */
 const navLogo=document.getElementById('navLogo'),about=document.getElementById('about');
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
