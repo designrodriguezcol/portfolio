@@ -231,6 +231,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 /* hero layers that move or fade with the scroll get their own GPU layer: the phone slides and fades them instead of repainting the masks every frame */
 .me,.me-glow,.shade,.hbg,.hfade,.hdim,#heroArt .bg,#mbtn,#cue,.drum{will-change:transform,opacity}
 .me.rvd{-webkit-mask-image:none;mask-image:none}
+.hero-wrap{position:relative}.hero-wrap>#hero{position:sticky;top:0}
 @media (hover:none),(pointer:coarse){
  /* the portal opens by scaling a fixed circle (GPU) instead of redrawing a growing clip every frame;
     the art inside is counter-scaled so it holds still, exactly like the clip version */
@@ -1119,7 +1120,7 @@ if(!reduce){
     if(d>3.2){e.style.opacity=0;continue}
     e.style.transform=`translateY(-50%) rotate(${a.toFixed(3)}deg) scale(${(1-d*.07).toFixed(3)})`;
     e.style.opacity=(d<.5?.95:Math.max(0,.55-d*.14)).toFixed(3);
-    e.style.filter=(!fineP||d<.08)?'none':`blur(${Math.min(10,d*3.4).toFixed(1)}px)`;
+    e.style.filter=d<.08?'none':`blur(${Math.min(10,d*3.4).toFixed(1)}px)`;
    }
   };
   const t0=performance.now();
@@ -1338,7 +1339,13 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  /* hero: portal opens, name flies through the screen */
  const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'); /* phones: the art darkens sooner, since the long About text slides over it */
- gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1,
+ /* phones: the hero holds still with CSS sticky inside a tall wrapper instead of a JS pin. Sticky runs on the compositor, so
+    the hand-off at the end of the hero (where a JS pin lags behind a flick) stays perfectly smooth */
+ let heroTrig={trigger:'#hero',start:'top top',end:'+=125%',pin:true,anticipatePin:1};
+ if(!fineP){const hero=document.getElementById('hero'),wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);wrap.appendChild(hero);
+  const fit=()=>{wrap.style.height=(hero.offsetHeight+Math.round(innerHeight*1.25))+'px'};fit();ScrollTrigger.addEventListener('refreshInit',fit);
+  heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
+ gsap.timeline({scrollTrigger:{...heroTrig,scrub:SCR(1),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
    onUpdate:self=>{if(!fineP)nameEl.classList.toggle('fly',self.progress>.02);const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
