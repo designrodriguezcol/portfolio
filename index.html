@@ -255,7 +255,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <div id="cur" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <div id="peek" aria-hidden="true"></div>
 
-<audio id="song" loop preload="none"><source src="audio/bloodrush.webm" type="audio/webm; codecs=opus"><source src="audio/bloodrush.mp3" type="audio/mpeg"></audio>
+<audio id="song" loop preload="none"><source src="audio/bloodrush22.webm" type="audio/webm; codecs=opus"><source src="audio/bloodrush22.mp3" type="audio/mpeg"></audio>
 <nav>
  <a class="logo" id="navLogo" href="#hero" data-hover aria-hidden="true" tabindex="-1"><svg class="lgsvg" viewBox="0 0 1160 448.91"><use href="#jg-mark" width="377.62" height="448.91"/><use href="#jg-guides" class="g" width="377.62" height="448.91"/><use href="#jg-word"/></svg><span class="sr">Javigraphero, inicio</span></a>
  <div class="navr">
@@ -559,14 +559,14 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const portal=document.querySelector('.portal'),cv=document.getElementById('wave'),g=cv.getContext('2d');
  const song=document.getElementById('song'),snd=document.getElementById('snd');
  const BPM=96,STEP=60/BPM/4,DECAY=.2,N=168;
- const SONG_BAR_D=4*60/120,SONG_OFF_D=1.787;
+ const SONG_BAR_D=4*60/120,SONG_OFF_D=.784;
  const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
  const rings=[],vals=new Float32Array(N);
  const TS=360,trR=new Float32Array(TS),trT=new Float32Array(TS).fill(-9),trF=new Float32Array(TS);let head=0,td=null,REV=2.5;
- const SONG_BAR=4*60/120,SONG_OFF=1.787; // measured from the track: 120 bpm, first downbeat at 1.787 s
+ const SONG_BAR=4*60/120,SONG_OFF=.784; // measured from the track (cut at 0:22): 120 bpm, first downbeat at 0.784 s
  let on=true,dpr=1,lastHit=-1;
  /* music */
- const VOL=.85,FADE_OUT=4.5,FADE_IN=3;let looping=false;
+ const VOL=.85,FADE_OUT=4.5,FADE_IN=5.5,FADE_START=4.5;let looping=false;
  let actx=null,an=null,gain=null,data=null,playing=false,prevB=0,fluxAvg=.01,lastOn=-9,onS=0,deaf=0;const sm=new Float32Array(N);
  snd.addEventListener('click',async()=>{
   try{
@@ -580,7 +580,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
     }
     const r=actx.state==='suspended'?actx.resume():null;
     await p;if(r)await r;
-    playing=true;fadeTo(VOL,1.2);
+    playing=true;fadeTo(VOL,FADE_START);
    }else{playing=false;fadeTo(0,.5);setTimeout(()=>{if(!playing)song.pause()},650)}
   }catch(e){playing=false;console.warn('audio',e)}
   snd.classList.toggle('on',playing);snd.setAttribute('aria-pressed',String(playing));snd.setAttribute('aria-label',playing?'Pausar música':'Activar música');
