@@ -1329,6 +1329,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
+ const MOB=!fineP||matchMedia('(max-width:760px)').matches; /* phones: the art darkens sooner, since the long About text slides over it */
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
@@ -1342,10 +1343,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.15)
   .fromTo('.portal',{'--bf':0},{'--bf':1,duration:.4,ease:'none',immediateRender:false},.15)
   .fromTo('.portal',{'--tilt':1},{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false},0)
-  .fromTo('.hdim',{opacity:0},{opacity:.3,duration:.3,ease:'none',immediateRender:false},.3);
+  .fromTo('.hdim',{opacity:0},MOB?{opacity:.94,duration:.36,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
- gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:'top 80%',end:'bottom 45%',scrub:true}});
+ gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 98%':'top 80%',end:MOB?'bottom 72%':'bottom 45%',scrub:true}});
  gsap.from('#about .skills li',{x:-30,opacity:0,stagger:.07,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'#about .skills',start:'top 85%'}});
  gsap.from('.stats div',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
 
