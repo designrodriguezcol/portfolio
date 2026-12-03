@@ -251,7 +251,7 @@ html.lb-open{overflow:hidden}
 /* expresito: a box-shaped diamond that unfolds */
 #expresito .mask{clip-path:polygon(50% calc(50% - 15vmin - var(--k)*110vmax),calc(50% + 15vmin + var(--k)*110vmax) 50%,50% calc(50% + 15vmin + var(--k)*110vmax),calc(50% - 15vmin - var(--k)*110vmax) 50%)}
 #expresito .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 58%,#c8742f 0,#7a3514 38%,#2a0c08 72%,#120509 100%)}
-#expresito .ch{top:4%;height:92%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+#expresito .ch{top:2%;height:96%}
 #expresito .ttl{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:center;font-size:clamp(56px,15vw,260px);pointer-events:none;white-space:nowrap}
 #expresito .ttl .ln{display:block;overflow:hidden;padding:.06em .02em 0;line-height:.95}
 #expresito .ttl .ln span{display:inline-block;will-change:transform}
@@ -457,7 +457,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 </section>
 
 <section id="expresito" class="cs">
- <div class="mask"><div class="bg"></div><img class="ch" src="img/expresito.webp" srcset="img/expresito-sm.webp 540w, img/expresito.webp 1080w" sizes="(max-width:760px) 100vw, 70vh" width="1080" height="1350" alt="Expresito, personaje 3D en forma de caja con casco de ingeniero" loading="lazy" decoding="async"></div>
+ <div class="mask"><div class="bg"></div><canvas class="ch" id="exCv" width="640" height="1138" role="img" aria-label="Expresito, personaje 3D en forma de caja con casco de ingeniero, animado"></canvas></div>
  <div class="fade"></div>
  <h2 class="disp ttl" aria-label="Expresito">Expresito</h2>
  <div class="info">
@@ -674,6 +674,20 @@ const SOCIAL=[
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()})),{rootMargin:'200px 0px'}).observe(document.getElementById('social'));
 }
 {const t=document.querySelector('#expresito .ttl');t.innerHTML='<span class="ln" aria-hidden="true">'+[...t.textContent].map(c=>`<span>${c}</span>`).join('')+'</span>'}
+/* Expresito: 178-frame render sequence painted on a canvas, driven by scroll */
+const EXSEQ=(()=>{
+ const cv=document.getElementById('exCv'),g=cv.getContext('2d'),N=178,img=new Array(N);let want=0,shown=-1,started=false;
+ const src=i=>`img/expresito-seq/${String(i).padStart(3,'0')}.webp`;
+ const paint=i=>{let k=i;while(k>0&&!(img[k]&&img[k].complete&&img[k].naturalWidth))k--; // nearest loaded frame at or before i
+  const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
+ const load=()=>{if(started)return;started=true;
+  const order=[0,...Array.from({length:N-1},(_,i)=>i+1)];let next=0;
+  const pump=()=>{if(next>=order.length)return;const i=order[next++],im=new Image();im.decoding='async';
+   im.onload=()=>{img[i]=im;if(i<=want)paint(want);pump()};im.onerror=pump;im.src=src(i)};
+  for(let c=0;c<6;c++)pump()};
+ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('expresito'));
+ return{N,go:f=>{want=Math.max(0,Math.min(N-1,Math.round(f)));paint(want)},load};
+})();
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
 say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -1170,13 +1184,15 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* expresito: diamond opens, the box turns to face you, the word scatters */
  {
   const L=[...document.querySelectorAll('#expresito .ttl .ln span')];
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=220%',scrub:1.2,pin:true}})
+  const seq={f:0};
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=560%',scrub:1,pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
-   .fromTo('#expresito .ch',{scale:1.35,rotate:-10,yPercent:6},{scale:1,rotate:0,yPercent:0,duration:.85,ease:'power2.out'},0)
+   .fromTo('#expresito .ch',{scale:1.2},{scale:1,duration:.85,ease:'power2.out'},0)
    .fromTo('#expresito .bg',{scale:1.3},{scale:1,duration:.9,ease:'power1.out'},0)
-   .fromTo('#expresito .fade',{opacity:0},{opacity:1,duration:.2},.65)
-   .fromTo('#expresito .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},.75)
-   .to({},{duration:.05},.95);
+   .fromTo(seq,{f:0},{f:EXSEQ.N-1,duration:2.2,ease:'none',onUpdate:()=>EXSEQ.go(seq.f)},.1)
+   .fromTo('#expresito .fade',{opacity:0},{opacity:1,duration:.2},1.2)
+   .fromTo('#expresito .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},1.3)
+   .to({},{duration:.1},2.3);
   tl.fromTo(L,{yPercent:0},{yPercent:-112,duration:.32,ease:'power2.inOut',stagger:{each:.03,from:'center'}},.04)
     .fromTo('#expresito .ttl',{letterSpacing:'0em'},{letterSpacing:'.06em',duration:.5,ease:'power2.in'},.05);
  }
@@ -1222,6 +1238,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  document.querySelector('#stele .fade').style.opacity=1;
  document.querySelector('#stele .mask .art').style.transform='none';
  document.querySelectorAll('.cs .mask').forEach(m=>m.style.setProperty('--k','1'));
+ EXSEQ.load();setTimeout(()=>EXSEQ.go(70),800);
  document.querySelectorAll('.cs .info,.cs .fade,#fia .steps').forEach(e=>e.style.opacity=1);
  document.querySelectorAll('#fia .ly').forEach(e=>e.style.setProperty('--w','0'));
  document.querySelectorAll('#fia .t,#expresito .ttl').forEach(e=>e.style.opacity=0);
