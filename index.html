@@ -250,6 +250,7 @@ html.lb-open{overflow:hidden}
 .cs .info p{margin:6px 0 0}
 /* expresito: a box-shaped diamond that unfolds */
 #expresito .mask{clip-path:polygon(50% calc(50% - 15vmin - var(--k)*110vmax),calc(50% + 15vmin + var(--k)*110vmax) 50%,50% calc(50% + 15vmin + var(--k)*110vmax),calc(50% - 15vmin - var(--k)*110vmax) 50%)}
+#expresito .xo{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 45%,#0b0708 88%);-webkit-backdrop-filter:blur(var(--xb,0px));backdrop-filter:blur(var(--xb,0px))}
 #expresito .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 58%,#c8742f 0,#7a3514 38%,#2a0c08 72%,#120509 100%)}
 #expresito .ch{left:50%;top:50%;width:min(125vw,calc(126svh*.72));height:auto;aspect-ratio:864/1200;translate:-50% -50%;object-fit:fill}
 #expresito .end{position:absolute;left:50%;top:50%;height:min(94svh,calc(100vw*1.25));width:auto;translate:-50% -48%;opacity:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
@@ -276,7 +277,7 @@ html.lb-open{overflow:hidden}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #fia .t,#expresito .ttl{flex-direction:column;justify-content:center;gap:52svh}
  #expresito .ttl{gap:0;align-items:center}
- #fia .steps{top:auto;bottom:150px;right:auto;left:max(5vw,16px);translate:none;grid-auto-flow:column;gap:16px;font-size:11px}
+ #fia .steps{top:76px;bottom:auto;right:max(5vw,16px);left:max(5vw,16px);translate:none;grid-auto-flow:column;justify-content:space-between;gap:10px;font-size:10px}
  #fia .steps li b{font-size:16px}
  #fia .steps li.on{transform:translateY(-4px)}
  .cs .info{right:max(5vw,16px);max-width:none;bottom:28px}
@@ -460,6 +461,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <section id="expresito" class="cs">
  <div class="mask"><div class="bg"></div><canvas class="ch" id="exCv" width="864" height="1200" role="img" aria-label="Expresito, personaje 3D en forma de caja con casco de ingeniero, animado"></canvas><img class="end" src="img/expresito-end.webp" srcset="img/expresito-end-sm.webp 640w, img/expresito-end.webp 1080w" sizes="(max-width:760px) 100vw, 75vh" width="1080" height="1350" alt="Expresito saludando" loading="lazy" decoding="async"></div>
  <div class="fade"></div>
+ <div class="xo" aria-hidden="true"></div>
  <h2 class="disp ttl" aria-label="Expresito">Expresito</h2>
  <div class="info">
   <span class="tag">Personaje 3D · Rigging y animación · World Cargo Group</span>
@@ -1186,7 +1188,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  {
   const L=[...document.querySelectorAll('#expresito .ttl .ln span')];
   const seq={f:0},F0=.1,FD=2.2,at=f=>F0+FD*f/(EXSEQ.N-1),X=at(EXSEQ.N-1-17); // crossfade over the last 17 frames
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=640%',scrub:1,pin:true}})
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=740%',scrub:1,pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#expresito .ch',{scale:1.2},{scale:1,duration:.85,ease:'power2.out'},0)
    .fromTo('#expresito .bg',{scale:1.3},{scale:1,duration:.9,ease:'power1.out'},0)
@@ -1196,7 +1198,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    .fromTo('#expresito .bg',{filter:'brightness(1)'},{filter:'brightness(1.12)',duration:.5,ease:'power1.out'},X)
    .fromTo('#expresito .fade',{opacity:0},{opacity:1,duration:.2},X+.4)
    .fromTo('#expresito .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},X+.45)
-   .to({},{duration:.35},X+.65);
+   .to({},{duration:.35},X+.65)
+   .fromTo('#expresito .xo',{opacity:0,'--xb':'0px'},{opacity:1,'--xb':'14px',duration:.4,ease:'power1.in'},X+1.0)
+   .to('#expresito .info',{opacity:0,duration:.2},X+1.05);
   tl.fromTo(L,{yPercent:0},{yPercent:-112,duration:.32,ease:'power2.inOut',stagger:{each:.03,from:'center'}},.04)
     .fromTo('#expresito .ttl',{letterSpacing:'0em'},{letterSpacing:'.06em',duration:.5,ease:'power2.in'},.05);
  }
