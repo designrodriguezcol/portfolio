@@ -237,6 +237,8 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  .portal{-webkit-mask-image:none;mask-image:none;clip-path:circle(var(--rx) at var(--cx) var(--cy));transform-origin:var(--cx) var(--cy);
   --ps:calc(var(--pi)*var(--pk0,.2) + var(--po)*(1 - var(--pk0,.2)));transform:scale(var(--ps));will-change:transform}
  .shade{transform:scale(calc(1 / max(var(--ps),.001)));transform-origin:var(--cx) var(--cy)}
+ /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
+ .name.fly .lg-m,.name.fly .lg-s{filter:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
  #heroArt .bg{-webkit-mask-image:none;mask-image:none}
  #heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
@@ -1335,10 +1337,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
- const MOB=!fineP||matchMedia('(max-width:760px)').matches; /* phones: the art darkens sooner, since the long About text slides over it */
+ const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'); /* phones: the art darkens sooner, since the long About text slides over it */
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1,
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
-   onUpdate:self=>{const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+   onUpdate:self=>{if(!fineP)nameEl.classList.toggle('fly',self.progress>.02);const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
