@@ -403,6 +403,15 @@ a.so-t:hover video{transform:scale(1.06)}
 .tools li:nth-last-child(-n+3) .tip{left:auto;right:-6px;transform:translate(0,8px) scale(.96);transform-origin:90% 100%}
 .tools li:nth-last-child(-n+3):hover .tip,.tools li:nth-last-child(-n+3):focus-visible .tip{transform:none}
 .tools li:nth-last-child(-n+3) .tip::after{left:auto;right:26px;margin-left:0}
+.svc-head{container-type:inline-size}
+@container (max-width:540px){
+ .tools{display:grid;grid-template-columns:repeat(4,54px)}
+ .tools li:nth-child(n) .tip{left:-6px;right:auto;max-width:min(240px,62vw);transform:translate(0,8px) scale(.96);transform-origin:10% 100%}
+ .tools li:nth-child(n):hover .tip,.tools li:nth-child(n):focus-visible .tip{transform:none}
+ .tools li:nth-child(n) .tip::after{left:26px;right:auto;margin-left:0}
+ .tools li:nth-child(4n) .tip{left:auto;right:-6px;transform-origin:90% 100%}
+ .tools li:nth-child(4n) .tip::after{left:auto;right:26px}
+}
 /* contact */
 #contact{background:var(--red);color:var(--bg);overflow:hidden}
 #contact h2{font-size:clamp(72px,19vw,320px);line-height:.85;background:linear-gradient(90deg,var(--bg) 50%,transparent 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px var(--bg)}
