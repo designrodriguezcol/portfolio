@@ -277,9 +277,10 @@ html.lb-open{overflow:hidden}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #fia .t,#expresito .ttl{flex-direction:column;justify-content:center;gap:52svh}
  #expresito .ttl{gap:0;align-items:center}
- #fia .steps{top:76px;bottom:auto;right:max(5vw,16px);left:max(5vw,16px);translate:none;grid-auto-flow:column;justify-content:space-between;gap:10px;font-size:10px}
+ #fia .steps{top:74px;bottom:auto;right:max(5vw,16px);left:max(5vw,16px);translate:none;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:11px}
+ #fia .steps li{white-space:nowrap}
  #fia .steps li b{font-size:16px}
- #fia .steps li.on{transform:translateY(-4px)}
+ #fia .steps li.on{transform:none}
  .cs .info{right:max(5vw,16px);max-width:none;bottom:28px}
  #fia .ch{top:8%;height:84%}
 }
