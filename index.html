@@ -170,7 +170,32 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 .w-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(56px,7vw,100px) max(5vw,16px) 28px}
 .w-head h2{font-size:clamp(56px,10vw,150px)}
 .w-head p{margin:0;max-width:36ch;color:var(--dim)}
-.track{display:flex;gap:clamp(20px,3vw,48px);padding:0 max(5vw,16px) 64px;width:max-content}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:0 max(5vw,16px) clamp(64px,8vw,120px);align-items:start}
+.track .card:nth-child(2){margin-top:clamp(40px,7vw,120px)}
+.track .card:nth-child(3){margin-top:clamp(20px,3.5vw,60px)}
+.card .art{overflow:hidden;border-radius:6px}
+.card .art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.card:hover .art img{transform:scale(1.06)}
+.card .glare{position:absolute;inset:0;border-radius:6px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .4s;mix-blend-mode:overlay}
+.card:hover .glare{opacity:1}
+.card .tilt{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center}
+#lb[hidden]{display:none}
+.lb-bg{position:absolute;inset:0;background:rgba(10,3,4,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lb-fig{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+.lb-fig img{display:block;max-width:min(88vw,1100px);max-height:calc(100svh - 150px);width:auto;height:auto;border-radius:6px;box-shadow:0 40px 120px -20px rgba(0,0,0,.9);pointer-events:auto;will-change:transform}
+.lb-fig figcaption{display:flex;gap:14px;align-items:baseline;font-size:14px;color:var(--dim)}
+.lb-fig figcaption b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+.lb-btn,.lb-x{position:absolute;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(239,230,220,.08);color:var(--ink);cursor:pointer;transition:background-color .3s,transform .3s}
+.lb-btn{top:50%;width:58px;height:58px;margin-top:-29px}
+.lb-btn:hover,.lb-x:hover{background:var(--red)}
+.lb-prev{left:max(2.5vw,12px)}.lb-next{right:max(2.5vw,12px)}
+.lb-prev:hover{transform:translateX(-4px)}.lb-next:hover{transform:translateX(4px)}
+.lb-x{top:max(2.5vw,14px);right:max(2.5vw,14px);width:48px;height:48px}
+.lb-btn svg,.lb-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-n{position:absolute;left:max(2.5vw,14px);top:max(2.5vw,14px);font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.06em;line-height:48px}
+html.lb-open{overflow:hidden}
 .card{width:clamp(270px,30vw,440px);flex:none;text-decoration:none;display:block}
 .frame{aspect-ratio:4/5;perspective:900px;position:relative}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -240,7 +265,11 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media(max-width:760px){
  nav ul li:not(:last-child){display:none}
  #about .wrap{grid-template-columns:1fr}
- .track{flex-direction:column;width:auto;padding-bottom:40px}
+ .track{grid-template-columns:1fr;padding-bottom:40px}
+ .track .card:nth-child(n){margin-top:0}
+ .lb-btn{top:auto;bottom:18px;margin-top:0;width:52px;height:52px}
+ .lb-fig img{max-width:94vw;max-height:calc(100svh - 190px)}
+ .lb-fig{margin-bottom:56px}
  .card{width:100%}
  .svc li{grid-template-columns:2.5em minmax(0,1fr);gap:8px 16px}
  .svc li p{grid-column:2}
@@ -271,7 +300,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar música" data-hover><i></i><i></i><i></i><i></i><span>Sonido</span><em class="snd-hint" id="sndHint" aria-hidden="true"><b>Silenciar</b><svg viewBox="0 0 40 12" width="34" height="12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></button>
  <ul>
   <li><a href="#about">Sobre mí</a></li>
-  <li><a href="#works">Trabajo</a></li>
+  <li><a href="#works">Arte digital</a></li>
   <li><a href="#services">Servicios</a></li>
   <li><a href="#contact">Contacto</a></li>
  </ul>
@@ -322,11 +351,20 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
 <section id="works">
  <div class="w-head">
-  <h2>Trabajo<br>selecto</h2>
-  <p>Concept art de vehículos, bustos en 3D, flash de tatuaje, identidades y campañas sociales. Pasa el cursor para ver cada pieza en profundidad.</p>
+  <h2>Arte<br>digital</h2>
+  <p>Ilustración, pósters y diseño de tatuaje pintados a mano en digital. Haz clic en cada pieza para verla completa.</p>
  </div>
  <div class="track" id="track"></div>
 </section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes" hidden>
+ <div class="lb-bg" data-close></div>
+ <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><b id="lbT"></b><span id="lbS"></span></figcaption></figure>
+ <button class="lb-btn lb-prev" id="lbPrev" aria-label="Imagen anterior" data-hover><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button class="lb-btn lb-next" id="lbNext" aria-label="Imagen siguiente" data-hover><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+ <button class="lb-x" id="lbX" aria-label="Cerrar" data-hover data-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <span class="lb-n" id="lbN">01 / 03</span>
+</div>
 
 <section id="stele">
  <div class="mask"><div class="art" id="steleArt"><picture><source type="image/webp" srcset="img/stele-sm.webp 960w, img/stele-lg.webp 1920w" sizes="100vw"><img src="img/stele-lg.jpg" srcset="img/stele-sm.jpg 960w, img/stele-lg.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Render del superdeportivo Crimson Stele" decoding="async"></picture></div></div>
@@ -445,18 +483,9 @@ function art(kind,seed,img){
 
 /* data: titles and dates from javigraphero.com/portfolio */
 const WORKS=[
- {t:'Pumping Blood',s:'Crimson Stele',d:'Abr 2026',c:'3D · Blender',k:'stele',img:''},
- {t:'Infernus Rider',s:'Ilustración',d:'Oct 2025',c:'Ilustración',k:'rider',img:''},
- {t:'Attack Titan Bust',s:'Escultura digital',d:'Ago 2025',c:'3D',k:'titan',img:''},
- {t:'Bucephalus',s:'Trapped in a Labyrinth',d:'Ago 2025',c:'Ilustración',k:'maze',img:''},
- {t:'Stylus Snake',s:'Tattoo design',d:'Ago 2025',c:'Tatuaje',k:'snake',img:''},
- {t:'UFC Fight Night',s:'3D Work',d:'Ago 2025',c:'3D · 3ds Max',k:'octagon',img:''},
- {t:'Black Panther',s:'Poster',d:'Ago 2025',c:'Póster',k:'panther',img:''},
- {t:'Oculus Quest',s:'Art Prints',d:'Ago 2025',c:'Ilustración',k:'oculus',img:''},
- {t:'Maderos',s:'Imagotipo',d:'Ago 2025',c:'Branding',k:'maderos',img:''},
- {t:'Tattoo Ozo Estudio',s:'Identificador',d:'Ago 2025',c:'Branding',k:'ozo',img:''},
- {t:'World Cargo Group',s:'Social media',d:'Ago 2025',c:'Diseño gráfico',k:'cargo',img:''},
- {t:'GIVAX Store',s:'Tienda',d:'Ago 2025',c:'Diseño gráfico',k:'givax',img:''}
+ {t:'Stylus Snake',s:'Diseño de tatuaje',d:'Ago 2025',c:'Tatuaje',k:'snake',w:1400,h:1812},
+ {t:'Black Panther',s:'Póster fan art',d:'Ago 2025',c:'Póster',k:'panther',w:1400,h:1812},
+ {t:'Infernus Rider',s:'Póster para Royal Enfield',d:'Oct 2025',c:'Ilustración',k:'rider',w:1400,h:2163}
 ];
 const SVC=[
  {t:'Pósters',p:'Carteles de cine, eventos y fan art con composición cinematográfica y tipografía de impacto.',k:'panther'},
@@ -468,8 +497,8 @@ const SVC=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" href="https://javigraphero.com/portfolio" data-hover>
- <div class="frame"><div class="tilt"><div class="art">${art(w.k,i+1,w.img&&esc(w.img))}</div></div></div>
+document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" href="img/art-${w.k}-lg.webp" data-i="${i}" data-hover aria-label="Ver ${esc(w.t)} completa">
+ <div class="frame"><div class="tilt"><div class="art"><img src="img/art-${w.k}-sm.webp" width="720" height="${Math.round(720*w.h/w.w)}" alt="${esc(w.t)} · ${esc(w.s)}" loading="lazy" decoding="async"></div><i class="glare"></i></div></div>
  <div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
@@ -526,10 +555,75 @@ if(fineP&&!reduce){
 }
 document.querySelectorAll('.card').forEach(c=>{
  const t=c.querySelector('.tilt');
- c.addEventListener('pointermove',e=>{if(reduce)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg)`});
+ c.addEventListener('pointermove',e=>{if(reduce)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`;t.style.setProperty('--gx',(x+.5)*100+'%');t.style.setProperty('--gy',(y+.5)*100+'%')});
  c.addEventListener('pointerleave',()=>t.style.transform='');
 });
 
+/* lightbox: the clicked piece lifts out of its card to full size; arrows, keys and swipe browse the rest */
+{
+ const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),T=document.getElementById('lbT'),S=document.getElementById('lbS'),N=document.getElementById('lbN');
+ const cards=[...document.querySelectorAll('#track .card')];
+ let cur=0,busy=false,lastFocus=null;
+ const pad=n=>String(n).padStart(2,'0');
+ const src=i=>`img/art-${WORKS[i].k}-lg.webp`;
+ const fill=i=>{const w=WORKS[i];img.src=src(i);img.width=w.w;img.height=w.h;img.alt=`${w.t} · ${w.s}`;T.textContent=w.t;S.textContent=`${w.s} · ${w.d}`;N.textContent=`${pad(i+1)} / ${pad(WORKS.length)}`};
+ const preload=i=>{const p=new Image();p.src=src((i+WORKS.length)%WORKS.length)};
+ const G=()=>window.gsap&&!reduce;
+ const flip=(a,b)=>{const k=a.width/b.width;return{x:a.left+a.width/2-(b.left+b.width*k/2)-0,y:a.top+a.height/2-(b.top+b.height*k/2),scale:k}};
+ const lock=on=>{root.classList.toggle('lb-open',on);const l=window.__lenis;if(l)on?l.stop():l.start()};
+ function open(i){
+  if(busy||!lb.hidden)return;cur=i;lastFocus=document.activeElement;fill(i);lb.hidden=false;lock(true);
+  preload(i+1);preload(i-1);
+  const thumb=cards[i].querySelector('.art img');
+  if(!G()){document.getElementById('lbX').focus();return}
+  busy=true;
+  const go=()=>{
+   const a=thumb.getBoundingClientRect(),b=img.getBoundingClientRect();
+   gsap.set(img,{transformOrigin:'0 0'});
+   gsap.timeline({onComplete:()=>{busy=false;document.getElementById('lbX').focus()}})
+    .fromTo('.lb-bg',{opacity:0},{opacity:1,duration:.5,ease:'power2.out'},0)
+    .fromTo(img,{...flip(a,b),rotateZ:0,opacity:1},{x:0,y:0,scale:1,duration:.85,ease:'expo.out'},0)
+    .fromTo('.lb-fig figcaption,.lb-btn,.lb-x,.lb-n',{opacity:0,y:14},{opacity:1,y:0,duration:.5,stagger:.05,ease:'power2.out'},.3);
+  };
+  img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
+ }
+ function close(){
+  if(busy||lb.hidden)return;
+  const done=()=>{lb.hidden=true;lock(false);window.gsap&&gsap.set(img,{clearProps:'all'});busy=false;lastFocus&&lastFocus.focus({preventScroll:true})};
+  if(!G())return done();
+  busy=true;
+  const thumb=cards[cur].querySelector('.art img'),a=thumb.getBoundingClientRect(),b=img.getBoundingClientRect();
+  const vis=a.bottom>0&&a.top<innerHeight;
+  gsap.timeline({onComplete:done})
+   .to('.lb-fig figcaption,.lb-btn,.lb-x,.lb-n',{opacity:0,duration:.2},0)
+   .to(img,vis?{...flip(a,b),rotateZ:0,opacity:1,duration:.6,ease:'expo.inOut'}:{opacity:0,scale:.92,duration:.35,ease:'power2.in'},0)
+   .to('.lb-bg',{opacity:0,duration:.45,ease:'power2.in'},.15);
+ }
+ function step(d){
+  if(busy||lb.hidden)return;const next=(cur+d+WORKS.length)%WORKS.length;
+  if(!G()){cur=next;fill(cur);return}
+  busy=true;
+  gsap.timeline()
+   .to(img,{x:-60*d,opacity:0,rotateZ:-2*d,duration:.28,ease:'power2.in'})
+   .to('.lb-fig figcaption',{opacity:0,duration:.2},0)
+   .add(()=>{cur=next;fill(cur);preload(cur+d);
+     const show=()=>gsap.timeline({onComplete:()=>busy=false})
+       .fromTo(img,{x:60*d,opacity:0,rotateZ:2*d,scale:.96},{x:0,opacity:1,rotateZ:0,scale:1,duration:.55,ease:'expo.out'})
+       .to('.lb-fig figcaption',{opacity:1,duration:.35},.15);
+     img.complete&&img.naturalWidth?show():img.addEventListener('load',show,{once:true})});
+ }
+ cards.forEach((c,i)=>c.addEventListener('click',e=>{e.preventDefault();open(i)}));
+ document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
+ document.getElementById('lbNext').addEventListener('click',()=>step(1));
+ lb.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',close));
+ addEventListener('keydown',e=>{if(lb.hidden)return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+ let sx=null,sy=0;
+ lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
+}
 /* nav logo: hidden on the hero, appears once the about section arrives */
 const navLogo=document.getElementById('navLogo'),about=document.getElementById('about');
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
@@ -813,7 +907,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
  root.classList.add('gs');
  try{
-  const lenis=new Lenis({lerp:.085,smoothWheel:true});
+  const lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   /* anchor jumps stop a little before the section so it never sits under the menu; About gets extra breathing room */
@@ -842,12 +936,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  const mm=gsap.matchMedia();
  mm.add('(min-width:761px)',()=>{
-  const track=document.getElementById('track');
-  const dist=()=>track.scrollWidth-innerWidth;
-  const h=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#works',start:'top top',end:()=>'+='+dist(),scrub:1,pin:true,invalidateOnRefresh:true}});
-  track.querySelectorAll('.card').forEach(c=>{
-   gsap.fromTo(c.querySelector('.frame'),{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:h,start:'left 100%',end:'left 55%',scrub:true}});
-   gsap.fromTo(c.querySelector('.art'),{scale:1.4,rotate:-4},{scale:1,rotate:0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:h,start:'left 100%',end:'right 0%',scrub:true}});
+  document.querySelectorAll('#track .card').forEach((c,i)=>{
+   gsap.fromTo(c.querySelector('.frame'),{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 35%',scrub:true}});
+   gsap.fromTo(c.querySelector('.art'),{scale:1.25,rotate:i===1?3:-3},{scale:1,rotate:0,ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 20%',scrub:true}});
+   gsap.fromTo(c,{y:80+i*50},{y:-(i*30),ease:'none',scrollTrigger:{trigger:'#works',start:'top bottom',end:'bottom top',scrub:true}});
   });
  });
  mm.add('(max-width:760px)',()=>{
