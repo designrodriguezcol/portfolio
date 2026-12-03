@@ -677,7 +677,7 @@ const SOCIAL=[
 {const t=document.querySelector('#expresito .ttl');t.innerHTML='<span class="ln" aria-hidden="true">'+[...t.textContent].map(c=>`<span>${c}</span>`).join('')+'</span>'}
 /* Expresito: 178-frame render sequence painted on a canvas, driven by scroll */
 const EXSEQ=(()=>{
- const cv=document.getElementById('exCv'),g=cv.getContext('2d'),N=178,img=new Array(N);let want=0,shown=-1,started=false;
+ const cv=document.getElementById('exCv'),g=cv.getContext('2d'),N=161,img=new Array(N);let want=0,shown=-1,started=false;
  const src=i=>`img/expresito-seq2/${String(i).padStart(3,'0')}.webp`;
  const paint=i=>{let k=i;while(k>0&&!(img[k]&&img[k].complete&&img[k].naturalWidth))k--; // nearest loaded frame at or before i
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
@@ -1185,7 +1185,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* expresito: diamond opens, the box turns to face you, the word scatters */
  {
   const L=[...document.querySelectorAll('#expresito .ttl .ln span')];
-  const seq={f:0},F0=.1,FD=2.2,at=f=>F0+FD*f/(EXSEQ.N-1),X=at(160); // crossfade starts ~17 frames before the end
+  const seq={f:0},F0=.1,FD=2.2,at=f=>F0+FD*f/(EXSEQ.N-1),X=at(EXSEQ.N-1-17); // crossfade over the last 17 frames
   const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=640%',scrub:1,pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#expresito .ch',{scale:1.2},{scale:1,duration:.85,ease:'power2.out'},0)
