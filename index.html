@@ -1383,7 +1383,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo(fineP?'.hdim':'#heroArt .bg',fineP?{opacity:0}:{opacity:1},fineP?(MOB?{opacity:.94,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false}):{opacity:0,duration:.37,ease:'power1.in',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
- gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 100%':'top 100%',end:MOB?'bottom 86%':'bottom 96%',scrub:true}});
+ gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 100%':'top 96%',end:MOB?'bottom 86%':'bottom 80%',scrub:true}});
  gsap.from('#about .skills li',{x:-30,opacity:0,stagger:.07,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'#about .skills',start:'top 85%'}});
  gsap.from('.stats div',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
 
