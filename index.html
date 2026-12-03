@@ -693,10 +693,10 @@ function art(kind,seed,img){
 
 /* data: titles and dates from javigraphero.com/portfolio */
 const WORKS=[
- {t:'Stylus Snake',s:'Diseño de tatuaje',d:'Ago 2025',c:'Tatuaje',k:'snake',w:1400,h:1812},
- {t:'Black Panther',s:'Póster homenaje',d:'Ago 2025',c:'Póster',k:'panther',w:1400,h:1812},
- {t:'Infernus Rider',s:'Póster para Royal Enfield',d:'Oct 2025',c:'Ilustración',k:'rider',w:1400,h:2163},
- {t:'Tattoo Ozo Estudio',s:'Identificador',d:'Ago 2025',c:'Identidad visual',k:'ozo2',w:586,h:771}
+ {t:'Stylus Snake',s:'Diseño de tatuaje',c:'Tatuaje',k:'snake',w:1400,h:1812},
+ {t:'Black Panther',s:'Póster homenaje',c:'Póster',k:'panther',w:1400,h:1812},
+ {t:'Infernus Rider',s:'Póster para Royal Enfield',c:'Ilustración',k:'rider',w:1400,h:2163},
+ {t:'Tattoo Ozo Estudio',s:'Identificador',c:'Identidad visual',k:'ozo2',w:586,h:771}
 ];
 const SVC=[
  {t:'Pósters',p:'Carteles de cine, eventos y homenajes con composición cinematográfica y tipografía de impacto.',k:'panther'},
@@ -710,7 +710,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" href="img/art-${w.k}-lg.webp" data-i="${i}" data-hover aria-label="Ver ${esc(w.t)} completa">
  <div class="frame"><div class="tilt"><div class="art"><img src="img/art-${w.k}-sm.webp" width="720" height="${Math.round(720*w.h/w.w)}" alt="${esc(w.t)} · ${esc(w.s)}" loading="lazy" decoding="async"></div><i class="glare"></i></div></div>
- <div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
+ <div class="cap"><h3>${esc(w.t)}</h3></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
 /* social media pieces. Images: {t,c,f:'pt',img:'name'} -> img/social/name-sm|lg.webp. Videos: {t,c,f:'st',vid:'name'} -> video/social/name(.mp4|-prev.mp4|-poster.webp) */
 const FMT={sq:'Publicación',pt:'Publicación',st:'Video corto'};
 const SOCIAL=[
@@ -843,7 +843,7 @@ document.querySelectorAll('.card').forEach(c=>{
 {
  const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),vid=document.getElementById('lbVid'),T=document.getElementById('lbT'),S=document.getElementById('lbS'),N=document.getElementById('lbN');
  const GAL={
-  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp`,w:w.w,h:w.h,t:w.t,s:`${w.s} · ${w.d}`})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
+  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp`,w:w.w,h:w.h,t:w.t,s:w.s})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
   social:{items:SOCIAL.map(p=>p.vid?{vid:`video/social/${p.vid}.mp4`,poster:`video/social/${p.vid}-poster.webp`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}:{src:`img/social/${p.img}-lg.webp`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}),
    thumbs:()=>{const o=[];document.querySelectorAll('#social .so-t[data-i]').forEach(t=>o[+t.dataset.i]=t.querySelector('img,video'));return o}}
  };
