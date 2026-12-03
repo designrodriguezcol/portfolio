@@ -206,7 +206,6 @@ html.lb-open{overflow:hidden}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card .art .l1{border-radius:6px}
 .frame{--rv:0}
-.card .art>svg,.card .art>img{-webkit-mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%))}
 .card .art .l2,.card .art .l3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art .l2{transform:translateZ(70px) scale(.92)}
 .card:hover .art .l3{transform:translateZ(160px) scale(.82)}
@@ -944,13 +943,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  const mm=gsap.matchMedia();
  mm.add('(min-width:761px)',()=>{
   document.querySelectorAll('#track .card').forEach((c,i)=>{
-   gsap.fromTo(c.querySelector('.frame'),{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 35%',scrub:true}});
    gsap.fromTo(c.querySelector('.art'),{scale:1.25,rotate:i%2?3:-3},{scale:1,rotate:0,ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 20%',scrub:true}});
    gsap.fromTo(c,{y:80+(i%2)*60},{y:-((i%2)*40),ease:'none',scrollTrigger:{trigger:'#works',start:'top bottom',end:'bottom top',scrub:true}});
   });
  });
  mm.add('(max-width:760px)',()=>{
-  document.querySelectorAll('.card .frame').forEach(t=>gsap.fromTo(t,{'--rv':1},{'--rv':0,ease:'none',scrollTrigger:{trigger:t,start:'top 95%',end:'top 40%',scrub:true}}));
  });
 
  /* stele: arched mask grows to full screen, title splits */
