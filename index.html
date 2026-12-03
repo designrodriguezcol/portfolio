@@ -531,7 +531,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const BPM=96,STEP=60/BPM/4,DECAY=.2,N=168;
  const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
  const rings=[],vals=new Float32Array(N);
- const TS=360,trR=new Float32Array(TS),trT=new Float32Array(TS).fill(-9);let head=0,td=null,REV=2.5;
+ const TS=360,trR=new Float32Array(TS),trT=new Float32Array(TS).fill(-9),trF=new Float32Array(TS);let head=0,td=null,REV=2.5;
  const SONG_BAR=4*60/175,SONG_OFF=.184; // measured from the track: 175 bpm, first downbeat at 0.184 s
  let on=true,dpr=1,lastHit=-1;
  /* music */
@@ -580,7 +580,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
      fluxAvg=fluxAvg*.92+flux*.08;
      const lvl=Math.min(1,gain.gain.value/VOL);lv=lvl;
      f=Math.max(onS*Math.exp(-(t-lastOn)/DECAY),hi*.06)*lvl;hi*=lvl;
-     for(let i=0;i<N;i++){const k=i<N/2?i:N-1-i,fr=60*Math.pow(200,k/(N/2)),v=data[Math.min(data.length-1,Math.round(fr/hz))]/255;sm[i]=sm[i]*.55+v*.45;vals[i]=sm[i]*sm[i]*1.5*lvl}
+     for(let i=0;i<N;i++){const k=i<N/2?i:N-1-i,fr=60*Math.pow(200,k/(N/2)),v=data[Math.min(data.length-1,Math.round(fr/hz))]/255;sm[i]=sm[i]*.55+v*.45;vals[i]=sm[i]*sm[i]*(.9+Math.min(1.4,f)**2*1.1)*lvl}
     }else{
      const idx=Math.floor(t/STEP);let hitI=-1,hitW=0;
      for(let k=0;k<16;k++){const i=idx-k;if(i<0)break;const w=BAR[((i%16)+16)%16];if(w){const bar=Math.floor(i/16),acc=(i%16===0&&bar%4===0)?1.4:1;hitI=i;hitW=w*acc;f=hitW*Math.exp(-(t-i*STEP)/DECAY);break}}
@@ -614,16 +614,17 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
      let steps=(target-head+TS)%TS;if(steps>TS*.6){head=target;steps=0}
      for(let k=1;k<=steps;k++){
       head=(head+1)%TS;const a=head/TS*Math.PI*2-Math.PI/2;let d;
-      if(live&&td){const j=Math.floor((k/steps)*(td.length-1));d=(td[j]-128)/128*(26+lv*30)*lv}
-      else d=(Math.sin(a*9+t*21)*.55+Math.sin(a*23-t*33)*.3+Math.sin(a*41+t*47)*.15)*(4+f*30);
-      trR[head]=r0+30+d;trT[head]=t;
+      const hitAmp=Math.min(1.6,f)**2;
+      if(live&&td){const j=Math.floor((k/steps)*(td.length-1));d=(td[j]-128)/128*(12+hitAmp*78)*lv}
+      else d=(Math.sin(a*9+t*21)*.55+Math.sin(a*23-t*33)*.3+Math.sin(a*41+t*47)*.15)*(3+hitAmp*52);
+      trR[head]=r0+30+d;trT[head]=t;trF[head]=Math.min(1.4,f);
      }
      g.lineJoin='round';
      for(let pass=0;pass<2;pass++){
-      g.lineWidth=pass?1.8:7;
       for(let k=1;k<TS*.92;k++){
        const i=(head-k+TS)%TS,i2=(i+1)%TS,age=t-trT[i];if(age>REV*.95||trT[i2]<0)continue;
-       const fa=(1-k/(TS*.92))**1.6;
+       const hp=trF[i]*trF[i],fa=Math.min(1,(1-k/(TS*.92))**1.6*(.7+hp*.6));
+       g.lineWidth=pass?1.4+hp*2.6:5+hp*12;
        const a1=i/TS*Math.PI*2-Math.PI/2,a2=i2/TS*Math.PI*2-Math.PI/2;
        g.strokeStyle=pass?`rgba(255,${Math.round(200+40*fa)},${Math.round(205+30*fa)},${(.95*fa)*alpha})`:`rgba(${r},${gr},${b},${(.28*fa)*alpha})`;
        g.beginPath();g.moveTo(cx+Math.cos(a1)*trR[i],cy+Math.sin(a1)*trR[i]);g.lineTo(cx+Math.cos(a2)*trR[i2],cy+Math.sin(a2)*trR[i2]);g.stroke();
