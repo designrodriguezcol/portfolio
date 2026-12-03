@@ -50,6 +50,33 @@ nav .logo:hover svg{transform:scale(1.05)}
 .snd:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:600px){.snd span{display:none}}
 @media(prefers-reduced-motion:reduce){.snd.on i{animation:none;height:12px}}
+@property --dz{syntax:'<percentage>';inherits:false;initial-value:0%}
+/* WhatsApp contact */
+.wa{position:fixed;right:max(2.2vw,16px);bottom:max(2.2vw,16px);z-index:60;display:flex;align-items:center;height:60px;min-width:60px;padding:0 17px;gap:10px;border-radius:30px;background:var(--red);color:var(--ink);text-decoration:none;font:700 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(224,18,43,.35),0 2px 8px rgba(0,0,0,.4);animation:waNudge 5s ease-in-out infinite;transform-origin:50% 80%}
+.wa::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid var(--red);opacity:0;animation:waRing 5s ease-out infinite;pointer-events:none}
+.wa-ico{display:grid;place-items:center;width:26px;flex:none}
+.wa-txt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.7,.2,1)}
+.wa:hover .wa-txt,.wa:focus-visible .wa-txt{max-width:120px}
+.wa:hover{animation-play-state:paused}
+.wa:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes waNudge{0%,84%,100%{transform:none}86%{transform:translateY(-6px) rotate(-10deg)}88.5%{transform:translateY(-6px) rotate(9deg)}91%{transform:translateY(-3px) rotate(-6deg)}93.5%{transform:rotate(3deg)}96%{transform:none}}
+@keyframes waRing{0%,84%{opacity:0;transform:scale(1)}86%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+@media(max-width:600px){.wa{height:54px;min-width:54px;padding:0 14px}}
+/* floating music prompt over the photo */
+.mbtn{position:absolute;z-index:5;left:calc(24vw + 5vw);top:58%;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 20px 8px 8px;border:1px solid rgba(239,230,220,.25);border-radius:999px;background:rgba(11,7,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;animation:mFloat 3.6s ease-in-out infinite;--dz:0%;-webkit-mask-image:linear-gradient(90deg,transparent var(--dz),#000 calc(var(--dz) + 14%));mask-image:linear-gradient(90deg,transparent var(--dz),#000 calc(var(--dz) + 14%));transition:--dz .8s cubic-bezier(.5,0,.75,0),opacity .3s}
+.mbtn-play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--ink);padding-left:2px;box-shadow:0 0 18px rgba(224,18,43,.6)}
+.mbtn:hover{border-color:rgba(239,230,220,.5)}
+.mbtn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mbtn.dusting{--dz:120%;pointer-events:none;animation:none}
+.mbtn.gone{visibility:hidden}
+@keyframes mFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:760px),(max-aspect-ratio:5/4){.mbtn{left:50%;top:auto;bottom:9svh;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wa,.wa::before,.mbtn{animation:none}}
+/* sound hint */
+.snd{position:relative}
+.snd-hint{position:absolute;right:calc(100% + 10px);top:50%;display:flex;align-items:center;gap:8px;font:600 14px Archivo,sans-serif;font-style:normal;white-space:nowrap;opacity:0;translate:12px -50%;transition:opacity .35s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.snd-hint.show{opacity:1;translate:0 -50%}
+.snd-hint svg{display:block}
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;display:inline-block}
 /* loader */
@@ -230,7 +257,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <nav>
  <a class="logo" id="navLogo" href="#hero" data-hover aria-hidden="true" tabindex="-1"><svg class="lgsvg" viewBox="0 0 1160 448.91"><use href="#jg-mark" width="377.62" height="448.91"/><use href="#jg-guides" class="g" width="377.62" height="448.91"/><use href="#jg-word"/></svg><span class="sr">Javigraphero, inicio</span></a>
  <div class="navr">
- <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar música" data-hover><i></i><i></i><i></i><i></i><span>Sonido</span></button>
+ <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar música" data-hover><i></i><i></i><i></i><i></i><span>Sonido</span><em class="snd-hint" id="sndHint" aria-hidden="true"><b>Silenciar</b><svg viewBox="0 0 40 12" width="34" height="12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></button>
  <ul>
   <li><a href="#about">Sobre mí</a></li>
   <li><a href="#works">Trabajo</a></li>
@@ -240,6 +267,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  </div>
 </nav>
 
+<a class="wa" href="https://wa.me/573013710985" aria-label="Escríbeme por WhatsApp" data-hover><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1L5.4 21l4.1-2.1c.8.2 1.6.3 2.5.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8.2" cy="11" r="1.3" fill="var(--red)"/><circle cx="12" cy="11" r="1.3" fill="var(--red)"/><circle cx="15.8" cy="11" r="1.3" fill="var(--red)"/></svg></span><span class="wa-txt">WhatsApp</span></a>
 <main>
 <section id="hero">
  <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp"></video><div class="hblur" id="hblur"></div><div class="drum" id="drum" aria-hidden="true"><div class="drum-head"><b class="drum-arrow"></b><span class="drum-cap">Diseñador, ilustrador y creativo 3D</span></div><div class="drum-wheel" id="drumWheel"></div></div></div>
@@ -249,6 +277,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <canvas class="wave" id="wave" aria-hidden="true"></canvas>
   <div class="me-glow" aria-hidden="true"></div>
   <picture class="me"><source type="image/webp" srcset="img/javi-sm.webp?v=2 900w, img/javi-lg.webp?v=2 1600w" sizes="(max-width:760px) 150vw, 66vw"><img src="img/javi-sm.png?v=2" width="900" height="626" alt="Javier E. Rodríguez, Javigraphero, sentado en su moto" fetchpriority="high"></picture>
+  <button class="mbtn" id="mbtn" type="button" data-hover><span class="mbtn-play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6c0 .6.7 1 1.2.6l9.1-5.8a.7.7 0 0 0 0-1.2L2.2.6C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>¿Algo de música?</button>
   <div class="name">
    <h1 class="sr">Javigraphero</h1>
    <svg class="lgsvg lg lg-g" viewBox="0 0 377.62 448.91" aria-hidden="true"><use href="#jg-guides" class="g"/></svg>
@@ -552,6 +581,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
    }else{playing=false;fadeTo(0,.5);setTimeout(()=>{if(!playing)song.pause()},650)}
   }catch(e){playing=false;console.warn('audio',e)}
   snd.classList.toggle('on',playing);snd.setAttribute('aria-pressed',String(playing));snd.setAttribute('aria-label',playing?'Pausar música':'Activar música');
+  document.dispatchEvent(new CustomEvent('music',{detail:playing}));
  });
  function fadeTo(v,sec){if(!gain)return;const n=actx.currentTime,g0=gain.gain.value;gain.gain.cancelScheduledValues(n);gain.gain.setValueAtTime(g0,n);gain.gain.linearRampToValueAtTime(v,n+sec)}
  /* endless play: fade out over the last seconds, restart silently, fade back in */
@@ -688,6 +718,38 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
   requestAnimationFrame(tick);
  }
 }
+/* "¿Algo de música?" prompt: starts the song, then dissolves into dust; the sound button then explains itself */
+{
+ const mb=document.getElementById('mbtn'),snd=document.getElementById('snd'),hint=document.getElementById('sndHint'),hb=hint.querySelector('b');
+ let firstHint=false,hintT=0,isOn=false;
+ const dust=el=>{
+  if(reduce){el.classList.add('gone');return}
+  const r=el.getBoundingClientRect(),pad=90,c=document.createElement('canvas'),dpr=Math.min(devicePixelRatio||1,2);
+  const W=r.width+pad*3,H=r.height+pad*2;c.width=W*dpr;c.height=H*dpr;
+  Object.assign(c.style,{position:'fixed',left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:95});
+  document.body.appendChild(c);const g=c.getContext('2d');g.scale(dpr,dpr);
+  const cols=['239,230,220','239,230,220','224,18,43','180,160,150','90,7,18'],P=[];
+  for(let i=0;i<520;i++){const x=pad+Math.random()*r.width,y=pad+Math.random()*r.height;
+   P.push({x,y,vx:.5+Math.random()*2.2,vy:-(.2+Math.random()*1.3),s:.8+Math.random()*1.9,d:(x-pad)/r.width*.55+Math.random()*.08,l:.7+Math.random()*.7,c:cols[i%cols.length]})}
+  el.classList.add('dusting');
+  const t0=performance.now();
+  const step=now=>{const t=(now-t0)/1000;g.clearRect(0,0,W,H);let alive=0;
+   for(const p of P){if(t<p.d){alive++;continue}const k=(t-p.d)/p.l;if(k>=1)continue;alive++;
+    const e=k*60;g.fillStyle=`rgba(${p.c},${(1-k)*(1-k)})`;g.fillRect(p.x+p.vx*e+Math.sin(e*.15+p.y)*3,p.y+p.vy*e-k*k*20,p.s,p.s)}
+   if(alive)requestAnimationFrame(step);else{c.remove();el.classList.add('gone')}};
+  requestAnimationFrame(step);
+ };
+ const show=(ms)=>{hb.textContent=isOn?'Silenciar':'Activar música';hint.classList.add('show');clearTimeout(hintT);if(ms)hintT=setTimeout(()=>hint.classList.remove('show'),ms)};
+ mb.addEventListener('click',()=>{if(!isOn)snd.click()});
+ document.addEventListener('music',e=>{
+  isOn=e.detail;
+  if(isOn&&!mb.classList.contains('dusting'))dust(mb);
+  if(isOn&&!firstHint){firstHint=true;setTimeout(()=>show(5000),650)}
+  else if(firstHint&&snd.matches(':hover'))show(0);
+ });
+ snd.addEventListener('mouseenter',()=>{if(firstHint)show(0)});
+ snd.addEventListener('mouseleave',()=>{if(firstHint){clearTimeout(hintT);hint.classList.remove('show')}});
+}
 /* services hover preview with mask */
 const peek=document.getElementById('peek');let pk='';
 document.querySelectorAll('.svc li').forEach(li=>{
@@ -731,6 +793,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
   .fromTo('.shade',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
+  .fromTo('#mbtn',{opacity:1},{opacity:0,duration:.2,ease:'none',immediateRender:false},0)
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.15)
