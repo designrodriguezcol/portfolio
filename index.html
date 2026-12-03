@@ -62,6 +62,13 @@ nav .logo:hover svg{transform:scale(1.05)}
 @keyframes waNudge{0%,84%,100%{transform:none}86%{transform:translateY(-6px) rotate(-10deg)}88.5%{transform:translateY(-6px) rotate(9deg)}91%{transform:translateY(-3px) rotate(-6deg)}93.5%{transform:rotate(3deg)}96%{transform:none}}
 @keyframes waRing{0%,84%{opacity:0;transform:scale(1)}86%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
 @media(max-width:600px){.wa{height:54px;min-width:54px;padding:0 14px}}
+.totop{position:fixed;z-index:60;right:max(2.2vw,16px);bottom:calc(max(2.2vw,16px) + 72px);width:48px;height:48px;margin-right:6px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:rgba(20,10,12,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-decoration:none;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--red);border-color:var(--red)}
+.totop:hover svg{transform:translateY(-2px)}
+.totop svg{transition:transform .3s}
+.totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.totop{bottom:calc(max(2.2vw,16px) + 66px);width:44px;height:44px;margin-right:5px}}
 /* floating music prompt over the photo */
 .mbtn{position:absolute;z-index:5;left:calc(24vw + 5vw);top:58%;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 20px 8px 8px;border:1px solid rgba(239,230,220,.25);border-radius:999px;background:rgba(11,7,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:600 15px Archivo,sans-serif;white-space:nowrap;cursor:pointer;animation:mFloat 3.6s ease-in-out infinite;--dz:-20%;-webkit-mask-image:linear-gradient(90deg,transparent var(--dz),#000 calc(var(--dz) + 14%));mask-image:linear-gradient(90deg,transparent var(--dz),#000 calc(var(--dz) + 14%));transition:--dz .8s cubic-bezier(.5,0,.75,0),opacity .3s}
 .mbtn-play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--ink);padding-left:2px;box-shadow:0 0 18px rgba(224,18,43,.6)}
@@ -339,8 +346,11 @@ footer .fl{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 footer .fl svg{height:72px;width:auto;flex:none}
 .sign{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .sign svg{height:clamp(140px,22vw,260px);width:auto;flex:none;color:var(--bg)}
-footer ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0}
+footer ul{display:flex;flex-wrap:wrap;gap:10px 12px;list-style:none;margin:0;padding:0}
 footer a{text-decoration:none;color:var(--dim);display:inline-block;padding:8px 0}
+footer ul a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);transition:color .3s,border-color .3s,background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+footer ul a:hover{color:var(--ink);background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+footer ul svg{display:block;width:20px;height:20px}
 footer a:hover{color:var(--red)}
 .note{color:var(--dim);font-size:13px;margin:0}
 a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
@@ -387,17 +397,18 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <li><a href="#about">Sobre mí</a></li>
   <li><a href="#works">Arte digital</a></li>
   <li><a href="#services">Servicios</a></li>
-  <li><a href="#social">Social media</a></li>
+  <li><a href="#social">Redes sociales</a></li>
   <li><a href="#contact">Contacto</a></li>
  </ul>
  </div>
 </nav>
 
-<a class="wa" href="https://wa.me/573013710985" aria-label="Escríbeme por WhatsApp" data-hover><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1L5.4 21l4.1-2.1c.8.2 1.6.3 2.5.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8.2" cy="11" r="1.3" fill="var(--red)"/><circle cx="12" cy="11" r="1.3" fill="var(--red)"/><circle cx="15.8" cy="11" r="1.3" fill="var(--red)"/></svg></span><span class="wa-txt">WhatsApp</span></a>
+<a class="totop" id="toTop" href="#top" aria-label="Volver al inicio" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="wa" href="https://wa.me/573013710985" aria-label="Escríbeme por WhatsApp" data-hover><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="wa-txt">WhatsApp</span></a>
 <main>
 <section id="hero">
  <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" poster="video/fondo-poster.webp"></video><div class="hblur" id="hblur"></div><div class="drum" id="drum" aria-hidden="true"><div class="drum-head"><b class="drum-arrow"></b><span class="drum-cap">Diseñador, ilustrador y creativo 3D</span></div><div class="drum-wheel" id="drumWheel"></div></div></div>
- <p class="sr">Diseñador, ilustrador y creativo 3D: Concept Art, Vector Art, Video Editing, UI/UX Design, Modelado, Animación y Renderizado.</p>
+ <p class="sr">Diseñador, ilustrador y creativo 3D: arte conceptual, arte vectorial, edición de video, diseño de interfaces, modelado, animación y renderizado.</p>
  <div class="stage">
   <div class="portal"><div class="par"><div class="art" id="heroArt"><picture class="bg"><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
   <canvas class="wave" id="wave" aria-hidden="true"></canvas>
@@ -418,27 +429,27 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
 <section id="about" class="band">
  <div class="wrap">
-  <h2>Designer, Illustrator &amp; 3D Creative</h2>
+  <h2>Diseñador, ilustrador y creativo 3D</h2>
   <div>
    <p class="say" id="say">Hago pósters, marcas, tatuajes y mundos en 3D con sangre carmesí y alma oscura. Cada pieza nace para salirse de la pantalla.</p>
    <div class="stats">
     <div><b>5</b><span>disciplinas creativas</span></div>
     <div><b>18</b><span>proyectos publicados</span></div>
-    <div><b>BOG</b><span>freelance desde Colombia</span></div>
+    <div><b>BOG</b><span>independiente desde Colombia</span></div>
    </div>
   </div>
  </div>
 </section>
 
 <div class="mq" aria-hidden="true"><div>
- <span>Pósters</span><i>Ilustración</i><span>Branding</span><i>Motion</i><span>3D</span><i>Tattoo</i>
- <span>Pósters</span><i>Ilustración</i><span>Branding</span><i>Motion</i><span>3D</span><i>Tattoo</i>
+ <span>Pósters</span><i>Ilustración</i><span>Identidad visual</span><i>Animación</i><span>3D</span><i>Tatuaje</i>
+ <span>Pósters</span><i>Ilustración</i><span>Identidad visual</span><i>Animación</i><span>3D</span><i>Tatuaje</i>
 </div></div>
 
 <section id="works">
  <div class="w-head">
   <h2>Arte<br>digital</h2>
-  <p>Ilustración, pósters, branding y diseño de tatuaje pintados a mano en digital. Haz clic en cada pieza para verla completa.</p>
+  <p>Ilustración, pósters, identidad visual y diseño de tatuaje pintados a mano en digital. Haz clic en cada pieza para verla completa.</p>
  </div>
  <div class="track" id="track"></div>
 </section>
@@ -459,7 +470,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="cnt" aria-hidden="true"><b>01</b><span>/ 05</span></div>
  <div class="info">
   <span class="tag">Pumping Blood · abril 2026</span>
-  <p>Concepto de superdeportivo de lujo para The Academy by PolygonUS, dentro del programa de arte digital para cine y videojuegos. Modelado y render en Blender.</p>
+  <p>Concepto de superdeportivo de lujo para The Academy by PolygonUS, dentro del programa de arte digital para cine y videojuegos. Modelado y renderizado en Blender.</p>
  </div>
 </section>
 
@@ -469,8 +480,8 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="xo" aria-hidden="true"></div>
  <h2 class="disp ttl" aria-label="Expresito">Expresito</h2>
  <div class="info">
-  <span class="tag">Personaje 3D · Rigging y animación · World Cargo Group</span>
-  <p>Expresito, la mascota de World Cargo Group: una caja con casco de ingeniero que protagoniza sus piezas de redes. Modelado, texturizado, rigging, animación y render 3D.</p>
+  <span class="tag">Personaje 3D · Esqueletado y animación · World Cargo Group</span>
+  <p>Expresito, la mascota de World Cargo Group: una caja con casco de ingeniero que protagoniza sus piezas de redes. Modelado, texturizado, esqueletado, animación y renderizado 3D.</p>
  </div>
 </section>
 
@@ -479,16 +490,16 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <div class="ly l1"><img class="blur" src="img/fia-photo-blur.webp" alt="" aria-hidden="true"><img class="ch" src="img/fia-photo.webp" srcset="img/fia-photo-sm.webp 540w, img/fia-photo.webp 1080w" sizes="(max-width:760px) 100vw, 60vh" width="1080" height="1920" alt="Camaleón futbolista con la camiseta de Colombia, render final" loading="lazy" decoding="async"></div>
   <div class="ly l2"><img class="ch" src="img/fia-cut.webp" srcset="img/fia-cut-sm.webp 540w, img/fia-cut.webp 1080w" sizes="(max-width:760px) 100vw, 60vh" width="1080" height="1920" alt="El camaleón sin fondo" loading="lazy" decoding="async"></div>
   <div class="ly l3"><img class="ch" src="img/fia-clay.webp" srcset="img/fia-clay-sm.webp 540w, img/fia-clay.webp 1080w" sizes="(max-width:760px) 100vw, 60vh" width="1080" height="1920" alt="El camaleón sin materiales" loading="lazy" decoding="async"></div>
-  <div class="ly l4"><img class="ch" src="img/fia-wire.webp" srcset="img/fia-wire-sm.webp 540w, img/fia-wire.webp 1080w" sizes="(max-width:760px) 100vw, 60vh" width="1080" height="1920" alt="Wireframe del camaleón" loading="lazy" decoding="async"></div>
+  <div class="ly l4"><img class="ch" src="img/fia-wire.webp" srcset="img/fia-wire-sm.webp 540w, img/fia-wire.webp 1080w" sizes="(max-width:760px) 100vw, 60vh" width="1080" height="1920" alt="Malla del camaleón" loading="lazy" decoding="async"></div>
   <i class="scan" aria-hidden="true"></i>
  </div>
  <div class="fade"></div>
  <div class="xo" aria-hidden="true"></div>
  <div class="t"><h2 class="disp">Fuck</h2><h2 class="disp">IA</h2></div>
- <ol class="steps" aria-hidden="true"><li class="on"><b>01</b>Render</li><li><b>02</b>Sin fondo</li><li><b>03</b>Sin materiales</li><li><b>04</b>Wireframe</li></ol>
+ <ol class="steps" aria-hidden="true"><li class="on"><b>01</b>Renderizado</li><li><b>02</b>Sin fondo</li><li><b>03</b>Sin materiales</li><li><b>04</b>Malla</li></ol>
  <div class="info">
-  <span class="tag">Personaje 3D · Rigging y animación · hecho a mano</span>
-  <p>Del render final a la malla: el mismo camaleón futbolista capa por capa, para mostrar que detrás de cada pieza hay modelado, materiales, iluminación, rigging y animación hechos a mano, no un prompt.</p>
+  <span class="tag">Personaje 3D · Esqueletado y animación · hecho a mano</span>
+  <p>Del renderizado final a la malla: el mismo camaleón futbolista capa por capa, para mostrar que detrás de cada pieza hay modelado, materiales, iluminación, esqueletado y animación hechos a mano, no una instrucción a una IA.</p>
  </div>
 </section>
 
@@ -504,10 +515,10 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
 <section id="social">
  <div class="so-head">
-  <h2>Social media</h2>
-  <p>Posts y reels para World Cargo Group, Grupo Alianza Colombia, Alianza Plus, Grupo Synnergia, PCs for All y Tu vida no tiene repuesto: piezas pensadas para detener el scroll. Haz clic en cada una para verla completa.</p>
+  <h2>Redes sociales</h2>
+  <p>Publicaciones y videos cortos para World Cargo Group, Grupo Alianza Colombia, Alianza Plus, Grupo Synnergia, PCs for All y Tu vida no tiene repuesto: piezas pensadas para detener el desplazamiento. Haz clic en cada una para verla completa.</p>
  </div>
- <div class="so-rows" aria-label="Piezas de social media">
+ <div class="so-rows" aria-label="Piezas para redes sociales">
   <div class="so-row" id="soRow1"></div>
   <div class="so-row" id="soRow2" aria-hidden="true"></div>
  </div>
@@ -533,16 +544,16 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  <div class="fl">
  <svg class="lgsvg" viewBox="0 0 377.62 448.91" aria-hidden="true"><use href="#jg-mark"/><use href="#jg-guides" class="g"/></svg>
  <ul>
-  <li><a href="https://www.behance.net/javigraphero">Behance</a></li>
-  <li><a href="https://www.artstation.com/javigraphero">ArtStation</a></li>
-  <li><a href="https://instagram.com/javigraphero">Instagram</a></li>
-  <li><a href="https://www.tiktok.com/@javigraphero">TikTok</a></li>
-  <li><a href="https://www.youtube.com/@javigraphero">YouTube</a></li>
-  <li><a href="https://www.linkedin.com/in/javigraphero">LinkedIn</a></li>
-  <li><a href="https://co.pinterest.com/javigraphero/">Pinterest</a></li>
+  <li><a href="https://www.behance.net/javigraphero" aria-label="Behance" title="Behance" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a></li>
+  <li><a href="https://www.artstation.com/javigraphero" aria-label="ArtStation" title="ArtStation" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/></svg></a></li>
+  <li><a href="https://instagram.com/javigraphero" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+  <li><a href="https://www.tiktok.com/@javigraphero" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+  <li><a href="https://www.youtube.com/@javigraphero" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+  <li><a href="https://www.linkedin.com/in/javigraphero" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+  <li><a href="https://co.pinterest.com/javigraphero/" aria-label="Pinterest" title="Pinterest" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a></li>
  </ul>
  </div>
- <p class="note">Música: “Bloodrush” de Independence (No Copyright Music). Ilustraciones generadas como marcador de posición. Cambia el campo img de cada proyecto por tus piezas. © 2026 Javigraphero</p>
+ <p class="note">Música: “Bloodrush” de Independence (No Copyright Music). © 2026 Javigraphero</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -611,17 +622,17 @@ function art(kind,seed,img){
 /* data: titles and dates from javigraphero.com/portfolio */
 const WORKS=[
  {t:'Stylus Snake',s:'Diseño de tatuaje',d:'Ago 2025',c:'Tatuaje',k:'snake',w:1400,h:1812},
- {t:'Black Panther',s:'Póster fan art',d:'Ago 2025',c:'Póster',k:'panther',w:1400,h:1812},
+ {t:'Black Panther',s:'Póster homenaje',d:'Ago 2025',c:'Póster',k:'panther',w:1400,h:1812},
  {t:'Infernus Rider',s:'Póster para Royal Enfield',d:'Oct 2025',c:'Ilustración',k:'rider',w:1400,h:2163},
- {t:'Tattoo Ozo Estudio',s:'Identificador',d:'Ago 2025',c:'Branding',k:'ozo2',w:586,h:771}
+ {t:'Tattoo Ozo Estudio',s:'Identificador',d:'Ago 2025',c:'Identidad visual',k:'ozo2',w:586,h:771}
 ];
 const SVC=[
- {t:'Pósters',p:'Carteles de cine, eventos y fan art con composición cinematográfica y tipografía de impacto.',k:'panther'},
+ {t:'Pósters',p:'Carteles de cine, eventos y homenajes con composición cinematográfica y tipografía de impacto.',k:'panther'},
  {t:'Ilustración',p:'Ilustración digital y concept art para cine, videojuegos y prints de colección.',k:'maze'},
- {t:'Branding',p:'Imagotipos, identificadores y sistemas de marca para negocios locales e internacionales.',k:'maderos'},
- {t:'Motion',p:'Motion graphics y piezas animadas para redes sociales y campañas.',k:'cargo'},
- {t:'3D',p:'Modelado, bustos, vehículos y render de producto en Blender y 3ds Max.',k:'stele'},
- {t:'Tattoo',p:'Diseño de tatuajes a medida, desde el boceto hasta el flash final.',k:'snake'}
+ {t:'Identidad visual',p:'Imagotipos, identificadores y sistemas de marca para negocios locales e internacionales.',k:'maderos'},
+ {t:'Animación',p:'Gráficos animados y piezas en movimiento para redes sociales y campañas.',k:'cargo'},
+ {t:'3D',p:'Modelado, bustos, vehículos y renderizado de producto en Blender y 3ds Max.',k:'stele'},
+ {t:'Tatuaje',p:'Diseño de tatuajes a medida, desde el boceto hasta la lámina final.',k:'snake'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -629,7 +640,7 @@ document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" hre
  <div class="frame"><div class="tilt"><div class="art"><img src="img/art-${w.k}-sm.webp" width="720" height="${Math.round(720*w.h/w.w)}" alt="${esc(w.t)} · ${esc(w.s)}" loading="lazy" decoding="async"></div><i class="glare"></i></div></div>
  <div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
 /* social media pieces. Images: {t,c,f:'pt',img:'name'} -> img/social/name-sm|lg.webp. Videos: {t,c,f:'st',vid:'name'} -> video/social/name(.mp4|-prev.mp4|-poster.webp) */
-const FMT={sq:'Post',pt:'Post',st:'Reel'};
+const FMT={sq:'Publicación',pt:'Publicación',st:'Video corto'};
 const SOCIAL=[
  {t:'Orgulloso operador de F2R',c:'World Cargo Group',f:'pt',img:'wcg-feria2ruedas'},
  {t:'Un equipo campeón',c:'Grupo Synnergia',f:'pt',img:'syn-equipo'},
@@ -836,6 +847,9 @@ document.querySelectorAll('.card').forEach(c=>{
  lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
 }
+/* back-to-top arrow: shows once the hero is behind you */
+{const tt=document.getElementById('toTop');const chk=()=>tt.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',chk,{passive:true});chk();
+ [tt,document.getElementById('navLogo')].forEach(a=>a.addEventListener('click',e=>{if(!window.__lenis){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}}))}
 /* nav logo: hidden on the hero, appears once the about section arrives */
 const navLogo=document.getElementById('navLogo'),about=document.getElementById('about');
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
@@ -907,7 +921,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const band=(lo,hi,hz)=>{let s=0,n=0;for(let i=Math.max(1,Math.round(lo/hz));i<=Math.round(hi/hz)&&i<data.length;i++){s+=data[i];n++}return n?s/n/255:0};
  /* word drum: one specialty per bar, rolling on a 3D cylinder */
  {
-  const WORDS=['Concept Art','Vector Art','Video Editing','UI/UX Design','Modelado','Animación','Renderizado'];
+  const WORDS=['Arte conceptual','Arte vectorial','Edición de video','Diseño de interfaces','Modelado','Animación','Renderizado'];
   const wheel=document.getElementById('drumWheel'),n=WORDS.length,STEPD=24;
   WORDS.forEach(w=>{const e=document.createElement('span');e.textContent=w;wheel.appendChild(e)});
   const els=[...wheel.children];let R=900,STEP=8,pos=0,from=0,to=0,tStart=0,dur=.7,lastBar=-1,dirty=true;
@@ -1137,7 +1151,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   /* anchor jumps stop a little before the section so it never sits under the menu; About gets extra breathing room */
   const navOffset=id=>id==='#hero'?0:id==='#about'?-Math.round(innerHeight*.2):-Math.round(Math.max(96,innerHeight*.1));
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');lenis.scrollTo(id,{duration:1.6,offset:navOffset(id)})}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(id==='#hero'||id==='#top'){lenis.scrollTo(0,{duration:Math.min(3.2,1.2+scrollY/9000)});return}lenis.scrollTo(id,{duration:1.6,offset:navOffset(id)})}));
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
