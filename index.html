@@ -229,7 +229,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 .hfade{position:absolute;left:0;right:0;bottom:-2px;height:75svh;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,0.02) 12%,rgba(11,7,8,0.07) 24%,rgba(11,7,8,0.15) 36%,rgba(11,7,8,0.27) 48%,rgba(11,7,8,0.43) 60%,rgba(11,7,8,0.6) 70%,rgba(11,7,8,0.77) 80%,rgba(11,7,8,0.92) 90%,rgba(11,7,8,1) 100%);opacity:0}
 .hdim{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--bg);opacity:0}
 /* hero layers that move or fade with the scroll get their own GPU layer: the phone slides and fades them instead of repainting the masks every frame */
-.me,.me-glow,.shade,.hbg,.hfade,#heroArt .bg,#mbtn,#cue,.drum{will-change:transform,opacity}
+.me,.me-glow,.shade,.hbg,.hfade,.hdim,#heroArt .bg,#mbtn,#cue,.drum{will-change:transform,opacity}
 @media (hover:none),(pointer:coarse){
  /* the portal opens by scaling a fixed circle (GPU) instead of redrawing a growing clip every frame;
     the art inside is counter-scaled so it holds still, exactly like the clip version */
@@ -1116,7 +1116,7 @@ if(!reduce){
   };
   const t0=performance.now();
   const loop=now=>{
-   if(on){
+   if(on&&!window.__heroFaded){
     const t=(now-t0)/1000;
     const bar=playing?Math.floor((song.currentTime-SONG_OFF_D)/SONG_BAR_D):Math.floor(t/2.5);
     if(bar!==lastBar){if(lastBar!==-1){from=pos;to=Math.round(pos)+1;tStart=t;dur=playing?.62:.85}lastBar=bar}
@@ -1330,7 +1330,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  /* hero: portal opens, name flies through the screen */
  const MOB=!fineP||matchMedia('(max-width:760px)').matches; /* phones: the art darkens sooner, since the long About text slides over it */
- gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1}})
+ gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1,
+   /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
+   onUpdate:self=>{const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
@@ -1341,8 +1343,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.15)
-  .fromTo('.portal',{'--bf':0},{'--bf':1,duration:.4,ease:'none',immediateRender:false},.15)
-  .fromTo('.portal',{'--tilt':1},{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false},0)
+  .fromTo('.portal',MOB&&!fineP?{}:{'--bf':0},MOB&&!fineP?{duration:.4}:{'--bf':1,duration:.4,ease:'none',immediateRender:false},.15)
+  .fromTo('.portal',fineP?{'--tilt':1}:{},fineP?{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false}:{duration:.35},0)
   .fromTo('.hdim',{opacity:0},MOB?{opacity:.94,duration:.36,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
