@@ -252,8 +252,7 @@ html.lb-open{overflow:hidden}
 #expresito .mask{clip-path:polygon(50% calc(50% - 15vmin - var(--k)*110vmax),calc(50% + 15vmin + var(--k)*110vmax) 50%,50% calc(50% + 15vmin + var(--k)*110vmax),calc(50% - 15vmin - var(--k)*110vmax) 50%)}
 #expresito .xo{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 45%,#0b0708 88%);-webkit-backdrop-filter:blur(var(--xb,0px));backdrop-filter:blur(var(--xb,0px))}
 #expresito .mask{background:var(--bg)}
-#expresito .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 56%,#c8742f 0,#9a4a1c 16vmax,#5a2410 30vmax,#2a0c08 46vmax,var(--bg) 64vmax)}
-#expresito .mask::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 18%,rgba(11,7,8,0) 76%,var(--bg) 100%)}
+#expresito .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 18%,rgba(11,7,8,0) 76%,var(--bg) 100%),radial-gradient(circle at 50% 56%,#c8742f 0,#9a4a1c 16vmax,#5a2410 30vmax,#2a0c08 46vmax,var(--bg) 64vmax)}
 #expresito .ch{left:50%;top:50%;width:min(125vw,calc(126svh*.72));height:auto;aspect-ratio:864/1200;translate:-50% -50%;object-fit:fill}
 #expresito .end{position:absolute;left:50%;top:50%;height:min(94svh,calc(100vw*1.25));width:auto;translate:-50% -48%;opacity:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
 #expresito .ttl{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:center;font-size:clamp(56px,15vw,260px);pointer-events:none;white-space:nowrap}
@@ -1194,7 +1193,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=740%',scrub:1,pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#expresito .ch',{scale:1.2},{scale:1,duration:.85,ease:'power2.out'},0)
-   .fromTo('#expresito .bg',{scale:1.3},{scale:1,duration:.9,ease:'power1.out'},0)
+   .fromTo('#expresito .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo(seq,{f:0},{f:EXSEQ.N-1,duration:FD,ease:'none',onUpdate:()=>EXSEQ.go(seq.f)},F0)
    .fromTo('#expresito .ch',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(14px)',duration:.34,ease:'power1.in'},X)
    .fromTo('#expresito .end',{opacity:0,scale:1.14,filter:'blur(12px) drop-shadow(0 30px 50px rgba(0,0,0,.35))'},{opacity:1,scale:1,filter:'blur(0px) drop-shadow(0 30px 50px rgba(0,0,0,.35))',duration:.5,ease:'power2.out'},X+.06)
