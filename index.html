@@ -681,10 +681,11 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
      }
      /* oscilloscope trace: a bright head sweeps around and draws the wave, the trail fades behind it */
      if(live&&td)an.getByteTimeDomainData(td);
-     /* one revolution per bar; the head crosses the top on beat 1 */
+     /* one revolution every four bars; the head crosses the top at the start of each phrase */
      let ph;
-     if(live){REV=SONG_BAR;ph=(((song.currentTime-SONG_OFF)/SONG_BAR)%1+1)%1}
-     else{REV=16*STEP;ph=((t/REV)%1+1)%1}
+     const TURN=4; // bars per revolution: slow, hypnotic sweep
+     if(live){REV=SONG_BAR*TURN;ph=(((song.currentTime-SONG_OFF)/REV)%1+1)%1}
+     else{REV=16*STEP*TURN;ph=((t/REV)%1+1)%1}
      const target=((Math.floor(ph*TS)%TS)+TS)%TS;
      let steps=(target-head+TS)%TS;if(steps>TS*.6){head=target;steps=0}
      for(let k=1;k<=steps;k++){
