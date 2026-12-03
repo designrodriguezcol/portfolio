@@ -250,7 +250,7 @@ html.lb-open{overflow:hidden}
 .cs .info p{margin:6px 0 0}
 /* expresito: a box-shaped diamond that unfolds */
 #expresito .mask{clip-path:polygon(50% calc(50% - 15vmin - var(--k)*110vmax),calc(50% + 15vmin + var(--k)*110vmax) 50%,50% calc(50% + 15vmin + var(--k)*110vmax),calc(50% - 15vmin - var(--k)*110vmax) 50%)}
-#expresito .xo{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 45%,#0b0708 88%);-webkit-backdrop-filter:blur(var(--xb,0px));backdrop-filter:blur(var(--xb,0px))}
+#expresito .xo,#fia .xo{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 45%,#0b0708 88%);-webkit-backdrop-filter:blur(var(--xb,0px));backdrop-filter:blur(var(--xb,0px))}
 #expresito .mask{background:var(--bg)}
 #expresito .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 18%,rgba(11,7,8,0) 76%,var(--bg) 100%),radial-gradient(circle at 50% 56%,#c8742f 0,#9a4a1c 16vmax,#5a2410 30vmax,#2a0c08 46vmax,var(--bg) 64vmax)}
 #expresito .ch{left:50%;top:50%;width:min(125vw,calc(126svh*.72));height:auto;aspect-ratio:864/1200;translate:-50% -50%;object-fit:fill}
@@ -259,13 +259,13 @@ html.lb-open{overflow:hidden}
 #expresito .ttl .ln{display:block;overflow:hidden;padding:.06em .02em 0;line-height:.95}
 #expresito .ttl .ln span{display:inline-block;will-change:transform}
 /* fuck ia: a round lens opens, then render > cut-out > clay > wireframe stack up */
-#fia .mask{clip-path:circle(calc(13vmin + var(--k)*90vmax) at 50% 50%)}
+#fia .mask{background:var(--bg);clip-path:circle(calc(13vmin + var(--k)*90vmax) at 50% 50%)}
 #fia .ly{position:absolute;inset:0;--w:1;clip-path:inset(calc(var(--w)*100%) 0 0 0)}
 #fia .l1{--w:0}
 #fia .l1 .blur{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(18px) brightness(.55) saturate(1.2)}
-#fia .l2{background:radial-gradient(ellipse 55% 60% at 50% 60%,#3a1018 0,#120509 70%)}
-#fia .l3{background:radial-gradient(ellipse 55% 60% at 50% 60%,#2a2326 0,#0e0a0b 70%)}
-#fia .l4{background-color:#0b0708;background-image:linear-gradient(rgba(239,230,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(239,230,220,.05) 1px,transparent 1px);background-size:48px 48px;background-position:50% 0}
+#fia .l2{background:radial-gradient(circle at 50% 58%,#3a1018 0,#1c080c 32vmax,var(--bg) 60vmax)}
+#fia .l3{background:radial-gradient(circle at 50% 58%,#2a2326 0,#151012 32vmax,var(--bg) 60vmax)}
+#fia .l4{background-color:var(--bg);background-image:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),linear-gradient(rgba(239,230,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(239,230,220,.05) 1px,transparent 1px);background-size:100% 100%,48px 48px,48px 48px;background-position:0 0,50% 0,50% 0}
 #fia .scan{position:absolute;left:0;right:0;top:calc(var(--s,1)*100%);height:2px;margin-top:-1px;background:var(--ink);box-shadow:0 0 18px 4px rgba(224,18,43,.85),0 0 60px 10px rgba(224,18,43,.35);opacity:0;z-index:5;pointer-events:none}
 #fia .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #fia .t h2{font-size:clamp(56px,13vw,220px)}
@@ -480,6 +480,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <i class="scan" aria-hidden="true"></i>
  </div>
  <div class="fade"></div>
+ <div class="xo" aria-hidden="true"></div>
  <div class="t"><h2 class="disp">Fuck</h2><h2 class="disp">IA</h2></div>
  <ol class="steps" aria-hidden="true"><li class="on"><b>01</b>Render</li><li><b>02</b>Sin fondo</li><li><b>03</b>Sin materiales</li><li><b>04</b>Wireframe</li></ol>
  <div class="info">
@@ -1209,7 +1210,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* fuck ia: lens opens on the render, then each layer wipes in from below over the last */
  {
   const steps=[...document.querySelectorAll('#fia .steps li')];let on=0;
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#fia',start:'top top',end:'+=480%',scrub:1.2,pin:true,
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#fia',start:'top top',end:'+=540%',scrub:1.2,pin:true,
     onUpdate:self=>{const t=self.progress*self.animation.duration(),n=t<1.3?0:t<2.2?1:t<3.1?2:3;if(n!==on){steps[on].classList.remove('on');steps[n].classList.add('on');on=n}}}})
    .fromTo('#fia .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#fia .l1 .ch',{scale:1.3},{scale:1,duration:.8,ease:'power1.out'},0)
@@ -1225,7 +1226,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   });
   tl.fromTo('#fia .fade',{opacity:0},{opacity:1,duration:.2},3.45)
    .fromTo('#fia .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},3.55)
-   .to({},{duration:.3},3.75);
+   .to({},{duration:.3},3.75)
+   .fromTo('#fia .xo',{opacity:0,'--xb':'0px'},{opacity:1,'--xb':'14px',duration:.4,ease:'power1.in'},4.05)
+   .to('#fia .info,#fia .steps',{opacity:0,duration:.2},4.1);
  }
  gsap.from('.svc li',{y:80,opacity:0,rotateX:-50,transformPerspective:800,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
  /* social: the section pins and scrolling walks both rows to their last piece */
