@@ -240,6 +240,10 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  .shade{transform:scale(calc(1 / max(var(--ps),.001)));transform-origin:var(--cx) var(--cy)}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
  .name.fly .lg-m,.name.fly .lg-s{filter:none}
+ /* end of the hero: layers that have faded out stop being drawn at all, so the About text slides over far fewer layers */
+ #hero.hgone :is(.me,.name,.me-glow,.shade,.hbg,.flo,#mbtn,#cue){visibility:hidden}
+ #hero.hdone :is(.portal,.hbot,.hfade,.wave){visibility:hidden}
+ #say{will-change:transform}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
  #heroArt .bg{-webkit-mask-image:none;mask-image:none}
  #heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
@@ -1338,7 +1342,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
- const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'); /* phones: the art darkens sooner, since the long About text slides over it */
+ const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'),heroEl=document.getElementById('hero'),TD=fineP?.5:.4; /* phones: photo, logo and glow finish fading a bit earlier so their layers can be dropped */ /* phones: the art darkens sooner, since the long About text slides over it */
  /* phones: the hero holds still with CSS sticky inside a tall wrapper instead of a JS pin. Sticky runs on the compositor, so
     the hand-off at the end of the hero (where a JS pin lags behind a flick) stays perfectly smooth */
  let heroTrig={trigger:'#hero',start:'top top',end:'+=125%',pin:true,anticipatePin:1};
@@ -1347,20 +1351,20 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
  gsap.timeline({scrollTrigger:{...heroTrig,scrub:SCR(1),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
-   onUpdate:self=>{if(!fineP)nameEl.classList.toggle('fly',self.progress>.02);const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+   onUpdate:self=>{if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',p>.74);heroEl.classList.toggle('hdone',p>.985)}const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
-  .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
+  .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,duration:TD,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
-  .fromTo('.shade',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
-  .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
+  .fromTo('.shade',{opacity:1},{opacity:0,duration:TD,ease:'none',immediateRender:false},0)
+  .fromTo('.me',{'--out':0},{'--out':1,duration:TD,ease:'power1.in',immediateRender:false},0)
   .fromTo('#mbtn',{opacity:1},{opacity:0,duration:.2,ease:'none',immediateRender:false},0)
   .fromTo('#cue',{opacity:1},{opacity:0,duration:.12,ease:'none',immediateRender:false},0)
-  .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
-  .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
+  .fromTo('.me-glow',{opacity:1},{opacity:0,duration:TD,ease:'none',immediateRender:false},0)
+  .fromTo('.hbg',{opacity:1},{opacity:0,duration:fineP?.4:.3,ease:'none',immediateRender:false},.1)
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.15)
   .fromTo('.portal',MOB&&!fineP?{}:{'--bf':0},MOB&&!fineP?{duration:.4}:{'--bf':1,duration:.4,ease:'none',immediateRender:false},.15)
   .fromTo('.portal',fineP?{'--tilt':1}:{},fineP?{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false}:{duration:.35},0)
-  .fromTo('.hdim',{opacity:0},MOB?{opacity:.94,duration:.36,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false},MOB?.18:.3);
+  .fromTo('.hdim',{opacity:0},MOB?{opacity:fineP?.94:1,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
  gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 98%':'top 80%',end:MOB?'bottom 72%':'bottom 45%',scrub:true}});
