@@ -421,7 +421,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <section id="social">
  <div class="so-head">
   <h2>Social media</h2>
-  <p>Posts y reels para World Cargo Group, Grupo Alianza Colombia, Alianza Plus y Tu vida no tiene repuesto: piezas pensadas para detener el scroll. Haz clic en cada una para verla completa.</p>
+  <p>Posts y reels para World Cargo Group, Grupo Alianza Colombia, Alianza Plus, Grupo Synnergia, PCs for All y Tu vida no tiene repuesto: piezas pensadas para detener el scroll. Haz clic en cada una para verla completa.</p>
  </div>
  <div class="so-rows" aria-label="Piezas de social media">
   <div class="so-row" id="soRow1"></div>
@@ -548,23 +548,36 @@ document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" hre
 const FMT={sq:'Post',pt:'Post',st:'Reel'};
 const SOCIAL=[
  {t:'Orgulloso operador de F2R',c:'World Cargo Group',f:'pt',img:'wcg-feria2ruedas'},
+ {t:'Un equipo campeón',c:'Grupo Synnergia',f:'pt',img:'syn-equipo'},
  {t:'#EsNoticia',c:'World Cargo Group',f:'st',vid:'wcg-esnoticia'},
+ {t:'Webcam XÜE C400',c:'PCs for All',f:'pt',img:'pfa-webcam'},
  {t:'Nuevo año 2025',c:'Alianza Plus',f:'pt',img:'ap-2025'},
  {t:'Borobudur',c:'Grupo Alianza Colombia',f:'pt',img:'gac-borobudur'},
  {t:'Buenas prácticas',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-practicas'},
+ {t:'Ningún jugador sin calentar',c:'Grupo Synnergia',f:'pt',img:'syn-calentar'},
  {t:'Ingresa ahora',c:'Alianza Plus',f:'st',vid:'ap-ingresa'},
+ {t:'Memoria RAM Crucial DDR5',c:'PCs for All',f:'pt',img:'pfa-ram'},
  {t:'Intermodal South America',c:'World Cargo Group',f:'pt',img:'wcg-intermodal'},
  {t:'Wayira, La Guajira',c:'Grupo Alianza Colombia',f:'pt',img:'gac-wayira'},
+ {t:'¿Por qué revisar los espejos?',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-espejos'},
+ {t:'Un CDA confiable',c:'Grupo Synnergia',f:'pt',img:'syn-confianza'},
  {t:'Día de la madre',c:'Alianza Plus',f:'pt',img:'ap-mama'},
+ {t:'Seagate Exos X18',c:'PCs for All',f:'st',vid:'pfa-exos'},
  {t:'Señales que no debes ignorar',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-senales'},
  {t:'GAT Expo Cartagena',c:'World Cargo Group',f:'st',vid:'wcg-gat'},
  {t:'Los Arrieros, Eje Cafetero',c:'Grupo Alianza Colombia',f:'pt',img:'gac-arrieros'},
+ {t:'Amistad es cuidar al otro',c:'Grupo Synnergia',f:'pt',img:'syn-companero'},
+ {t:'WD Purple 6TB',c:'PCs for All',f:'pt',img:'pfa-wdpurple'},
  {t:'Litoral en París',c:'World Cargo Group',f:'pt',img:'wcg-litoral'},
- {t:'Villavicencio',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-villavicencio'},
+ {t:'Presión de las llantas',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-presion'},
  {t:'Semana Black Friday',c:'Alianza Plus',f:'st',vid:'ap-blackfriday'},
  {t:'San Valentín',c:'Grupo Alianza Colombia',f:'pt',img:'gac-valentin',w:1024,h:1280},
+ {t:'3 demostraciones de amor',c:'Grupo Synnergia',f:'pt',img:'syn-amigos'},
+ {t:'Batería Dell Latitude XÜE',c:'PCs for All',f:'pt',img:'pfa-bateria'},
+ {t:'Villavicencio',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-villavicencio'},
  {t:'Vitrina Turística ANATO',c:'Alianza Plus',f:'pt',img:'ap-anato'},
  {t:'Hotel Wyndham Garden',c:'Grupo Alianza Colombia',f:'pt',img:'gac-wyndham',w:1024,h:1280},
+ {t:'La verdadera amistad',c:'Grupo Synnergia',f:'pt',img:'syn-amistad'},
  {t:'Batería en mal estado',c:'Tu vida no tiene repuesto',f:'pt',img:'tvnr-bateria'},
  {t:'San Andrés',c:'Grupo Alianza Colombia',f:'pt',img:'gac-sanandres'}
 ].map(p=>({w:p.vid?(p.vid.startsWith('ap-')?360:540):1080,h:p.vid?(p.vid.startsWith('ap-')?640:960):1350,...p}));
