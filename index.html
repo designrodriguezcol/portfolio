@@ -255,7 +255,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <div id="cur" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <div id="peek" aria-hidden="true"></div>
 
-<audio id="song" loop preload="none"><source src="audio/cancion.webm" type="audio/webm; codecs=opus"><source src="audio/cancion.mp3" type="audio/mpeg"></audio>
+<audio id="song" loop preload="none"><source src="audio/bloodrush.webm" type="audio/webm; codecs=opus"><source src="audio/bloodrush.mp3" type="audio/mpeg"></audio>
 <nav>
  <a class="logo" id="navLogo" href="#hero" data-hover aria-hidden="true" tabindex="-1"><svg class="lgsvg" viewBox="0 0 1160 448.91"><use href="#jg-mark" width="377.62" height="448.91"/><use href="#jg-guides" class="g" width="377.62" height="448.91"/><use href="#jg-word"/></svg><span class="sr">Javigraphero, inicio</span></a>
  <div class="navr">
@@ -368,7 +368,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <li><a href="https://co.pinterest.com/javigraphero/">Pinterest</a></li>
  </ul>
  </div>
- <p class="note">Música: “Wrong Side” de Infraction (No Copyright Music). Ilustraciones generadas como marcador de posición. Cambia el campo img de cada proyecto por tus piezas. © 2026 Javigraphero</p>
+ <p class="note">Música: “Bloodrush” de Independence (No Copyright Music). Ilustraciones generadas como marcador de posición. Cambia el campo img de cada proyecto por tus piezas. © 2026 Javigraphero</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -559,11 +559,11 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const portal=document.querySelector('.portal'),cv=document.getElementById('wave'),g=cv.getContext('2d');
  const song=document.getElementById('song'),snd=document.getElementById('snd');
  const BPM=96,STEP=60/BPM/4,DECAY=.2,N=168;
- const SONG_BAR_D=4*60/175,SONG_OFF_D=.184;
+ const SONG_BAR_D=4*60/120,SONG_OFF_D=1.787;
  const BAR=[1,0,0,.16, .3,0,.18,0, .72,0,0,.26, .3,0,.16,0];
  const rings=[],vals=new Float32Array(N);
  const TS=360,trR=new Float32Array(TS),trT=new Float32Array(TS).fill(-9),trF=new Float32Array(TS);let head=0,td=null,REV=2.5;
- const SONG_BAR=4*60/175,SONG_OFF=.184; // measured from the track: 175 bpm, first downbeat at 0.184 s
+ const SONG_BAR=4*60/120,SONG_OFF=1.787; // measured from the track: 120 bpm, first downbeat at 1.787 s
  let on=true,dpr=1,lastHit=-1;
  /* music */
  const VOL=.85,FADE_OUT=4.5,FADE_IN=3;let looping=false;
