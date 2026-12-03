@@ -52,11 +52,11 @@ nav .logo:hover svg{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){.snd.on i{animation:none;height:12px}}
 @property --dz{syntax:'<percentage>';inherits:false;initial-value:0%}
 /* WhatsApp contact */
-.wa{position:fixed;right:max(2.2vw,16px);bottom:max(2.2vw,16px);z-index:60;display:flex;align-items:center;height:60px;min-width:60px;padding:0 17px;gap:10px;border-radius:30px;background:var(--red);color:var(--ink);text-decoration:none;font:700 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(224,18,43,.35),0 2px 8px rgba(0,0,0,.4);animation:waNudge 5s ease-in-out infinite;transform-origin:50% 80%}
+.wa{position:fixed;right:max(2.2vw,16px);bottom:max(2.2vw,16px);z-index:60;display:flex;align-items:center;height:60px;min-width:60px;padding:0 17px;gap:0;justify-content:center;border-radius:30px;background:var(--red);color:var(--ink);text-decoration:none;font:700 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(224,18,43,.35),0 2px 8px rgba(0,0,0,.4);animation:waNudge 5s ease-in-out infinite;transform-origin:50% 80%}
 .wa::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid var(--red);opacity:0;animation:waRing 5s ease-out infinite;pointer-events:none}
 .wa-ico{display:grid;place-items:center;width:26px;flex:none}
-.wa-txt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.7,.2,1)}
-.wa:hover .wa-txt,.wa:focus-visible .wa-txt{max-width:120px}
+.wa-txt{max-width:0;margin-left:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.7,.2,1),margin-left .45s cubic-bezier(.2,.7,.2,1)}
+.wa:hover .wa-txt,.wa:focus-visible .wa-txt{max-width:120px;margin-left:10px}
 .wa:hover{animation-play-state:paused}
 .wa:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @keyframes waNudge{0%,84%,100%{transform:none}86%{transform:translateY(-6px) rotate(-10deg)}88.5%{transform:translateY(-6px) rotate(9deg)}91%{transform:translateY(-3px) rotate(-6deg)}93.5%{transform:rotate(3deg)}96%{transform:none}}
