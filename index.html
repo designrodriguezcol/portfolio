@@ -228,6 +228,13 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 html.gs #about{margin-top:-52svh;padding-top:0}
 .hfade{position:absolute;left:0;right:0;bottom:-2px;height:75svh;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,0.02) 12%,rgba(11,7,8,0.07) 24%,rgba(11,7,8,0.15) 36%,rgba(11,7,8,0.27) 48%,rgba(11,7,8,0.43) 60%,rgba(11,7,8,0.6) 70%,rgba(11,7,8,0.77) 80%,rgba(11,7,8,0.92) 90%,rgba(11,7,8,1) 100%);opacity:0}
 .hdim{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--bg);opacity:0}
+/* hero layers that move or fade with the scroll get their own GPU layer: the phone slides and fades them instead of repainting the masks every frame */
+.me,.me-glow,.shade,.hbg,.hfade,#heroArt .bg,#mbtn,#cue,.drum{will-change:transform,opacity}
+@media (hover:none),(pointer:coarse){
+ .portal{-webkit-mask-image:none;mask-image:none}
+ .portal .par{transform:none;transform-style:flat}
+ .name .lg-m,.name .lg-s{filter:none}
+}
 #about .say,#about .skills li{text-shadow:0 2px 28px rgba(11,7,8,.9),0 0 2px rgba(11,7,8,.6)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,5vw,80px)}
 #about .skills ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -1317,7 +1324,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
- gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true}})
+ gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true,anticipatePin:1}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
