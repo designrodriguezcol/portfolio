@@ -1173,7 +1173,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('#stele .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},.75)
   .fromTo('#stele .cnt',{opacity:0},{opacity:1,duration:.2},.8);
  {
-  const sl=[...document.querySelectorAll('#stele .sl')],pics=['#steleArt picture',...sl.map(x=>x.querySelector('picture'))];
+  const sl=[...document.querySelectorAll('#stele .sl')],pics=['#steleArt picture img',...sl.map(x=>x.querySelector('picture img'))]; // tween the <img>: the <picture> carries a CSS translate on mobile that GSAP would overwrite
   sl.forEach((el,i)=>{const at=1.15+i*.7,prev=pics[i],pic=pics[i+1];
    steleTl.fromTo(el,{'--c':1},{'--c':0,duration:.55,ease:'power3.inOut'},at)
     .fromTo(pic,{xPercent:14,scale:1.12},{xPercent:0,scale:1,duration:.65,ease:'power2.out'},at)
