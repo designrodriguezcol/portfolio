@@ -186,6 +186,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center}
 #lb[hidden]{display:none}
+#lb.single .lb-btn{display:none}
 .lb-bg{position:absolute;inset:0;background:rgba(10,3,4,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .lb-fig{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
 .lb-fig img{display:block;max-width:min(88vw,1100px);max-height:calc(100svh - 150px);width:auto;height:auto;border-radius:6px;box-shadow:0 40px 120px -20px rgba(0,0,0,.9);pointer-events:auto;will-change:transform}
@@ -231,6 +232,27 @@ html.lb-open{overflow:hidden}
  /* portrait: size the render to its own 16:9 shape so the whole car fits, and fade its top and bottom into the backdrop */
  #stele .mask picture{inset:auto;left:50%;top:50%;width:158vw;height:auto;aspect-ratio:16/9;translate:-50% -50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
 }
+
+/* social media */
+#social{position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px)}
+.so-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(56px,7vw,100px) max(5vw,16px) clamp(28px,4vw,56px)}
+.so-head h2{font-size:clamp(56px,10vw,150px)}
+.so-head p{margin:0;max-width:38ch;color:var(--dim)}
+.so-rows{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px);transform:rotate(-3deg);margin:2vw -4vw 0}
+.so-row{--h:clamp(200px,24vw,360px);display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
+.so-t{position:relative;display:block;height:var(--h);flex:none;border-radius:14px;overflow:hidden;background:#1a0a0c;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);text-decoration:none;color:var(--ink)}
+.so-sq{aspect-ratio:1}.so-pt{aspect-ratio:4/5}.so-st{aspect-ratio:9/16}
+.so-t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.so-t em{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:28px 14px 12px;font-style:normal;font-weight:700;font-size:13px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.so-t em small{grid-column:2;font-weight:400;color:var(--dim);font-size:12px}
+.so-t .av{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--red) url(icons/favicon.svg) center/62% no-repeat;box-shadow:0 0 0 2px rgba(239,230,220,.85)}
+a.so-t:hover img{transform:scale(1.06)}
+a.so-t:hover em{transform:none}
+.so-ph{display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(150deg,rgba(224,18,43,.22),rgba(224,18,43,.04) 60%),#140608;border:1px dashed rgba(239,230,220,.18)}
+.so-ph span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.so-ph b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,2vw,30px);text-transform:uppercase;color:rgba(239,230,220,.32)}
+.so-row:nth-child(2){opacity:.55}
+@media(max-width:760px){.so-row{--h:200px}.so-rows{transform:rotate(-4deg)}}
 
 /* services */
 .svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -306,6 +328,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <li><a href="#about">Sobre mí</a></li>
   <li><a href="#works">Arte digital</a></li>
   <li><a href="#services">Servicios</a></li>
+  <li><a href="#social">Social media</a></li>
   <li><a href="#contact">Contacto</a></li>
  </ul>
  </div>
@@ -387,6 +410,17 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
    <ul class="tools"><li>Blender</li><li>3ds Max</li><li>Photoshop</li><li>Illustrator</li><li>After Effects</li><li>Procreate</li></ul>
   </div>
   <ul class="svc" id="svc"></ul>
+ </div>
+</section>
+
+<section id="social">
+ <div class="so-head">
+  <h2>Social<br>media</h2>
+  <p>Posts, carruseles e historias para marcas y negocios: piezas pensadas para detener el scroll. Haz clic en cada una para verla completa.</p>
+ </div>
+ <div class="so-rows" aria-label="Piezas de social media">
+  <div class="so-row" id="soRow1"></div>
+  <div class="so-row" id="soRow2" aria-hidden="true"></div>
  </div>
 </section>
 
@@ -505,6 +539,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('track').innerHTML=WORKS.map((w,i)=>`<a class="card" href="img/art-${w.k}-lg.webp" data-i="${i}" data-hover aria-label="Ver ${esc(w.t)} completa">
  <div class="frame"><div class="tilt"><div class="art"><img src="img/art-${w.k}-sm.webp" width="720" height="${Math.round(720*w.h/w.w)}" alt="${esc(w.t)} · ${esc(w.s)}" loading="lazy" decoding="async"></div><i class="glare"></i></div></div>
  <div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div><span class="tag">${esc(w.c)} · ${esc(w.s)}</span></a>`).join('');
+/* social media pieces: add each as {t:'Marca',f:'sq'|'pt'|'st',img:'img/social-xxx.webp',w:1080,h:1080,d:'Mes 2026'}; empty img = placeholder */
+const FMT={sq:'Post',pt:'Carrusel',st:'Historia'};
+const SOCIAL=[
+ {t:'',f:'sq',img:''},{t:'',f:'pt',img:''},{t:'',f:'st',img:''},{t:'',f:'sq',img:''},
+ {t:'',f:'pt',img:''},{t:'',f:'sq',img:''},{t:'',f:'st',img:''},{t:'',f:'pt',img:''}
+];
+{
+ let gi=0;
+ const tile=(p,live)=>{
+  if(!p.img)return `<div class="so-t so-${p.f} so-ph"><span>${FMT[p.f]}</span><b>Próximamente</b></div>`;
+  const i=live?gi++:-1;
+  return `<a class="so-t so-${p.f}" href="${esc(p.img)}" ${live?`data-i="${i}"`:'tabindex="-1" aria-hidden="true"'} data-hover aria-label="Ver ${esc(p.t)} completa"><img src="${esc(p.img)}" width="${p.w}" height="${p.h}" alt="${esc(p.t)} · ${FMT[p.f]}" loading="lazy" decoding="async"><em><i class="av"></i>javigraphero<small>${esc(p.t)} · ${FMT[p.f]}</small></em></a>`};
+ const r1=SOCIAL.map(p=>tile(p,true)).join('');
+ const half=Math.ceil(SOCIAL.length/2),rot=[...SOCIAL.slice(half),...SOCIAL.slice(0,half)];
+ document.getElementById('soRow1').innerHTML=r1+SOCIAL.map(p=>tile(p,false)).join('');
+ document.getElementById('soRow2').innerHTML=rot.map(p=>tile(p,false)).join('')+rot.map(p=>tile(p,false)).join('');
+}
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
 say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -567,19 +618,26 @@ document.querySelectorAll('.card').forEach(c=>{
 /* lightbox: the clicked piece lifts out of its card to full size; arrows, keys and swipe browse the rest */
 {
  const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),T=document.getElementById('lbT'),S=document.getElementById('lbS'),N=document.getElementById('lbN');
- const cards=[...document.querySelectorAll('#track .card')];
- let cur=0,busy=false,lastFocus=null;
+ /* galleries: each one is a list of pieces plus the thumbnails they open from */
+ const GAL={
+  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp`,w:w.w,h:w.h,t:w.t,s:`${w.s} · ${w.d}`})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
+  social:{items:SOCIAL.filter(p=>p.img).map(p=>({src:p.img,w:p.w,h:p.h,t:p.t,s:`${FMT[p.f]} · ${p.d||''}`.replace(/ · $/,'')})),thumbs:()=>[...document.querySelectorAll('#soRow1 .so-t[data-i]')].map(t=>t.querySelector('img'))}
+ };
+ let g=GAL.art,cur=0,busy=false,lastFocus=null,thumbEl=null;
+ const L=()=>g.items.length;
  const pad=n=>String(n).padStart(2,'0');
- const src=i=>`img/art-${WORKS[i].k}-lg.webp`;
- const fill=i=>{const w=WORKS[i];img.src=src(i);img.width=w.w;img.height=w.h;img.alt=`${w.t} · ${w.s}`;T.textContent=w.t;S.textContent=`${w.s} · ${w.d}`;N.textContent=`${pad(i+1)} / ${pad(WORKS.length)}`};
- const preload=i=>{const p=new Image();p.src=src((i+WORKS.length)%WORKS.length)};
+ const src=i=>g.items[i].src;
+ const fill=i=>{const w=g.items[i];img.src=w.src;img.width=w.w;img.height=w.h;img.alt=`${w.t} · ${w.s}`;T.textContent=w.t;S.textContent=w.s;N.textContent=`${pad(i+1)} / ${pad(L())}`;
+   lb.classList.toggle('single',L()<2)};
+ const preload=i=>{if(L())new Image().src=src((i+L())%L())};
+ const thumbOf=i=>{if(thumbEl&&thumbEl.dataset&&+thumbEl.dataset.gi===i)return thumbEl;return g.thumbs()[i]};
  const G=()=>window.gsap&&!reduce;
  const flip=(a,b)=>{const k=a.width/b.width;return{x:a.left+a.width/2-(b.left+b.width*k/2)-0,y:a.top+a.height/2-(b.top+b.height*k/2),scale:k}};
  const lock=on=>{root.classList.toggle('lb-open',on);const l=window.__lenis;if(l)on?l.stop():l.start()};
- function open(i){
-  if(busy||!lb.hidden)return;cur=i;lastFocus=document.activeElement;fill(i);lb.hidden=false;lock(true);
+ function open(name,i,el){
+  if(busy||!lb.hidden)return;g=GAL[name];thumbEl=el||null;cur=i;lastFocus=document.activeElement;fill(i);lb.hidden=false;lock(true);
   preload(i+1);preload(i-1);
-  const thumb=cards[i].querySelector('.art img');
+  const thumb=thumbOf(i);
   if(!G()){document.getElementById('lbX').focus();return}
   busy=true;
   const go=()=>{
@@ -597,15 +655,15 @@ document.querySelectorAll('.card').forEach(c=>{
   const done=()=>{lb.hidden=true;lock(false);window.gsap&&gsap.set(img,{clearProps:'all'});busy=false;lastFocus&&lastFocus.focus({preventScroll:true})};
   if(!G())return done();
   busy=true;
-  const thumb=cards[cur].querySelector('.art img'),a=thumb.getBoundingClientRect(),b=img.getBoundingClientRect();
-  const vis=a.bottom>0&&a.top<innerHeight;
+  const thumb=thumbOf(cur),a=thumb?thumb.getBoundingClientRect():{bottom:-1,top:0},b=img.getBoundingClientRect();
+  const vis=a.bottom>0&&a.top<innerHeight&&a.right>0&&a.left<innerWidth;
   gsap.timeline({onComplete:done})
    .to('.lb-fig figcaption,.lb-btn,.lb-x,.lb-n',{opacity:0,duration:.2},0)
    .to(img,vis?{...flip(a,b),rotateZ:0,opacity:1,duration:.6,ease:'expo.inOut'}:{opacity:0,scale:.92,duration:.35,ease:'power2.in'},0)
    .to('.lb-bg',{opacity:0,duration:.45,ease:'power2.in'},.15);
  }
  function step(d){
-  if(busy||lb.hidden)return;const next=(cur+d+WORKS.length)%WORKS.length;
+  if(busy||lb.hidden||L()<2)return;thumbEl=null;const next=(cur+d+L())%L();
   if(!G()){cur=next;fill(cur);return}
   busy=true;
   gsap.timeline()
@@ -617,7 +675,8 @@ document.querySelectorAll('.card').forEach(c=>{
        .to('.lb-fig figcaption',{opacity:1,duration:.35},.15);
      img.complete&&img.naturalWidth?show():img.addEventListener('load',show,{once:true})});
  }
- cards.forEach((c,i)=>c.addEventListener('click',e=>{e.preventDefault();open(i)}));
+ document.querySelectorAll('#track .card').forEach((c,i)=>c.addEventListener('click',e=>{e.preventDefault();open('art',i)}));
+ document.querySelectorAll('#social .so-t[data-i]').forEach(t=>{const img=t.querySelector('img');img.dataset.gi=t.dataset.i;t.addEventListener('click',e=>{e.preventDefault();open('social',+t.dataset.i,img)})});
  document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
  document.getElementById('lbNext').addEventListener('click',()=>step(1));
  lb.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',close));
@@ -949,6 +1008,14 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  mm.add('(max-width:760px)',()=>{
  });
 
+ /* social: the two rows slide in opposite directions as the section passes */
+ {
+  const r1=document.getElementById('soRow1'),r2=document.getElementById('soRow2');
+  const span=r=>Math.max(0,r.scrollWidth-innerWidth*1.05);
+  const st={trigger:'#social',start:'top bottom',end:'bottom top',scrub:1,invalidateOnRefresh:true};
+  gsap.fromTo(r1,{x:()=>innerWidth*.04},{x:()=>-span(r1)*.55,ease:'none',scrollTrigger:st});
+  gsap.fromTo(r2,{x:()=>-span(r2)*.55},{x:()=>innerWidth*.04,ease:'none',scrollTrigger:{...st}});
+ }
  /* stele: arched mask grows to full screen, title splits */
  gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=240%',scrub:1.2,pin:true}})
   .fromTo('#stele .mask',{'--m':1},{'--m':0,duration:.75,ease:'power2.inOut'},0)
