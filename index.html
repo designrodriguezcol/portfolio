@@ -109,18 +109,12 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .me{position:absolute;z-index:2;left:24vw;bottom:0;height:90svh;aspect-ratio:2450/1705;pointer-events:none;--rv:0;--out:0;-webkit-mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));transform:translate3d(calc(var(--meo) + var(--mx)*-14px - var(--out)*28vw),calc(var(--my)*-6px),0);opacity:calc(1 - var(--out))}
 .me img{width:100%;height:100%;display:block;object-fit:contain;object-position:left bottom;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 97%);mask-image:linear-gradient(90deg,#000 70%,transparent 97%)}
 .me-glow{position:absolute;z-index:1;left:-12vw;bottom:-25svh;width:72vw;height:100svh;pointer-events:none;background:radial-gradient(closest-side,rgba(120,10,28,.5),rgba(90,7,18,.18) 55%,transparent)}
-.hero-meta{position:absolute;z-index:4;right:max(5vw,16px);bottom:28px;width:min(36vw,420px);display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:8px}
-.hero-meta p{margin:0;max-width:34ch;font-size:17px}
-@media(max-width:1180px){.hero-meta{width:min(30vw,340px)}.hero-meta p{font-size:15px}}
-@media(max-height:520px){.hero-meta p{display:none}}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #hero{--cx:50%;--cy:27%;--lh:min(34svh,74vw,500px);--meo:-44%}
  .me{left:50%;height:min(53svh,150vw*.6959)}
  .me img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
  .me-glow{left:-30vw;width:160vw;bottom:-30svh}
- .hero-meta{display:none}
-}
-.hero-meta small{color:var(--dim);font-size:14px}
+ }
 /* manifesto */
 #about{position:relative;z-index:6}
 html.gs #about{margin-top:-52svh;padding-top:0}
@@ -264,10 +258,6 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  </div>
  <div class="hdim" aria-hidden="true"></div>
  <div class="hfade" aria-hidden="true"></div>
- <div class="hero-meta">
-  <p>Javier E. Rodríguez. Diseñador, ilustrador y artista 3D en Bogotá, creando para marcas locales e internacionales.</p>
-  <small>Desliza para entrar</small>
- </div>
 </section>
 
 <section id="about" class="band">
@@ -740,7 +730,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
   .fromTo('.shade',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
-  .fromTo('.hero-meta',{opacity:1,y:0},{opacity:0,y:40,immediateRender:false},0)
   .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
