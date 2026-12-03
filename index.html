@@ -255,7 +255,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <div id="cur" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <div id="peek" aria-hidden="true"></div>
 
-<audio id="song" loop preload="none"><source src="audio/bloodrush22.webm" type="audio/webm; codecs=opus"><source src="audio/bloodrush22.mp3" type="audio/mpeg"></audio>
+<audio id="song" loop preload="none"><source src="audio/bloodrush-loop.webm" type="audio/webm; codecs=opus"><source src="audio/bloodrush-loop.mp3" type="audio/mpeg"></audio>
 <nav>
  <a class="logo" id="navLogo" href="#hero" data-hover aria-hidden="true" tabindex="-1"><svg class="lgsvg" viewBox="0 0 1160 448.91"><use href="#jg-mark" width="377.62" height="448.91"/><use href="#jg-guides" class="g" width="377.62" height="448.91"/><use href="#jg-word"/></svg><span class="sr">Javigraphero, inicio</span></a>
  <div class="navr">
@@ -566,7 +566,7 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  const SONG_BAR=4*60/120,SONG_OFF=.784; // measured from the track (cut at 0:22): 120 bpm, first downbeat at 0.784 s
  let on=true,dpr=1,lastHit=-1;
  /* music */
- const VOL=.85,FADE_OUT=4.5,FADE_IN=5.5,FADE_START=4.5;let looping=false;
+ const VOL=.85,FADE_START=4.5;
  let actx=null,an=null,gain=null,data=null,playing=false,prevB=0,fluxAvg=.01,lastOn=-9,onS=0,deaf=0;const sm=new Float32Array(N);
  snd.addEventListener('click',async()=>{
   try{
@@ -587,14 +587,8 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
   document.dispatchEvent(new CustomEvent('music',{detail:playing}));
  });
  function fadeTo(v,sec){if(!gain)return;const n=actx.currentTime,g0=gain.gain.value;gain.gain.cancelScheduledValues(n);gain.gain.setValueAtTime(g0,n);gain.gain.linearRampToValueAtTime(v,n+sec)}
- /* endless play: fade out over the last seconds, restart silently, fade back in */
- setInterval(()=>{
-  if(!playing||!gain||!isFinite(song.duration))return;
-  const left=song.duration-song.currentTime;
-  if(!looping&&left<=FADE_OUT){looping=true;fadeTo(0,Math.max(.3,left-.15))}
-  if(looping&&left<=.2){song.currentTime=0;fadeTo(VOL,FADE_IN);setTimeout(()=>looping=false,400)}
- },80);
- song.addEventListener('ended',()=>{if(playing){song.currentTime=0;song.play().catch(()=>{});fadeTo(VOL,FADE_IN);looping=false}});
+ /* endless play: the file itself is a seamless loop (its last 6 s cross-fade into the start), so it just loops */
+ song.addEventListener('ended',()=>{if(playing){song.currentTime=0;song.play().catch(()=>{})}});
  const band=(lo,hi,hz)=>{let s=0,n=0;for(let i=Math.max(1,Math.round(lo/hz));i<=Math.round(hi/hz)&&i<data.length;i++){s+=data[i];n++}return n?s/n/255:0};
  /* word drum: one specialty per bar, rolling on a 3D cylinder */
  {
