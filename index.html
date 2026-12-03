@@ -799,12 +799,12 @@ function introRun(){
   .to('#load .lm',{fillOpacity:1,duration:.4},'-=.2')
   .add(()=>{const r=lm.getBoundingClientRect(),q=hs.getBoundingClientRect();k=r.height/448.91;P={x:r.left-q.left+F.x*k,y:r.top-q.top+F.y*k};place(1);hg.setAttribute('visibility','visible');lm.style.visibility='hidden'})
   .to('#cnt',{opacity:0,duration:.3},'<')
-  .to(zm,{z:140,duration:1.5,ease:'expo.in',onUpdate:()=>place(zm.z)},'+=.35')
+  .to(zm,{z:180,duration:1.5,ease:'expo.in',onUpdate:()=>place(zm.z),onComplete:()=>load.remove()},'+=.35')
   .fromTo('.name',{'--in':1,'--ia':0},{'--in':0,'--ia':1,duration:1.6,ease:'expo.out'},'-=.75')
   .fromTo('.portal',{'--pi':0},{'--pi':1,duration:1.6,ease:'expo.out'},'<')
   .fromTo('.me',{'--rv':1},{'--rv':0,duration:1.5,ease:'expo.out'},'<+.15')
   .fromTo('.me-glow',{opacity:0},{opacity:1,duration:1.5},'<')
-  .add(()=>load.remove(),'-=1.1');
+;
 }
 
 if(window.gsap&&window.ScrollTrigger&&!reduce){
