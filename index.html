@@ -174,6 +174,15 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .hbg{--hit:0}
 .hbg .hpost{transition:opacity 1.6s cubic-bezier(.4,0,.2,1),filter 1.6s cubic-bezier(.4,0,.2,1)}.hbg .hpost.gone{opacity:0;filter:blur(6px)}
 .lz{filter:opacity(0) blur(8px);transition:filter 1s cubic-bezier(.2,.7,.2,1)}.lz.lzd{filter:opacity(1) blur(0)}
+/* phones: every live blur is swapped for pre-blurred media or plain fades, so scrolling stays light */
+@media (hover:none),(pointer:coarse){
+ .hblur{display:none}
+ .lz{filter:opacity(0)}.lz.lzd{filter:opacity(1)}
+ .hbg .hpost.gone{filter:none}
+ #expresito .xo,#fia .xo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .totop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,10,12,.92)}
+ #fia .l1 .blur{filter:brightness(.55) saturate(1.2)}
+}
 .drum{position:absolute;z-index:2;left:0;right:0;top:36%;height:0;perspective:1500px;perspective-origin:25% 50%;--fs:clamp(48px,8vw,140px);--wx:calc(max(4vw,16px) + clamp(26px,2.6vw,44px));pointer-events:none}
 .drum-wheel{position:absolute;left:var(--wx);top:0;transform-style:preserve-3d}
 .drum-wheel span{position:absolute;left:0;top:0;white-space:nowrap;font:700 var(--fs)/1 Archivo,sans-serif;letter-spacing:-.025em;color:var(--ink);will-change:transform,opacity,filter;opacity:0}
@@ -495,7 +504,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 <a class="wa" href="https://wa.me/573013710985" aria-label="Escríbeme por WhatsApp" data-hover><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="wa-txt">WhatsApp</span></a>
 <main>
 <section id="hero">
- <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline preload="none" poster="video/fondo-poster.webp"></video><img class="hpost" id="hpost" src="video/fondo-poster.webp" alt="" fetchpriority="low"><div class="hblur" id="hblur"></div><div class="drum" id="drum" aria-hidden="true"><div class="drum-head"><b class="drum-arrow"></b><span class="drum-cap">Diseñador, ilustrador y creativo 3D</span></div><div class="drum-wheel" id="drumWheel"></div></div></div>
+ <div class="hbg" aria-hidden="true"><video id="heroVid" muted loop playsinline preload="none" poster="video/fondo-poster.webp"></video><picture><source media="(hover:none),(pointer:coarse)" srcset="video/fondo-poster-blur.webp"><img class="hpost" id="hpost" src="video/fondo-poster.webp" alt="" fetchpriority="low"></picture><div class="hblur" id="hblur"></div><div class="drum" id="drum" aria-hidden="true"><div class="drum-head"><b class="drum-arrow"></b><span class="drum-cap">Diseñador, ilustrador y creativo 3D</span></div><div class="drum-wheel" id="drumWheel"></div></div></div>
  <p class="sr">Diseñador, ilustrador y creativo 3D: identidad visual, diseño para redes sociales, ilustración digital, diseño de interfaces, animación 2D/3D, edición de video, modelado 3D, renderizado, diseño editorial, diseño de empaques, arte conceptual, prototipado, maquetación y arte vectorial.</p>
  <div class="stage">
   <div class="portal"><div class="par"><div class="art" id="heroArt"><picture class="bg"><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
@@ -968,10 +977,10 @@ document.querySelectorAll('.card').forEach(c=>{
   const el=document.createElement('i');el.style.setProperty('--c',t[1]);el.innerHTML=`<svg><use href="#tl-${t[0]}"/></svg>`;flo.appendChild(el);
   const x2=x-hr.left-sz/2,y2=y-hr.top-sz/2,rot=(Math.random()-.5)*22;
   const a=el.animate([
-   {opacity:0,transform:`translate(${x2}px,${y2+18}px) scale(.55) rotate(${rot-8}deg)`,filter:'blur(8px)'},
-   {opacity:1,transform:`translate(${x2}px,${y2}px) scale(1) rotate(${rot}deg)`,filter:'blur(0px)',offset:.22},
-   {opacity:1,transform:`translate(${x2}px,${y2-18}px) scale(1) rotate(${rot+4}deg)`,filter:'blur(0px)',offset:.72},
-   {opacity:0,transform:`translate(${x2}px,${y2-34}px) scale(.85) rotate(${rot+8}deg)`,filter:'blur(6px)'}],{duration:4400,easing:'cubic-bezier(.33,0,.2,1)'});
+   {opacity:0,transform:`translate(${x2}px,${y2+18}px) scale(.55) rotate(${rot-8}deg)`,filter:fineP?'blur(8px)':'none'},
+   {opacity:1,transform:`translate(${x2}px,${y2}px) scale(1) rotate(${rot}deg)`,filter:fineP?'blur(0px)':'none',offset:.22},
+   {opacity:1,transform:`translate(${x2}px,${y2-18}px) scale(1) rotate(${rot+4}deg)`,filter:fineP?'blur(0px)':'none',offset:.72},
+   {opacity:0,transform:`translate(${x2}px,${y2-34}px) scale(.85) rotate(${rot+8}deg)`,filter:fineP?'blur(6px)':'none'}],{duration:4400,easing:'cubic-bezier(.33,0,.2,1)'});
   a.onfinish=()=>el.remove()};
  if(!reduce){setTimeout(()=>{spawn();setInterval(spawn,1500)},3200)}
 }
@@ -1004,7 +1013,7 @@ if(!reduce){
  const play=()=>{if(!hv.src)return;const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
  hv.addEventListener('playing',()=>document.getElementById('hpost').classList.add('gone'),{once:true});
  const vio=new IntersectionObserver(es=>es.forEach(e=>{heroIn=e.isIntersecting;heroIn?play():hv.pause()}),{threshold:0});vio.observe(document.getElementById('hero'));
- const startV=()=>{hv.preload='auto';hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
+ const startV=()=>{hv.preload='auto';hv.src=(!fineP?'video/fondo-480-blur.mp4':Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
  const later=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(startV,{timeout:1500}):startV()),700);
  document.readyState==='complete'?later():addEventListener('load',later,{once:true});
 }
@@ -1090,7 +1099,7 @@ if(!reduce){
     if(d>3.2){e.style.opacity=0;continue}
     e.style.transform=`translateY(-50%) rotate(${a.toFixed(3)}deg) scale(${(1-d*.07).toFixed(3)})`;
     e.style.opacity=(d<.5?.95:Math.max(0,.55-d*.14)).toFixed(3);
-    e.style.filter=d<.08?'none':`blur(${Math.min(10,d*3.4).toFixed(1)}px)`;
+    e.style.filter=(!fineP||d<.08)?'none':`blur(${Math.min(10,d*3.4).toFixed(1)}px)`;
    }
   };
   const t0=performance.now();
@@ -1290,8 +1299,10 @@ function introRun(){
 }
 
 const scenes=()=>{
+const SCR=v=>fineP?v:.45; /* phones: scenes catch up with the finger faster */
 if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
+ ScrollTrigger.config({ignoreMobileResize:true}); /* the phone's address bar sliding in/out must not re-measure every scene */
  root.classList.add('gs');
  try{
   gsap.ticker.lagSmoothing(0);
@@ -1306,7 +1317,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
- gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:1,pin:true}})
+ gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=125%',scrub:SCR(1),pin:true}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
@@ -1338,7 +1349,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  /* stele: arched mask grows to full screen, title splits */
  let steleN=1;const steleCnt=document.querySelector('#stele .cnt b');
- const steleTl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=720%',scrub:1.2,pin:true,onUpdate:self=>{const t=self.progress*self.animation.duration(),n=1+[1.42,2.12,2.82,3.52].filter(x=>t>=x).length;if(n!==steleN){steleN=n;steleCnt.textContent='0'+n}}}})
+ const steleTl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=720%',scrub:SCR(1.2),pin:true,onUpdate:self=>{const t=self.progress*self.animation.duration(),n=1+[1.42,2.12,2.82,3.52].filter(x=>t>=x).length;if(n!==steleN){steleN=n;steleCnt.textContent='0'+n}}}})
   .fromTo('#stele .mask',{'--m':1},{'--m':0,duration:.75,ease:'power2.inOut'},0)
   .fromTo('#stele .mask .art',{scale:1.35},{scale:1,duration:.8,ease:'power1.out'},0)
   .fromTo('#steleArt picture',{z:0},{z:90,duration:1,ease:'none'},0)
@@ -1361,14 +1372,14 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  {
   const L=[...document.querySelectorAll('#expresito .ttl .ln span')];
   const seq={f:0},F0=.1,FD=2.2,at=f=>F0+FD*f/(EXSEQ.N-1),X=at(EXSEQ.N-1-17); // crossfade over the last 17 frames
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=740%',scrub:1,pin:true}})
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#expresito',start:'top top',end:'+=740%',scrub:SCR(1),pin:true}})
    .fromTo('#expresito .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#expresito .ch',{scale:1.2},{scale:1,duration:.85,ease:'power2.out'},0)
    .fromTo('#expresito .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo(seq,{f:0},{f:EXSEQ.N-1,duration:FD,ease:'none',onUpdate:()=>EXSEQ.go(seq.f)},F0)
-   .fromTo('#expresito .ch',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(14px)',duration:.34,ease:'power1.in'},X)
-   .fromTo('#expresito .end',{opacity:0,scale:1.14,filter:'blur(12px) drop-shadow(0 30px 50px rgba(0,0,0,.35))'},{opacity:1,scale:1,filter:'blur(0px) drop-shadow(0 30px 50px rgba(0,0,0,.35))',duration:.5,ease:'power2.out'},X+.06)
-   .fromTo('#expresito .bg',{filter:'brightness(1)'},{filter:'brightness(1.12)',duration:.5,ease:'power1.out'},X)
+   .fromTo('#expresito .ch',fineP?{opacity:1,filter:'blur(0px)'}:{opacity:1},fineP?{opacity:0,filter:'blur(14px)',duration:.34,ease:'power1.in'}:{opacity:0,duration:.34,ease:'power1.in'},X)
+   .fromTo('#expresito .end',fineP?{opacity:0,scale:1.14,filter:'blur(12px) drop-shadow(0 30px 50px rgba(0,0,0,.35))'}:{opacity:0,scale:1.14},fineP?{opacity:1,scale:1,filter:'blur(0px) drop-shadow(0 30px 50px rgba(0,0,0,.35))',duration:.5,ease:'power2.out'}:{opacity:1,scale:1,duration:.5,ease:'power2.out'},X+.06)
+   .fromTo('#expresito .bg',{filter:'brightness(1)'},{filter:fineP?'brightness(1.12)':'brightness(1)',duration:.5,ease:'power1.out'},X)
    .fromTo('#expresito .fade',{opacity:0},{opacity:1,duration:.2},X+.4)
    .fromTo('#expresito .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},X+.45)
    .to({},{duration:.35},X+.65)
@@ -1380,7 +1391,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* fuck ia: lens opens on the render, then each layer wipes in from below over the last */
  {
   const steps=[...document.querySelectorAll('#fia .steps li')];let on=0;
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#fia',start:'top top',end:'+=540%',scrub:1.2,pin:true,
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#fia',start:'top top',end:'+=540%',scrub:SCR(1.2),pin:true,
     onUpdate:self=>{const t=self.progress*self.animation.duration(),n=t<1.3?0:t<2.2?1:t<3.1?2:3;if(n!==on){steps[on].classList.remove('on');steps[n].classList.add('on');on=n}}}})
    .fromTo('#fia .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
    .fromTo('#fia .l1 .ch',{scale:1.3},{scale:1,duration:.8,ease:'power1.out'},0)
@@ -1407,7 +1418,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const pad=()=>Math.max(16,innerWidth*.05);
   const span=r=>Math.max(0,r.scrollWidth-rows.clientWidth+pad()*2);
   const len=()=>Math.max(span(r1),span(r2));
-  gsap.timeline({scrollTrigger:{trigger:'#social',start:'top top',end:()=>'+='+Math.round(len()*1.5),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
+  gsap.timeline({scrollTrigger:{trigger:'#social',start:'top top',end:()=>'+='+Math.round(len()*1.5),scrub:SCR(1),pin:true,anticipatePin:1,invalidateOnRefresh:true}})
    .fromTo(r1,{x:()=>pad()},{x:()=>pad()-span(r1),ease:'none'},0)
    .fromTo(r2,{x:()=>pad()+innerWidth*.06},{x:()=>pad()-span(r2),ease:'none'},0);
  }
