@@ -251,7 +251,9 @@ html.lb-open{overflow:hidden}
 /* expresito: a box-shaped diamond that unfolds */
 #expresito .mask{clip-path:polygon(50% calc(50% - 15vmin - var(--k)*110vmax),calc(50% + 15vmin + var(--k)*110vmax) 50%,50% calc(50% + 15vmin + var(--k)*110vmax),calc(50% - 15vmin - var(--k)*110vmax) 50%)}
 #expresito .xo{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(11,7,8,0) 0,rgba(11,7,8,.55) 45%,#0b0708 88%);-webkit-backdrop-filter:blur(var(--xb,0px));backdrop-filter:blur(var(--xb,0px))}
-#expresito .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 58%,#c8742f 0,#7a3514 38%,#2a0c08 72%,#120509 100%)}
+#expresito .mask{background:var(--bg)}
+#expresito .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 56%,#c8742f 0,#9a4a1c 16vmax,#5a2410 30vmax,#2a0c08 46vmax,var(--bg) 64vmax)}
+#expresito .mask::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 18%,rgba(11,7,8,0) 76%,var(--bg) 100%)}
 #expresito .ch{left:50%;top:50%;width:min(125vw,calc(126svh*.72));height:auto;aspect-ratio:864/1200;translate:-50% -50%;object-fit:fill}
 #expresito .end{position:absolute;left:50%;top:50%;height:min(94svh,calc(100vw*1.25));width:auto;translate:-50% -48%;opacity:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
 #expresito .ttl{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:center;font-size:clamp(56px,15vw,260px);pointer-events:none;white-space:nowrap}
@@ -277,7 +279,7 @@ html.lb-open{overflow:hidden}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #fia .t,#expresito .ttl{flex-direction:column;justify-content:center;gap:52svh}
  #expresito .ttl{gap:0;align-items:center}
- #fia .steps{top:74px;bottom:auto;right:max(5vw,16px);left:max(5vw,16px);translate:none;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:11px}
+ #fia .steps{top:74px;bottom:auto;right:max(5vw,16px);left:max(5vw,16px);translate:none;grid-template-columns:auto auto;justify-content:center;gap:6px 28px;font-size:11px}
  #fia .steps li{white-space:nowrap}
  #fia .steps li b{font-size:16px}
  #fia .steps li.on{transform:none}
