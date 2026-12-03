@@ -172,6 +172,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 .w-head p{margin:0;max-width:36ch;color:var(--dim)}
 .track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:0 max(5vw,16px) clamp(64px,8vw,120px);align-items:start}
 .track .card{position:relative;z-index:1;width:calc(100% + clamp(40px,5.5vw,96px))}
+.track{padding-right:calc(max(5vw,16px) + clamp(40px,5.5vw,96px))}
 .track .card:hover{z-index:3}
 .track .card:nth-child(2){margin-top:clamp(40px,6vw,110px)}
 .track .card:nth-child(3){margin-top:clamp(16px,2.5vw,44px)}
@@ -271,6 +272,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  #about .wrap{grid-template-columns:1fr}
  .track{grid-template-columns:1fr;padding-bottom:40px}
  .track .card:nth-child(n){margin-top:0;width:100%}
+ .track{padding-right:max(5vw,16px)}
  .lb-btn{top:auto;bottom:18px;margin-top:0;width:52px;height:52px}
  .lb-fig img{max-width:94vw;max-height:calc(100svh - 190px)}
  .lb-fig{margin-bottom:56px}
