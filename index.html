@@ -404,13 +404,12 @@ a.so-t:hover video{transform:scale(1.06)}
 .tools li:nth-last-child(-n+3):hover .tip,.tools li:nth-last-child(-n+3):focus-visible .tip{transform:none}
 .tools li:nth-last-child(-n+3) .tip::after{left:auto;right:26px;margin-left:0}
 .svc-head{container-type:inline-size}
-@container (max-width:540px){
- .tools{display:grid;grid-template-columns:repeat(4,54px)}
- .tools li:nth-child(n) .tip{left:-6px;right:auto;max-width:min(240px,62vw);transform:translate(0,8px) scale(.96);transform-origin:10% 100%}
+@container (max-width:509px){
+ .tools{display:grid;grid-template-columns:repeat(4,54px);--tw:min(240px,62vw)}
+ .tools li:nth-child(4n+2){--k:1}.tools li:nth-child(4n+3){--k:2}.tools li:nth-child(4n){--k:3}
+ .tools li:nth-child(n) .tip{--k0:var(--k,0);width:var(--tw);max-width:none;left:calc(123px - var(--k0)*64px - var(--tw)/2);right:auto;transform:translate(0,8px) scale(.96);transform-origin:50% 100%}
  .tools li:nth-child(n):hover .tip,.tools li:nth-child(n):focus-visible .tip{transform:none}
- .tools li:nth-child(n) .tip::after{left:26px;right:auto;margin-left:0}
- .tools li:nth-child(4n) .tip{left:auto;right:-6px;transform-origin:90% 100%}
- .tools li:nth-child(4n) .tip::after{left:auto;right:26px}
+ .tools li:nth-child(n) .tip::after{left:calc(var(--tw)/2 - 103px + var(--k0)*64px);right:auto;margin-left:0}
 }
 /* contact */
 #contact{background:var(--red);color:var(--bg);overflow:hidden}
