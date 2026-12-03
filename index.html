@@ -33,7 +33,8 @@
 <meta name="theme-color" content="#0b0708">
 <!-- Google Analytics 4 -->
 <script>/* only the live domain reports to Analytics (previews and local copies stay out of the stats) */
-if(/(^|\.)javigraphero\.com$/.test(location.hostname)){const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-R2YXV7GFYF';document.head.appendChild(t);
+if(/(^|\.)javigraphero\.com$/.test(location.hostname)){const gl=()=>{const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-R2YXV7GFYF';document.head.appendChild(t)};addEventListener('load',()=>setTimeout(gl,1200),{once:true}); /* the tag library loads after the page; events queue up until then */
+
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-R2YXV7GFYF')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
