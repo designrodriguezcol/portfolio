@@ -241,7 +241,7 @@ html.lb-open{overflow:hidden}
 .so-head h2{font-size:clamp(52px,min(9vw,15svh),150px)}
 .so-head p{margin:0;max-width:38ch;color:var(--dim)}
 .so-rows{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px);transform:rotate(-3deg);margin:2vw -4vw 0}
-.so-row{--h:clamp(180px,min(22vw,30svh),340px);display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
+.so-row{--h:clamp(160px,min(20vw,27svh),320px);display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
 .so-t{position:relative;display:block;height:var(--h);flex:none;border-radius:14px;overflow:hidden;background:#1a0a0c;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);text-decoration:none;color:var(--ink)}
 .so-sq{aspect-ratio:1}.so-pt{aspect-ratio:4/5}.so-st{aspect-ratio:9/16}
 .so-t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -1062,7 +1062,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const pad=()=>Math.max(16,innerWidth*.05);
   const span=r=>Math.max(0,r.scrollWidth-rows.clientWidth+pad()*2);
   const len=()=>Math.max(span(r1),span(r2));
-  gsap.timeline({scrollTrigger:{trigger:'#social',start:'top top',end:()=>'+='+Math.round(len()*1.1),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
+  gsap.timeline({scrollTrigger:{trigger:'#social',start:'top top',end:()=>'+='+Math.round(len()*1.5),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
    .fromTo(r1,{x:()=>pad()},{x:()=>pad()-span(r1),ease:'none'},0)
    .fromTo(r2,{x:()=>pad()+innerWidth*.06},{x:()=>pad()-span(r2),ease:'none'},0);
  }
