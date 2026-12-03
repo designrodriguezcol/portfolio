@@ -271,7 +271,9 @@ html.lb-open{overflow:hidden}
 #fia .l1{--w:0}
 #fia .ly::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 70%,rgba(11,7,8,.75) 88%,var(--bg) 100%)}
 #fia .ly .ch{z-index:2}
-#fia .l1 .ch{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 76%,transparent 100%)}
+#fia .l1 .ch{inset:0;margin:auto;width:min(56.25svh,100vw);height:min(100svh,177.78vw);object-fit:cover;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 66%,transparent 98%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 66%,transparent 98%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
 #fia .l1 .blur{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(18px) brightness(.55) saturate(1.2)}
 #fia .l2{background:radial-gradient(circle at 50% 58%,#3a1018 0,#1c080c 32vmax,var(--bg) 60vmax)}
 #fia .l3{background:radial-gradient(circle at 50% 58%,#2a2326 0,#151012 32vmax,var(--bg) 60vmax)}
@@ -397,7 +399,6 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <li><a href="#about">Sobre mí</a></li>
   <li><a href="#works">Arte digital</a></li>
   <li><a href="#services">Servicios</a></li>
-  <li><a href="#social">Redes sociales</a></li>
   <li><a href="#contact">Contacto</a></li>
  </ul>
  </div>
