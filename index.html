@@ -136,6 +136,7 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .name .lgsvg .g{stroke-width:4}
 .me{position:absolute;z-index:2;left:24vw;bottom:0;height:90svh;aspect-ratio:2450/1705;pointer-events:none;--rv:0;--out:0;-webkit-mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));mask-image:linear-gradient(0deg,#000 calc((1 - var(--rv))*125% - 25%),transparent calc((1 - var(--rv))*125%));transform:translate3d(calc(var(--meo) + var(--mx)*-14px - var(--out)*28vw),calc(var(--my)*-6px),0);opacity:calc(1 - var(--out))}
 .me img{width:100%;height:100%;display:block;object-fit:contain;object-position:left bottom;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 97%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 70%,transparent 97%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%);mask-composite:intersect}
+.hbot{position:absolute;left:0;right:0;bottom:-1px;height:30svh;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,.92) 14%,rgba(11,7,8,.6) 38%,rgba(11,7,8,.25) 66%,rgba(11,7,8,0) 100%)}
 .me-glow{position:absolute;z-index:1;left:-12vw;bottom:-25svh;width:72vw;height:100svh;pointer-events:none;background:radial-gradient(closest-side,rgba(120,10,28,.5),rgba(90,7,18,.18) 55%,transparent)}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #hero{--cx:50%;--cy:27%;--lh:min(34svh,74vw,500px);--meo:-44%}
@@ -277,6 +278,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <div class="portal"><div class="par"><div class="art" id="heroArt"><picture class="bg"><source type="image/webp" srcset="img/portada-sm.webp 800w, img/portada-lg.webp 1100w" sizes="100vw"><img src="img/portada-lg.jpg" srcset="img/portada-sm.jpg 800w, img/portada-lg.jpg 1100w" sizes="100vw" width="1100" height="536" alt="Ilustración del oso de Tattoo Ozo Estudio" fetchpriority="high"></picture></div></div><div class="shade"></div></div>
   <canvas class="wave" id="wave" aria-hidden="true"></canvas>
   <div class="me-glow" aria-hidden="true"></div>
+  <div class="hbot" aria-hidden="true"></div>
   <picture class="me"><source type="image/webp" srcset="img/javi-sm.webp?v=2 900w, img/javi-lg.webp?v=2 1600w" sizes="(max-width:760px) 150vw, 66vw"><img src="img/javi-sm.png?v=2" width="900" height="626" alt="Javier E. Rodríguez, Javigraphero, sentado en su moto" fetchpriority="high"></picture>
   <button class="mbtn" id="mbtn" type="button" data-hover><span class="mbtn-play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6c0 .6.7 1 1.2.6l9.1-5.8a.7.7 0 0 0 0-1.2L2.2.6C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>¿Algo de música?</button>
   <div class="name">
