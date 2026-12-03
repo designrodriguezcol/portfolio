@@ -228,6 +228,12 @@ html.lb-open{overflow:hidden}
 #stele .t h2{font-size:clamp(48px,11vw,190px)}
 #stele .info{position:absolute;z-index:3;left:max(5vw,16px);bottom:28px;max-width:40ch;opacity:0}
 #stele .info p{margin:6px 0 0}
+/* extra views: each one wipes in from the right while its render drifts into place */
+#stele .sl{position:absolute;inset:0;--c:1;clip-path:inset(0 0 0 calc(var(--c)*100%));will-change:clip-path}
+#stele .sl picture{position:absolute;inset:0;transform-origin:50% 50%}
+#stele .sl picture img{width:100%;height:100%;object-fit:cover;display:block}
+#stele .cnt{position:absolute;z-index:3;right:max(5vw,16px);bottom:28px;display:flex;align-items:baseline;gap:8px;font-size:13px;letter-spacing:.1em;color:var(--dim);opacity:0}
+#stele .cnt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;letter-spacing:.02em;color:var(--ink);display:inline-block;min-width:1.4em;text-align:right}
 @media(max-width:760px),(max-aspect-ratio:5/4){
  #stele{--sx:20%}
  #stele .info{right:max(5vw,16px);max-width:none;bottom:96px}
@@ -440,9 +446,10 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 </div>
 
 <section id="stele">
- <div class="mask"><div class="art" id="steleArt"><picture><source type="image/webp" srcset="img/stele-sm.webp 960w, img/stele-lg.webp 1920w" sizes="100vw"><img src="img/stele-lg.jpg" srcset="img/stele-sm.jpg 960w, img/stele-lg.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Render del superdeportivo Crimson Stele" decoding="async"></picture></div></div>
+ <div class="mask"><div class="art" id="steleArt"><picture><source type="image/webp" srcset="img/stele-sm.webp 960w, img/stele-lg.webp 1920w" sizes="100vw"><img src="img/stele-lg.jpg" srcset="img/stele-sm.jpg 960w, img/stele-lg.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Render del superdeportivo Crimson Stele" decoding="async"></picture></div><div class="sl" data-n="2"><picture><source type="image/webp" srcset="img/stele-front-sm.webp 960w, img/stele-front-lg.webp 1920w" sizes="100vw"><img src="img/stele-front-lg.webp" width="1920" height="1080" alt="Crimson Stele, vista frontal tres cuartos" loading="lazy" decoding="async"></picture></div><div class="sl" data-n="3"><picture><source type="image/webp" srcset="img/stele-side-sm.webp 960w, img/stele-side-lg.webp 1920w" sizes="100vw"><img src="img/stele-side-lg.webp" width="1920" height="1080" alt="Crimson Stele, vista lateral" loading="lazy" decoding="async"></picture></div><div class="sl" data-n="4"><picture><source type="image/webp" srcset="img/stele-rear-sm.webp 960w, img/stele-rear-lg.webp 1920w" sizes="100vw"><img src="img/stele-rear-lg.webp" width="1920" height="1080" alt="Crimson Stele, vista trasera tres cuartos" loading="lazy" decoding="async"></picture></div><div class="sl" data-n="5"><picture><source type="image/webp" srcset="img/stele-top-sm.webp 960w, img/stele-top-lg.webp 1920w" sizes="100vw"><img src="img/stele-top-lg.webp" width="1920" height="1080" alt="Crimson Stele, vista superior trasera" loading="lazy" decoding="async"></picture></div></div>
  <div class="fade"></div>
  <div class="t"><h2 class="disp">Crimson</h2><h2 class="disp">Stele</h2></div>
+ <div class="cnt" aria-hidden="true"><b>01</b><span>/ 05</span></div>
  <div class="info">
   <span class="tag">Pumping Blood · abril 2026</span>
   <p>Concepto de superdeportivo de lujo para The Academy by PolygonUS, dentro del programa de arte digital para cine y videojuegos. Modelado y render en Blender.</p>
@@ -1140,7 +1147,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  });
 
  /* stele: arched mask grows to full screen, title splits */
- gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=240%',scrub:1.2,pin:true}})
+ let steleN=1;const steleCnt=document.querySelector('#stele .cnt b');
+ const steleTl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#stele',start:'top top',end:'+=720%',scrub:1.2,pin:true,onUpdate:self=>{const t=self.progress*self.animation.duration(),n=1+[1.42,2.12,2.82,3.52].filter(x=>t>=x).length;if(n!==steleN){steleN=n;steleCnt.textContent='0'+n}}}})
   .fromTo('#stele .mask',{'--m':1},{'--m':0,duration:.75,ease:'power2.inOut'},0)
   .fromTo('#stele .mask .art',{scale:1.35},{scale:1,duration:.8,ease:'power1.out'},0)
   .fromTo('#steleArt picture',{z:0},{z:90,duration:1,ease:'none'},0)
@@ -1148,7 +1156,16 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('#stele .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
   .fromTo('#stele .fade',{opacity:0},{opacity:1,duration:.2},.65)
   .fromTo('#stele .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.2},.75)
-  .to({},{duration:.05},.95);
+  .fromTo('#stele .cnt',{opacity:0},{opacity:1,duration:.2},.8);
+ {
+  const sl=[...document.querySelectorAll('#stele .sl')],pics=['#steleArt picture',...sl.map(x=>x.querySelector('picture'))];
+  sl.forEach((el,i)=>{const at=1.15+i*.7,prev=pics[i],pic=pics[i+1];
+   steleTl.fromTo(el,{'--c':1},{'--c':0,duration:.55,ease:'power3.inOut'},at)
+    .fromTo(pic,{xPercent:14,scale:1.12},{xPercent:0,scale:1,duration:.65,ease:'power2.out'},at)
+    .fromTo(prev,{xPercent:0,filter:'brightness(1)'},{xPercent:-10,filter:'brightness(.45)',duration:.55,ease:'power3.inOut'},at);
+  });
+  steleTl.to({},{duration:.3},1.15+sl.length*.7+.05);
+ }
 
  /* expresito: diamond opens, the box turns to face you, the word scatters */
  {
