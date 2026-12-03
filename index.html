@@ -797,7 +797,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const lenis=new Lenis({lerp:.085,smoothWheel:true});
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{duration:1.6})}));
+  /* anchor jumps stop a little before the section so it never sits under the menu; About gets extra breathing room */
+  const navOffset=id=>id==='#hero'?0:id==='#about'?-Math.round(innerHeight*.2):-Math.round(Math.max(96,innerHeight*.1));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');lenis.scrollTo(id,{duration:1.6,offset:navOffset(id)})}));
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
