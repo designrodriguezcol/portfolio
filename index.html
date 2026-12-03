@@ -539,15 +539,19 @@ if(reduce){hv.removeAttribute('autoplay');hv.pause()}else{
  let actx=null,an=null,gain=null,data=null,playing=false,prevB=0,fluxAvg=.01,lastOn=-9,onS=0,deaf=0;const sm=new Float32Array(N);
  snd.addEventListener('click',async()=>{
   try{
-   if(!actx){
-    const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
-    const src=actx.createMediaElementSource(song);an=actx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.35;an.minDecibels=-85;an.maxDecibels=-8;
-    gain=actx.createGain();gain.gain.value=0;src.connect(an);an.connect(gain);gain.connect(actx.destination);data=new Uint8Array(an.frequencyBinCount);td=new Uint8Array(an.fftSize);
-   }
-   if(actx.state==='suspended')await actx.resume();
-   if(!playing){song.preload='auto';await song.play();playing=true;fadeTo(VOL,1.2)}
-   else{playing=false;fadeTo(0,.5);setTimeout(()=>{if(!playing)song.pause()},650)}
-  }catch(e){playing=false}
+   if(!playing){
+    song.preload='auto';
+    const p=song.play();                      // start inside the click itself, before any await
+    if(!actx){
+     const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
+     const src=actx.createMediaElementSource(song);an=actx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.35;an.minDecibels=-85;an.maxDecibels=-8;
+     gain=actx.createGain();gain.gain.value=0;src.connect(an);an.connect(gain);gain.connect(actx.destination);data=new Uint8Array(an.frequencyBinCount);td=new Uint8Array(an.fftSize);
+    }
+    const r=actx.state==='suspended'?actx.resume():null;
+    await p;if(r)await r;
+    playing=true;fadeTo(VOL,1.2);
+   }else{playing=false;fadeTo(0,.5);setTimeout(()=>{if(!playing)song.pause()},650)}
+  }catch(e){playing=false;console.warn('audio',e)}
   snd.classList.toggle('on',playing);snd.setAttribute('aria-pressed',String(playing));snd.setAttribute('aria-label',playing?'Pausar música':'Activar música');
  });
  function fadeTo(v,sec){if(!gain)return;const n=actx.currentTime,g0=gain.gain.value;gain.gain.cancelScheduledValues(n);gain.gain.setValueAtTime(g0,n);gain.gain.linearRampToValueAtTime(v,n+sec)}
