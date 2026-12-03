@@ -78,7 +78,33 @@ nav .logo:hover svg{transform:scale(1.05)}
 .mbtn.gone{visibility:hidden}
 @keyframes mFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:760px),(max-aspect-ratio:5/4){.mbtn{left:50%;top:auto;bottom:9svh;transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.wa,.wa::before,.mbtn{animation:none}}
+/* scroll cue: a glass capsule with falling chevrons that invites you down */
+.cue{position:absolute;z-index:6;left:50%;bottom:26px;translate:-50% 0;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.cue-in{display:flex;flex-direction:column;align-items:center;gap:10px;animation:cueIn 1.1s cubic-bezier(.2,.7,.2,1) 4.4s both}
+.cue-cap{position:relative;display:grid;place-items:center;width:46px;height:74px;border-radius:999px;border:1.5px solid rgba(239,230,220,.5);background:rgba(11,7,8,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .45s,background-color .45s,box-shadow .6s}
+.cue-cap::before,.cue-cap::after{content:'';position:absolute;inset:-1.5px;border-radius:inherit;border:1.5px solid var(--red);opacity:0;animation:cueRing 2.8s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.cue-cap::after{animation-delay:1.4s}
+.cue-chev{position:relative;width:14px;height:40px}
+.cue-chev i{position:absolute;left:0;top:0;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;opacity:0;animation:cueDrop 1.8s cubic-bezier(.45,0,.3,1) infinite}
+.cue-chev i:nth-child(2){animation-delay:.22s}
+.cue-chev i:nth-child(3){animation-delay:.44s}
+.cue-txt{font:600 11px/1 Archivo,sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;color:var(--dim);transition:letter-spacing .6s cubic-bezier(.2,.7,.2,1),color .45s}
+.cue:hover .cue-cap,.cue:focus-visible .cue-cap{transform:translateY(-4px) scale(1.07);border-color:var(--red);background:rgba(224,18,43,.22);box-shadow:0 14px 40px -10px rgba(224,18,43,.75)}
+.cue:hover .cue-chev i,.cue:focus-visible .cue-chev i{animation-duration:1.15s;color:#fff}
+.cue:hover .cue-txt,.cue:focus-visible .cue-txt{letter-spacing:.42em;color:var(--ink)}
+.cue:focus-visible{outline:none}
+.cue.go .cue-cap{animation:cuePress .7s cubic-bezier(.2,.7,.2,1)}
+.cue.go .cue-chev i{animation:cueOut .6s cubic-bezier(.4,0,.2,1) both}
+.cue.go .cue-chev i:nth-child(2){animation-delay:.06s}.cue.go .cue-chev i:nth-child(3){animation-delay:.12s}
+.cue-ripple{position:absolute;left:50%;top:50%;width:46px;height:74px;margin:-37px 0 0 -23px;border-radius:999px;border:2px solid var(--red);pointer-events:none;animation:cueRipple .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cueIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cueDrop{0%{opacity:0;transform:translateY(-4px)}35%{opacity:1}75%{opacity:0;transform:translateY(22px)}100%{opacity:0;transform:translateY(22px)}}
+@keyframes cueRing{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.45,1.3)}}
+@keyframes cuePress{0%{transform:translateY(-4px) scale(1.07)}30%{transform:translateY(2px) scale(.92)}100%{transform:translateY(-4px) scale(1.07)}}
+@keyframes cueOut{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(34px)}}
+@keyframes cueRipple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.6,2.1)}}
+@media(max-width:760px),(max-aspect-ratio:5/4){.cue{bottom:max(10px,calc(9svh - 62px))}.cue-cap{width:38px;height:58px}.cue-chev{height:32px;transform:scale(.85)}.cue-txt{display:none}.cue-ripple{width:38px;height:58px;margin:-29px 0 0 -19px}}
+@media(prefers-reduced-motion:reduce){.wa,.wa::before,.mbtn,.cue-in,.cue-cap::before,.cue-cap::after{animation:none}.cue-chev i{animation:none;opacity:1}.cue-chev i:nth-child(1){top:4px}.cue-chev i:nth-child(2){top:14px}.cue-chev i:nth-child(3){display:none}}
 /* sound hint */
 .snd{position:relative}
 .snd-hint{position:absolute;right:calc(100% + 10px);top:50%;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 14px;border-radius:999px;background:var(--red);color:var(--ink);box-shadow:0 0 22px rgba(224,18,43,.55);font:700 14px Archivo,sans-serif;font-style:normal;white-space:nowrap;opacity:0;translate:12px -50%;transition:opacity .35s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
@@ -434,6 +460,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   <div class="hbot" aria-hidden="true"></div>
   <picture class="me"><source type="image/webp" srcset="img/javi-sm.webp?v=2 900w, img/javi-lg.webp?v=2 1600w" sizes="(max-width:760px) 150vw, 66vw"><img src="img/javi-sm.png?v=2" width="900" height="626" alt="Javier E. Rodríguez, Javigraphero, sentado en su moto" fetchpriority="high"></picture>
   <button class="mbtn" id="mbtn" type="button" data-hover><span class="mbtn-play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6c0 .6.7 1 1.2.6l9.1-5.8a.7.7 0 0 0 0-1.2L2.2.6C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>¿Algo de música?</button>
+  <a class="cue" id="cue" href="#about" aria-label="Bajar a la siguiente sección" data-hover><span class="cue-in"><span class="cue-cap"><span class="cue-chev" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="cue-txt">Desliza</span></span></a>
   <div class="name">
    <h1 class="sr">Javigraphero</h1>
    <svg class="lgsvg lg lg-g" viewBox="0 0 377.62 448.91" aria-hidden="true"><use href="#jg-guides" class="g"/></svg>
@@ -900,6 +927,9 @@ document.querySelectorAll('.card').forEach(c=>{
   a.onfinish=()=>el.remove()};
  if(!reduce){setTimeout(()=>{spawn();setInterval(spawn,1500)},3200)}
 }
+/* scroll cue click: press + ripple, then the shared anchor handler glides to Sobre mí */
+{const c=document.getElementById('cue');c.addEventListener('click',()=>{c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
+ const r=document.createElement('span');r.className='cue-ripple';c.querySelector('.cue-cap').appendChild(r);setTimeout(()=>{r.remove();c.classList.remove('go')},950)})}
 /* back-to-top arrow: shows once the hero is behind you */
 {const tt=document.getElementById('toTop');const chk=()=>tt.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',chk,{passive:true});chk();
  [tt,document.getElementById('navLogo')].forEach(a=>a.addEventListener('click',e=>{if(!window.__lenis){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}}))}
@@ -1215,6 +1245,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.shade',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.me',{'--out':0},{'--out':1,ease:'power1.in',immediateRender:false},0)
   .fromTo('#mbtn',{opacity:1},{opacity:0,duration:.2,ease:'none',immediateRender:false},0)
+  .fromTo('#cue',{opacity:1},{opacity:0,duration:.12,ease:'none',immediateRender:false},0)
   .fromTo('.me-glow',{opacity:1},{opacity:0,ease:'none',immediateRender:false},0)
   .fromTo('.hbg',{opacity:1},{opacity:0,duration:.4,ease:'none',immediateRender:false},.1)
   .fromTo('.hfade',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:false},.15)
