@@ -79,13 +79,13 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .wave{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hblur{position:absolute;inset:0;--px:50%;--py:45%;--lr:0px;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1));mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1))}
 .hbg{--hit:0}
-.drum{position:absolute;z-index:2;left:0;right:0;top:36%;height:0;perspective:1500px;perspective-origin:25% 50%;--fs:clamp(64px,11vw,190px);--wx:calc(max(4vw,16px) + clamp(26px,2.6vw,44px));pointer-events:none}
+.drum{position:absolute;z-index:2;left:0;right:0;top:36%;height:0;perspective:1500px;perspective-origin:25% 50%;--fs:clamp(48px,8vw,140px);--wx:calc(max(4vw,16px) + clamp(26px,2.6vw,44px));pointer-events:none}
 .drum-wheel{position:absolute;left:var(--wx);top:0;transform-style:preserve-3d}
 .drum-wheel span{position:absolute;left:0;top:0;white-space:nowrap;font:700 var(--fs)/1 Archivo,sans-serif;letter-spacing:-.025em;color:var(--ink);will-change:transform,opacity,filter;opacity:0}
 .drum-head{position:absolute;left:0;right:0;top:0}
 .drum-arrow{position:absolute;left:max(4vw,16px);top:0;width:0;height:0;border-style:solid;border-width:clamp(9px,.9vw,15px) 0 clamp(9px,.9vw,15px) clamp(14px,1.4vw,24px);border-color:transparent transparent transparent var(--red);translate:0 -50%;filter:drop-shadow(0 0 10px rgba(224,18,43,.7))}
 .drum-cap{position:absolute;left:var(--wx);bottom:calc(var(--fs)*.56);font:600 clamp(14px,1.25vw,20px)/1.2 Archivo,sans-serif;color:var(--ink);opacity:.9;text-shadow:0 2px 14px rgba(11,7,8,.9);max-width:11.5em;text-wrap:balance}
-@media(max-width:760px),(max-aspect-ratio:5/4){.drum{top:55%;--fs:clamp(56px,15vw,150px)}}
+@media(max-width:760px),(max-aspect-ratio:5/4){.drum{top:55%;--fs:clamp(44px,11.5vw,120px)}}
 .hbg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--hit)*.4);background:radial-gradient(ellipse 78% 56% at 50% 48%,rgba(11,7,8,.22) 0,rgba(11,7,8,.38) 40%,rgba(11,7,8,.72) 70%,rgba(11,7,8,.94) 88%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,rgba(11,7,8,0) 20%),linear-gradient(180deg,rgba(11,7,8,.7) 0,rgba(11,7,8,0) 16%)}
 .art picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #heroArt{}
