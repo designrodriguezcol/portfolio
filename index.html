@@ -28,6 +28,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/icons/site.webmanifest?v=3">
 <meta name="theme-color" content="#0b0708">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R2YXV7GFYF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R2YXV7GFYF');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -861,6 +864,7 @@ document.querySelectorAll('.card').forEach(c=>{
  const flip=(a,b)=>{const k=a.width/b.width;return{x:a.left+a.width/2-(b.left+b.width*k/2),y:a.top+a.height/2-(b.top+b.height*k/2),scale:k}};
  const lock=on=>{root.classList.toggle('lb-open',on);const l=window.__lenis;if(l)on?l.stop():l.start()};
  function open(name,i,el){
+  if(lb.hidden&&!busy&&window.gtag){const it=GAL[name].items[i];gtag('event','select_content',{content_type:name==='art'?'arte_digital':'redes_sociales',item_id:it.t,item_name:it.t+(it.s?' · '+it.s:'')})}
   if(busy||!lb.hidden)return;g=GAL[name];cur=i;from=el||null;fromI=i;lastFocus=document.activeElement;fill(i);lb.hidden=false;lock(true);
   preload(i+1);preload(i-1);
   const thumb=thumbOf(i);
@@ -950,6 +954,17 @@ document.querySelectorAll('.card').forEach(c=>{
 /* scroll cue click: press + ripple, then the shared anchor handler glides to Sobre mí */
 {const c=document.getElementById('cue');c.addEventListener('click',()=>{c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
  const r=document.createElement('span');r.className='cue-ripple';c.querySelector('.cue-cap').appendChild(r);setTimeout(()=>{r.remove();c.classList.remove('go')},950)})}
+/* analytics: contact clicks, social profiles, music and the scroll cue */
+{
+ const ev=(n,p)=>{if(window.gtag)gtag('event',n,p)};
+ const where=el=>{const s=el.closest('section,footer');return el.classList.contains('wa')?'boton_flotante':s?(s.id||s.tagName.toLowerCase()):'pagina'};
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+  if(h.includes('wa.me'))ev('generate_lead',{method:'whatsapp',ubicacion:where(a)});
+  else if(h.startsWith('mailto:'))ev('generate_lead',{method:'correo',ubicacion:where(a)});
+  else if(a.closest('footer ul'))ev('click_red_social',{red:a.getAttribute('aria-label')||h,link_url:h});
+  else if(a.id==='cue')ev('click_bajar',{});},{capture:true});
+ document.addEventListener('music',e=>{if(e.detail)ev('play_music',{cancion:'Bloodrush'})});
+}
 /* back-to-top arrow: shows once the hero is behind you */
 {const tt=document.getElementById('toTop');const chk=()=>tt.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',chk,{passive:true});chk();
  [tt,document.getElementById('navLogo')].forEach(a=>a.addEventListener('click',e=>{if(!window.__lenis){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}}))}
