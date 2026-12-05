@@ -1382,7 +1382,12 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
  gsap.timeline({scrollTrigger:{...heroTrig,scrub:SCR(1),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
-   onUpdate:self=>{if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);portalEl.classList.toggle('popen',p>.92);heroEl.classList.toggle('hgone',p>.74);heroEl.classList.toggle('hdone',p>.985)}const f=self.progress>.75;if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+   onUpdate:self=>{
+    /* on the way back up, the hidden layers come back (still fully transparent) and the video restarts right at the
+       start of the return, so the phone has prepared them before the circle starts closing instead of all at once */
+    const up=self.direction<0;
+    if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);portalEl.classList.toggle('popen',p>.92);heroEl.classList.toggle('hgone',up?p>.97:p>.74);heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
+    const f=self.progress>(up&&!fineP?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,duration:TD,ease:'power2.in',immediateRender:false},0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
