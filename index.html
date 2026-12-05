@@ -248,6 +248,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  /* once the circle has filled the screen the clip does nothing: drop it so the portal stops being a masked surface */
  .portal.popen{clip-path:none}
  #say{will-change:transform}
+ html.dnf .hfade{display:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
  #heroArt .bg{-webkit-mask-image:none;mask-image:none}
  #heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
@@ -1045,7 +1046,8 @@ const navLogo=document.getElementById('navLogo'),about=document.getElementById('
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
 addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
 /* touch portal: ratio between the logo circle and the full-screen circle, measured in px */
-if(!fineP){const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);
+if(!fineP){const m=(location.search.match(/[?&]p=(\w+)/)||[])[1];if(m==='sinfade')document.documentElement.classList.add('dnf');window.__noDark=m==='sinoscuro';
+ const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);
  const hero=document.getElementById('hero');const pk=()=>{const p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:var(--cr);height:var(--rx)';hero.appendChild(p);const r=p.getBoundingClientRect();p.remove();if(r.height)hero.style.setProperty('--pk0',(r.width/r.height).toFixed(5))};pk();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pk()}})}
 /* hero video: lighter file on small screens, paused when off-screen or with reduced motion */
 const hv=document.getElementById('heroVid');
@@ -1376,9 +1378,17 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
- const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'),heroEl=document.getElementById('hero'),portalEl=document.querySelector('.portal'),TD=fineP?.5:.4; /* phones: photo, logo and glow finish fading a bit earlier so their layers can be dropped */ /* phones: the art darkens sooner, since the long About text slides over it */
+ const MOB=!fineP||matchMedia('(max-width:760px)').matches,nameEl=document.querySelector('.name'),
+  /* phones: the clip is dropped the moment the growing circle already covers the whole screen (from then on it would only
+     cost a repaint per frame without changing anything visible) */
+  PG={cr:0,rx:1,cx:0,cy:0,far:1e9},measurePortal=()=>{const pe=document.querySelector('.portal');if(!pe)return;const pr=pe.getBoundingClientRect(),q=document.createElement('div');
+   q.style.cssText='position:absolute;visibility:hidden;left:var(--cx);top:var(--cy);width:var(--cr);height:var(--rx)';pe.appendChild(q);const r=q.getBoundingClientRect();q.remove();
+   const cx=r.left-pr.left,cy=r.top-pr.top,W=Math.min(pr.width,innerWidth),H=Math.min(pr.height,innerHeight);
+   Object.assign(PG,{cr:r.width,rx:r.height,far:Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy))+4})},
+  coversScreen=()=>{const po=parseFloat(gsap.getProperty('.portal','--po'))||0;return PG.cr+po*(PG.rx-PG.cr)>=PG.far},heroEl=document.getElementById('hero'),portalEl=document.querySelector('.portal'),TD=fineP?.5:.4; /* phones: photo, logo and glow finish fading a bit earlier so their layers can be dropped */ /* phones: the art darkens sooner, since the long About text slides over it */
  /* phones: the hero holds still with CSS sticky inside a tall wrapper instead of a JS pin. Sticky runs on the compositor, so
     the hand-off at the end of the hero (where a JS pin lags behind a flick) stays perfectly smooth */
+ if(!fineP){measurePortal();ScrollTrigger.addEventListener('refresh',measurePortal)}
  let heroTrig={trigger:'#hero',start:'top top',end:'+=125%',pin:true,anticipatePin:1};
  if(!fineP){const hero=document.getElementById('hero'),wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);wrap.appendChild(hero);
   const fit=()=>{wrap.style.height=(hero.offsetHeight+Math.round(innerHeight*1.25))+'px'};fit();ScrollTrigger.addEventListener('refreshInit',fit);
@@ -1389,7 +1399,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     /* on the way back up, the hidden layers come back (still fully transparent) and the video restarts right at the
        start of the return, so the phone has prepared them before the circle starts closing instead of all at once */
     const up=self.direction<0;
-    if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);portalEl.classList.toggle('popen',p>.92);heroEl.classList.toggle('hgone',up?p>.97:p>.74);heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
+    if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);portalEl.classList.toggle('popen',coversScreen());heroEl.classList.toggle('hgone',up?p>.97:p>.74);heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
     const f=self.progress>(up&&!fineP?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,duration:TD,ease:'power2.in',immediateRender:false},0)
@@ -1405,7 +1415,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.portal',fineP?{'--tilt':1}:{},fineP?{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false}:{duration:.35},0)
   /* darkening: desktop lays a dark veil over everything; phones fade the bear layer itself into the dark portal behind it,
      which looks the same but costs no extra full-screen layer */
-  .fromTo(fineP?'.hdim':'#heroArt .bg',fineP?{opacity:0}:{opacity:1},fineP?(MOB?{opacity:.94,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false}):{opacity:0,duration:.37,ease:'power1.in',immediateRender:false},MOB?.18:.3);
+  .fromTo(fineP?'.hdim':window.__noDark?{}:'#heroArt .bg',fineP?{opacity:0}:{opacity:1},fineP?(MOB?{opacity:.94,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false}):{opacity:0,duration:.37,ease:'power1.in',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
  gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 100%':'top 96%',end:MOB?'bottom 86%':'bottom 80%',scrub:true}});
