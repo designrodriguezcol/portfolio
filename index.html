@@ -240,6 +240,11 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  /* the round shade lives inside the art's counter-scaled layer: it holds a constant on-screen size, so it is drawn once
     and never re-scaled frame by frame while the circle opens or closes */
  .par>.shade{inset:0;background:radial-gradient(circle at calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 7%) / 1.08),rgba(11,7,8,.42) 0,rgba(11,7,8,.36) 10%,rgba(11,7,8,.24) 22%,rgba(11,7,8,.12) 34%,rgba(11,7,8,.04) 46%,rgba(11,7,8,0) 60%)}
+ /* diagnostic modes (?p=mascara, ?p=video, ?p=ambos) to compare on a real phone */
+ html.pc .portal{clip-path:circle(calc(var(--pi)*var(--cr) + var(--po)*(var(--rx) - var(--cr))) at var(--cx) var(--cy));transform:none}
+ html.pc .portal .par{transform:none}
+ html.pc .par>.shade{background:radial-gradient(circle at calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 7%) / 1.08),rgba(11,7,8,.42) 0,rgba(11,7,8,.36) 10%,rgba(11,7,8,.24) 22%,rgba(11,7,8,.12) 34%,rgba(11,7,8,.04) 46%,rgba(11,7,8,0) 60%)}
+ html.pv .hblur{display:none}
  html.nosh .shade{display:none}html.nosh .name .lg-m,html.nosh .name .lg-s{filter:none}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
  .name.fly .lg-m,.name.fly .lg-s{filter:none}
@@ -1048,7 +1053,7 @@ const navLogo=document.getElementById('navLogo'),about=document.getElementById('
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
 addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
 /* touch portal: ratio between the logo circle and the full-screen circle, measured in px */
-if(!fineP){const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);if(/[?&]sombra=0/.test(location.search))document.documentElement.classList.add('nosh');
+if(!fineP){const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);if(/[?&]sombra=0/.test(location.search))document.documentElement.classList.add('nosh');{const m=(location.search.match(/[?&]p=(\w+)/)||[])[1];if(m==='mascara'||m==='ambos')document.documentElement.classList.add('pc');if(m==='video'||m==='ambos')document.documentElement.classList.add('pv')}
  const hero=document.getElementById('hero');const pk=()=>{const p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:var(--cr);height:var(--rx)';hero.appendChild(p);const r=p.getBoundingClientRect();p.remove();if(r.height)hero.style.setProperty('--pk0',(r.width/r.height).toFixed(5))};pk();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pk()}})}
 /* hero video: lighter file on small screens, paused when off-screen or with reduced motion */
 const hv=document.getElementById('heroVid');
@@ -1058,7 +1063,7 @@ if(!reduce){
  const play=()=>{if(!hv.src)return;const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
  hv.addEventListener('playing',()=>document.getElementById('hpost').classList.add('gone'),{once:true});
  const vio=new IntersectionObserver(es=>es.forEach(e=>{heroIn=e.isIntersecting;heroIn?play():hv.pause()}),{threshold:0});vio.observe(document.getElementById('hero'));
- const startV=()=>{if(hv.getAttribute('src'))return;hv.preload='auto';hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
+ const startV=()=>{if(hv.getAttribute('src'))return;hv.preload='auto';hv.src=(document.documentElement.classList.contains('pv')?'video/fondo-480-blur.mp4':Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
  window.__heroStart=startV;
  const later=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(startV,{timeout:1500}):startV()),700);
  document.readyState==='complete'?later():addEventListener('load',later,{once:true});
