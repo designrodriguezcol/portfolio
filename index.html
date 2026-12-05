@@ -237,7 +237,10 @@ html.gs #about{margin-top:-52svh;padding-top:0}
     the art inside is counter-scaled so it holds still, exactly like the clip version */
  .portal{-webkit-mask-image:none;mask-image:none;clip-path:circle(var(--rx) at var(--cx) var(--cy));transform-origin:var(--cx) var(--cy);
   --ps:calc(var(--pi)*var(--pk0,.2) + var(--po)*(1 - var(--pk0,.2)));transform:scale(var(--ps));will-change:transform}
- .shade{transform:scale(calc(1 / max(var(--ps),.001)));transform-origin:var(--cx) var(--cy)}
+ /* the round shade lives inside the art's counter-scaled layer: it holds a constant on-screen size, so it is drawn once
+    and never re-scaled frame by frame while the circle opens or closes */
+ .par>.shade{inset:0;background:radial-gradient(circle at calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 7%) / 1.08),rgba(11,7,8,.42) 0,rgba(11,7,8,.36) 10%,rgba(11,7,8,.24) 22%,rgba(11,7,8,.12) 34%,rgba(11,7,8,.04) 46%,rgba(11,7,8,0) 60%)}
+ html.nosh .shade{display:none}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
  .name.fly .lg-m,.name.fly .lg-s{filter:none}
  /* end of the hero: layers that have faded out stop being drawn at all, so the About text slides over far fewer layers */
@@ -1045,7 +1048,8 @@ const navLogo=document.getElementById('navLogo'),about=document.getElementById('
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
 addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
 /* touch portal: ratio between the logo circle and the full-screen circle, measured in px */
-if(!fineP){const hero=document.getElementById('hero');const pk=()=>{const p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:var(--cr);height:var(--rx)';hero.appendChild(p);const r=p.getBoundingClientRect();p.remove();if(r.height)hero.style.setProperty('--pk0',(r.width/r.height).toFixed(5))};pk();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pk()}})}
+if(!fineP){const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);if(/[?&]sombra=0/.test(location.search))document.documentElement.classList.add('nosh');
+ const hero=document.getElementById('hero');const pk=()=>{const p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:var(--cr);height:var(--rx)';hero.appendChild(p);const r=p.getBoundingClientRect();p.remove();if(r.height)hero.style.setProperty('--pk0',(r.width/r.height).toFixed(5))};pk();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pk()}})}
 /* hero video: lighter file on small screens, paused when off-screen or with reduced motion */
 const hv=document.getElementById('heroVid');
 /* the poster shows first; the video downloads only after the page has loaded, then dissolves in over the poster */
