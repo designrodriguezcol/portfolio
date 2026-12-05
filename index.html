@@ -235,7 +235,11 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 @media (hover:none),(pointer:coarse){
  /* the portal opens with its real circular clip (tested on a phone: smoother than scaling the layer with a counter-scaled art inside,
     whose up-to-11x compensation stuttered just before the circle closed) */
- .portal{-webkit-mask-image:none;mask-image:none}
+ .portal{-webkit-mask-image:none;mask-image:none;will-change:transform}
+ /* hybrid: while the circle is small it is a real clip (scaling would need a huge counter-scale on the art); once it is
+    reasonably big the clip is frozen at full size and the layer is scaled on the GPU instead (counter-scale at most ~3x) */
+ .portal.pscale{clip-path:circle(var(--rx) at var(--cx) var(--cy));transform-origin:var(--cx) var(--cy);transform:scale(var(--ps))}
+ .portal.pscale .par{transform:scale(calc(1 / var(--ps)));transform-origin:calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 4%) / 1.08)}
  /* the round shade sits in the art's layer (the gradient centre is corrected for that layer's 4% overhang) */
  .par>.shade{inset:0;background:radial-gradient(circle at calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 7%) / 1.08),rgba(11,7,8,.42) 0,rgba(11,7,8,.36) 10%,rgba(11,7,8,.24) 22%,rgba(11,7,8,.12) 34%,rgba(11,7,8,.04) 46%,rgba(11,7,8,0) 60%)}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
@@ -1394,7 +1398,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  if(!fineP){const hero=document.getElementById('hero'),wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);wrap.appendChild(hero);
   const fit=()=>{wrap.style.height=(hero.offsetHeight+Math.round(innerHeight*1.25))+'px'};fit();ScrollTrigger.addEventListener('refreshInit',fit);
   heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
- gsap.timeline({onUpdate:()=>{if(!fineP)portalEl.classList.toggle('popen',coversScreen())}, /* follows the animated circle, not the raw scroll */
+ gsap.timeline({onUpdate:()=>{if(!fineP){const po=parseFloat(gsap.getProperty('.portal','--po'))||0,r=PG.cr+po*(PG.rx-PG.cr),open=r>=PG.far,ps=r/PG.rx;
+   portalEl.classList.toggle('popen',open);portalEl.classList.toggle('pscale',!open&&ps>.3);if(!open&&ps>.3)portalEl.style.setProperty('--ps',ps.toFixed(5))}}, /* follows the animated circle, not the raw scroll */
   scrollTrigger:{...heroTrig,scrub:SCR(1),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
    onUpdate:self=>{
