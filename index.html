@@ -241,7 +241,9 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
  .name.fly .lg-m,.name.fly .lg-s{filter:none}
  /* end of the hero: layers that have faded out stop being drawn at all, so the About text slides over far fewer layers */
- #hero.hgone :is(.me,.name,.me-glow,.shade,.hbg,.flo,#mbtn,#cue){visibility:hidden}
+ /* photo, logo, glow, shade and video are already at opacity 0 here: the phone skips drawing them but keeps them ready in memory,
+    so they are not hidden (hiding would throw them away and force a rebuild on the way back). Only the small extras still showing go. */
+ #hero.hgone :is(.flo,#mbtn,#cue){visibility:hidden}
  #hero.hdone :is(.portal,.hbot,.hfade,.wave){visibility:hidden}
  /* once the circle has filled the screen the clip does nothing: drop it so the portal stops being a masked surface */
  .portal.popen{clip-path:none}
