@@ -252,6 +252,10 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  /* once the circle has filled the screen the clip does nothing: drop it so the portal stops being a masked surface */
  .portal.popen{clip-path:none}
  #say{will-change:transform}
+ /* the menu's "difference" blend forced the phone to re-blend the whole screen behind it on every frame of scrolling
+    (worst over the hero's many layers): on phones it is drawn normally, with a soft shadow to stay legible */
+ nav{mix-blend-mode:normal;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+ nav svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.4))}
  html.dnf .hfade{display:none}
  html.t-video .hblur,html.t-sintambor .drum,html.t-sinbrillo .me-glow{display:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
@@ -1049,7 +1053,8 @@ document.querySelectorAll('.card').forEach(c=>{
 /* nav logo: hidden on the hero, appears once the about section arrives */
 const navLogo=document.getElementById('navLogo'),about=document.getElementById('about');
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
-addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
+/* watched with an observer instead of measuring on every scroll event */
+new IntersectionObserver(navCheck,{rootMargin:'0px 0px -15% 0px',threshold:[0,1]}).observe(about);addEventListener('resize',navCheck);navCheck();
 /* touch portal: ratio between the logo circle and the full-screen circle, measured in px */
 if(!fineP){const m=(location.search.match(/[?&]p=(\w+)/)||[])[1];if(m==='sinfade')document.documentElement.classList.add('dnf');window.__noDark=m==='sinoscuro';if(m)document.documentElement.classList.add('t-'+m);window.__pvid=m==='video';
  const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);
