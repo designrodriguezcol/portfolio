@@ -1403,10 +1403,18 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',up?p>.97:p>.74);heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
     const f=self.progress>(up&&!fineP?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
-  .fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,duration:TD,ease:'power2.in',immediateRender:false},0)
+  /* phones: the logo and the photo are moved and faded through their own transform/opacity, not through CSS variables on
+     the parent: a variable change makes the phone re-check every element inside (the logo's SVG has hundreds) on every frame */
+  .add(fineP?gsap.fromTo('.name',{'--sp':0,'--oa':1},{'--sp':1,'--oa':0,duration:TD,ease:'power2.in',immediateRender:false})
+   :gsap.timeline()
+     .fromTo('.name .lg-g',{z:30,scale:.9727,opacity:1},{z:-170,scale:.9727,opacity:0,duration:TD,ease:'power2.in',immediateRender:false},0)
+     .fromTo('.name .lg-s',{z:90,scale:.9182,opacity:1},{z:470,scale:.9182,opacity:0,duration:TD,ease:'power2.in',immediateRender:false},0)
+     .fromTo('.name .lg-m',{opacity:1},{opacity:0,duration:TD,ease:'power2.in',immediateRender:false},0),0)
   .fromTo('#heroArt .bg',{scale:1.22},{scale:1,ease:'none',immediateRender:false},0)
   .fromTo('.shade',{opacity:1},{opacity:0,duration:TD,ease:'none',immediateRender:false},0)
-  .fromTo('.me',{'--out':0},{'--out':1,duration:TD,ease:'power1.in',immediateRender:false},0)
+  .add(fineP?gsap.fromTo('.me',{'--out':0},{'--out':1,duration:TD,ease:'power1.in',immediateRender:false})
+   :gsap.fromTo('.me',{xPercent:()=>parseFloat(getComputedStyle(document.getElementById('hero')).getPropertyValue('--meo'))||-48.3,x:0,opacity:1},
+     {xPercent:()=>parseFloat(getComputedStyle(document.getElementById('hero')).getPropertyValue('--meo'))||-48.3,x:()=>-innerWidth*.28,opacity:0,duration:TD,ease:'power1.in',immediateRender:false}),0)
   .fromTo('#mbtn',{opacity:1},{opacity:0,duration:.2,ease:'none',immediateRender:false},0)
   .fromTo('#cue',{opacity:1},{opacity:0,duration:.12,ease:'none',immediateRender:false},0)
   .fromTo('.me-glow',{opacity:1},{opacity:0,duration:TD,ease:'none',immediateRender:false},0)
