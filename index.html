@@ -232,6 +232,17 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 .me.rvd{-webkit-mask-image:none;mask-image:none}
 .hero-wrap{position:relative}
 .veil{position:fixed;inset:0;z-index:49;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .28s cubic-bezier(.4,0,.2,1)}.veil.on{opacity:1}.hero-wrap>#hero{position:sticky;top:0}
+/* lightweight rendering shared by desktop and phones (same look, less work per frame) */
+.name.fly .lg-m,.name.fly .lg-s{filter:none}
+#hero.hgone :is(.flo,#mbtn,#cue){visibility:hidden}
+.portal.popen{clip-path:none}
+#say{will-change:transform}
+nav{mix-blend-mode:normal;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+nav svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.4))}
+#heroArt .bg{-webkit-mask-image:none;mask-image:none}
+#heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
+#heroArt .bg::before{background:linear-gradient(90deg,var(--bg) 0,rgba(11,7,8,0) 22%,rgba(11,7,8,0) 78%,var(--bg) 100%)}
+#heroArt .bg::after{background:linear-gradient(180deg,var(--bg) 0,rgba(11,7,8,0) 12%,rgba(11,7,8,0) 88%,var(--bg) 100%)}
 @media (hover:none),(pointer:coarse){
  /* the portal opens with its real circular clip (tested on a phone: smoother than scaling the layer with a counter-scaled art inside,
     whose up-to-11x compensation stuttered just before the circle closed) */
@@ -243,26 +254,16 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  /* the round shade sits in the art's layer (the gradient centre is corrected for that layer's 4% overhang) */
  .par>.shade{inset:0;background:radial-gradient(circle at calc((var(--cx) + 4%) / 1.08) calc((var(--cy) + 7%) / 1.08),rgba(11,7,8,.42) 0,rgba(11,7,8,.36) 10%,rgba(11,7,8,.24) 22%,rgba(11,7,8,.12) 34%,rgba(11,7,8,.04) 46%,rgba(11,7,8,0) 60%)}
  /* while the logo flies toward the camera its drop shadows would be re-blurred at a growing size every frame: they go once the scroll starts (the round shade keeps the contrast) */
- .name.fly .lg-m,.name.fly .lg-s{filter:none}
  /* end of the hero: layers that have faded out stop being drawn at all, so the About text slides over far fewer layers */
  /* photo, logo, glow, shade and video are already at opacity 0 here: the phone skips drawing them but keeps them ready in memory,
     so they are not hidden (hiding would throw them away and force a rebuild on the way back). Only the small extras still showing go. */
- #hero.hgone :is(.flo,#mbtn,#cue){visibility:hidden}
  #hero.hdone :is(.portal,.hbot,.hfade,.wave){visibility:hidden}
  /* once the circle has filled the screen the clip does nothing: drop it so the portal stops being a masked surface */
- .portal.popen{clip-path:none}
- #say{will-change:transform}
  /* the menu's "difference" blend forced the phone to re-blend the whole screen behind it on every frame of scrolling
     (worst over the hero's many layers): on phones it is drawn normally, with a soft shadow to stay legible */
- nav{mix-blend-mode:normal;text-shadow:0 1px 8px rgba(0,0,0,.45)}
- nav svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.4))}
  html.dnf .hfade{display:none}
  html.t-video .hblur,html.t-sintambor .drum,html.t-sinbrillo .me-glow{display:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
- #heroArt .bg{-webkit-mask-image:none;mask-image:none}
- #heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
- #heroArt .bg::before{background:linear-gradient(90deg,var(--bg) 0,rgba(11,7,8,0) 22%,rgba(11,7,8,0) 78%,var(--bg) 100%)}
- #heroArt .bg::after{background:linear-gradient(180deg,var(--bg) 0,rgba(11,7,8,0) 12%,rgba(11,7,8,0) 88%,var(--bg) 100%)}
  .portal .par{transform:none;transform-style:flat}
 }
 #about .say,#about .skills li{text-shadow:0 2px 28px rgba(11,7,8,.9),0 0 2px rgba(11,7,8,.6)}
@@ -1395,24 +1396,24 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    q.style.cssText='position:absolute;visibility:hidden;left:var(--cx);top:var(--cy);width:var(--cr);height:var(--rx)';pe.appendChild(q);const r=q.getBoundingClientRect();q.remove();
    const cx=r.left-pr.left,cy=r.top-pr.top,W=Math.min(pr.width,innerWidth),H=Math.min(pr.height,innerHeight);
    Object.assign(PG,{cr:r.width,rx:r.height,far:Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy))+4})},
-  coversScreen=()=>{const po=parseFloat(gsap.getProperty('.portal','--po'))||0;return PG.cr+po*(PG.rx-PG.cr)>=PG.far},heroEl=document.getElementById('hero'),portalEl=document.querySelector('.portal'),TD=fineP?.5:.4; /* phones: photo, logo and glow finish fading a bit earlier so their layers can be dropped */ /* phones: the art darkens sooner, since the long About text slides over it */
+  coversScreen=()=>{const po=parseFloat(gsap.getProperty('.portal','--po'))||0;return PG.cr+po*(PG.rx-PG.cr)>=PG.far},heroEl=document.getElementById('hero'),portalEl=document.querySelector('.portal'),TD=.4; /* phones: photo, logo and glow finish fading a bit earlier so their layers can be dropped */ /* phones: the art darkens sooner, since the long About text slides over it */
  /* phones: the hero holds still with CSS sticky inside a tall wrapper instead of a JS pin. Sticky runs on the compositor, so
     the hand-off at the end of the hero (where a JS pin lags behind a flick) stays perfectly smooth */
- if(!fineP){measurePortal();ScrollTrigger.addEventListener('refresh',measurePortal)}
+ measurePortal();ScrollTrigger.addEventListener('refresh',measurePortal);
  let heroTrig={trigger:'#hero',start:'top top',end:'+=125%',pin:true,anticipatePin:1};
- if(!fineP){const hero=document.getElementById('hero'),wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);wrap.appendChild(hero);
+ {const hero=document.getElementById('hero'),wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);wrap.appendChild(hero);
   const fit=()=>{wrap.style.height=(hero.offsetHeight+Math.round(innerHeight*1.25))+'px'};fit();ScrollTrigger.addEventListener('refreshInit',fit);
   heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
- gsap.timeline({onUpdate:()=>{if(!fineP){const po=parseFloat(gsap.getProperty('.portal','--po'))||0,r=PG.cr+po*(PG.rx-PG.cr),open=r>=PG.far,ps=r/PG.rx;
-   portalEl.classList.toggle('popen',open);portalEl.classList.toggle('pscale',!open&&ps>.3);if(!open&&ps>.3)portalEl.style.setProperty('--ps',ps.toFixed(5))}}, /* follows the animated circle, not the raw scroll */
+ gsap.timeline({onUpdate:()=>{const po=parseFloat(gsap.getProperty('.portal','--po'))||0,r=PG.cr+po*(PG.rx-PG.cr),open=r>=PG.far,ps=r/PG.rx;
+   portalEl.classList.toggle('popen',open);if(!fineP){portalEl.classList.toggle('pscale',!open&&ps>.3);if(!open&&ps>.3)portalEl.style.setProperty('--ps',ps.toFixed(5))}}, /* follows the animated circle, not the raw scroll */
   scrollTrigger:{...heroTrig,scrub:SCR(1),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
    onUpdate:self=>{
     /* on the way back up, the hidden layers come back (still fully transparent) and the video restarts right at the
        start of the return, so the phone has prepared them before the circle starts closing instead of all at once */
     const up=self.direction<0;
-    if(!fineP){const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',up?p>.97:p>.74);heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
-    const f=self.progress>(up&&!fineP?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+    {const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',up?p>.97:p>.74);if(!fineP)heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
+    const f=self.progress>(up?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   /* phones: the logo and the photo are moved and faded through their own transform/opacity, not through CSS variables on
      the parent: a variable change makes the phone re-check every element inside (the logo's SVG has hundreds) on every frame */
@@ -1435,7 +1436,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   .fromTo('.portal',fineP?{'--tilt':1}:{},fineP?{'--tilt':0,duration:.35,ease:'power1.out',immediateRender:false}:{duration:.35},0)
   /* darkening: desktop lays a dark veil over everything; phones fade the bear layer itself into the dark portal behind it,
      which looks the same but costs no extra full-screen layer */
-  .fromTo(fineP?'.hdim':window.__noDark?{}:'#heroArt .bg',fineP?{opacity:0}:{opacity:1},fineP?(MOB?{opacity:.94,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.3,duration:.3,ease:'none',immediateRender:false}):{opacity:0,duration:.37,ease:'power1.in',immediateRender:false},MOB?.18:.3);
+  .fromTo(window.__noDark?{}:'#heroArt .bg',{opacity:1},!fineP?{opacity:0,duration:.37,ease:'power1.in',immediateRender:false}:MOB?{opacity:.06,duration:.37,ease:'power1.in',immediateRender:false}:{opacity:.7,duration:.3,ease:'none',immediateRender:false},MOB?.18:.3);
 
  /* manifesto words light up */
  gsap.to('#say .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:MOB?'top 100%':'top 96%',end:MOB?'bottom 86%':'bottom 80%',scrub:true}});
