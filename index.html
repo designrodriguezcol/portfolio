@@ -249,6 +249,7 @@ html.gs #about{margin-top:-52svh;padding-top:0}
  .portal.popen{clip-path:none}
  #say{will-change:transform}
  html.dnf .hfade{display:none}
+ html.t-video .hblur,html.t-sintambor .drum,html.t-sinbrillo .me-glow{display:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
  #heroArt .bg{-webkit-mask-image:none;mask-image:none}
  #heroArt .bg::before,#heroArt .bg::after{content:'';position:absolute;inset:0;pointer-events:none}
@@ -1046,7 +1047,7 @@ const navLogo=document.getElementById('navLogo'),about=document.getElementById('
 const navCheck=()=>{const on=about.getBoundingClientRect().top<innerHeight*.85;if(on!==navLogo.classList.contains('on')){navLogo.classList.toggle('on',on);navLogo.toggleAttribute('aria-hidden',!on);navLogo.tabIndex=on?0:-1}};
 addEventListener('scroll',navCheck,{passive:true});addEventListener('resize',navCheck);navCheck();
 /* touch portal: ratio between the logo circle and the full-screen circle, measured in px */
-if(!fineP){const m=(location.search.match(/[?&]p=(\w+)/)||[])[1];if(m==='sinfade')document.documentElement.classList.add('dnf');window.__noDark=m==='sinoscuro';
+if(!fineP){const m=(location.search.match(/[?&]p=(\w+)/)||[])[1];if(m==='sinfade')document.documentElement.classList.add('dnf');window.__noDark=m==='sinoscuro';if(m)document.documentElement.classList.add('t-'+m);window.__pvid=m==='video';
  const sh=document.querySelector('.portal>.shade'),pr=document.querySelector('.portal .par');if(sh&&pr)pr.appendChild(sh);
  const hero=document.getElementById('hero');const pk=()=>{const p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:var(--cr);height:var(--rx)';hero.appendChild(p);const r=p.getBoundingClientRect();p.remove();if(r.height)hero.style.setProperty('--pk0',(r.width/r.height).toFixed(5))};pk();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pk()}})}
 /* hero video: lighter file on small screens, paused when off-screen or with reduced motion */
@@ -1057,7 +1058,7 @@ if(!reduce){
  const play=()=>{if(!hv.src)return;const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
  hv.addEventListener('playing',()=>document.getElementById('hpost').classList.add('gone'),{once:true});
  const vio=new IntersectionObserver(es=>es.forEach(e=>{heroIn=e.isIntersecting;heroIn?play():hv.pause()}),{threshold:0});vio.observe(document.getElementById('hero'));
- const startV=()=>{if(hv.getAttribute('src'))return;hv.preload='auto';hv.src=(Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
+ const startV=()=>{if(hv.getAttribute('src'))return;hv.preload='auto';hv.src=(window.__pvid?'video/fondo-480-blur.mp4':Math.min(screen.width,innerWidth)<900?'video/fondo-480.mp4':'video/fondo-720.mp4');if(heroIn)play()};
  window.__heroStart=startV;
  const later=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(startV,{timeout:1500}):startV()),700);
  document.readyState==='complete'?later():addEventListener('load',later,{once:true});
