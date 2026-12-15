@@ -427,7 +427,10 @@ html.lb-open{overflow:hidden}
  #emberlash .fade{background:linear-gradient(to top,var(--bg) 0,var(--bg) 8%,rgba(11,7,8,.93) 30%,rgba(11,7,8,.7) 44%,rgba(11,7,8,0) 64%)}
  #emberlash .info{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.85)}
  #emberlash .info .tag{color:#ff5a6e}
- #emberlash .ch{top:56px;height:auto;width:min(84vw,508px);aspect-ratio:508/1415;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+ #emberlash{height:100lvh}
+ #emberlash .info{bottom:calc(28px + 100lvh - 100svh)}
+ #emberlash .mask::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;background:linear-gradient(to top,var(--bg) 0,var(--bg) 12%,rgba(11,7,8,0) 100%)}
+ #emberlash .ch{top:56px;height:auto;width:min(100vw,606px);aspect-ratio:606/1415}
 }
 
 /* social media */
@@ -848,7 +851,7 @@ const SOCIAL=[
 {
  const tile=(p,i,dup)=>{
   const attrs=dup?`data-ref="${i}" tabindex="-1" aria-hidden="true"`:`data-i="${i}"`;
-  const href=p.vid?`video/social/${p.vid}.mp4`:`img/social/${p.img}-lg.webp?v=3`;
+  const href=p.vid?`video/social/${p.vid}.mp4`:`img/social/${p.img}-lg.webp?v=4`;
   const media=p.vid
    ?`<video muted loop playsinline preload="none" data-poster="video/social/${p.vid}-poster.webp" width="${p.w}" height="${p.h}"><source src="video/social/${p.vid}-prev.mp4" type="video/mp4"></video><i class="so-play" aria-hidden="true"></i>`
    :`<img src="img/social/${p.img}-sm.webp" width="${p.w}" height="${p.h}" alt="${esc(p.c)} · ${esc(p.t)}" loading="lazy" decoding="async">`;
@@ -868,7 +871,7 @@ const SOCIAL=[
 /* Expresito: 178-frame render sequence painted on a canvas, driven by scroll */
 const EXSEQ=(()=>{
  const cv=document.getElementById('exCv'),g=cv.getContext('2d'),N=161,img=new Array(N);let want=0,shown=-1,started=false;
- const src=i=>`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=3`;
+ const src=i=>`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=4`;
  const paint=i=>{let k=i;while(k>0&&!(img[k]&&img[k].complete&&img[k].naturalWidth))k--; // nearest loaded frame at or before i
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
  const load=()=>{if(started)return;started=true;
@@ -884,9 +887,9 @@ const EXSEQ=(()=>{
    on the body (arms cut) so she fills the screen. The canvas is never shown larger than the frame itself. */
 const EMSEQ=(()=>{
  const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
- const SETS={escritorio:{w:1348,h:1415},movil:{w:508,h:1415}};
+ const SETS={escritorio:{w:1348,h:1415},movil:{w:606,h:1415}};
  let set,img,shown,want=30,started;
- const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=3`;
+ const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=4`;
  const pick=()=>{set=mq.matches?'movil':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
@@ -964,8 +967,8 @@ document.querySelectorAll('.card').forEach(c=>{
 {
  const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),vid=document.getElementById('lbVid'),T=document.getElementById('lbT'),S=document.getElementById('lbS'),N=document.getElementById('lbN');
  const GAL={
-  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp?v=3`,w:w.w,h:w.h,t:w.t,s:w.s})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
-  social:{items:SOCIAL.map(p=>p.vid?{vid:`video/social/${p.vid}.mp4`,poster:`video/social/${p.vid}-poster.webp?v=3`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}:{src:`img/social/${p.img}-lg.webp?v=3`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}),
+  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp?v=4`,w:w.w,h:w.h,t:w.t,s:w.s})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
+  social:{items:SOCIAL.map(p=>p.vid?{vid:`video/social/${p.vid}.mp4`,poster:`video/social/${p.vid}-poster.webp?v=4`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}:{src:`img/social/${p.img}-lg.webp?v=4`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}),
    thumbs:()=>{const o=[];document.querySelectorAll('#social .so-t[data-i]').forEach(t=>o[+t.dataset.i]=t.querySelector('img,video'));return o}}
  };
  let g=GAL.art,cur=0,busy=false,lastFocus=null,m=img,musicWas=false,from=null,fromI=-1;
@@ -1395,7 +1398,7 @@ function introRun(){
   const img=u=>add(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u}));
   document.querySelectorAll('img').forEach(im=>{if(im.loading==='lazy')im.loading='eager';if(im.complete)return;add(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}))});
   document.querySelectorAll('video[data-poster]').forEach(v=>img(v.dataset.poster));
-  for(let i=0;i<EXSEQ.N;i++)img(`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=3`);
+  for(let i=0;i<EXSEQ.N;i++)img(`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=4`);
   for(let i=0;i<EMSEQ.N;i++)img(EMSEQ.src(i));
   const vid=v=>add(new Promise(r=>{if(v.readyState>=3)return r();v.preload='auto';v.addEventListener('canplaythrough',r,{once:true});v.addEventListener('error',r,{once:true});if(v.getAttribute('src'))v.load()}));
   document.querySelectorAll('#social video').forEach(vid);
