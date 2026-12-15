@@ -376,7 +376,7 @@ html.lb-open{overflow:hidden}
 /* emberlash: a diagonal lash slices the screen open, the demon turns a full circle with the scroll */
 #emberlash .mask{background:var(--bg);clip-path:polygon(calc(50% - 1.2vmin - var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax - 14vmin) 100%,calc(50% - 1.2vmin - var(--k)*95vmax - 14vmin) 100%)}
 #emberlash .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),radial-gradient(circle at 50% 46%,#7a0f1c 0,#3d0710 18vmax,#1a0508 36vmax,var(--bg) 58vmax)}
-#emberlash .ch{left:50%;top:clamp(44px,6svh,84px);bottom:auto;height:min(calc(100svh - clamp(44px,6svh,84px)),1060px);width:auto;max-width:none;aspect-ratio:1348/1060;transform-origin:50% 0;translate:-50% 0;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+#emberlash .ch{left:50%;top:clamp(44px,6svh,84px);bottom:auto;width:min(1348px,100vw);height:auto;max-width:none;aspect-ratio:1348/1415;translate:-50% 0;object-fit:fill;transform-origin:50% 0}
 #emberlash .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #emberlash .t h2{font-size:clamp(56px,13vw,220px)}
 #emberlash .t h2:last-child{color:var(--red)}
@@ -423,7 +423,7 @@ html.lb-open{overflow:hidden}
  .cs .info{right:max(5vw,16px);max-width:none;bottom:28px}
  #fia .ch{top:8%;height:84%}
  #emberlash .t{flex-direction:column;justify-content:center;gap:52svh}
- #emberlash .ch{top:52px;height:auto;width:min(100vw,508px);aspect-ratio:508/1060}
+ #emberlash .ch{top:52px;height:auto;width:min(100vw,508px);aspect-ratio:508/1415}
 }
 
 /* social media */
@@ -844,7 +844,7 @@ const SOCIAL=[
 {
  const tile=(p,i,dup)=>{
   const attrs=dup?`data-ref="${i}" tabindex="-1" aria-hidden="true"`:`data-i="${i}"`;
-  const href=p.vid?`video/social/${p.vid}.mp4`:`img/social/${p.img}-lg.webp`;
+  const href=p.vid?`video/social/${p.vid}.mp4`:`img/social/${p.img}-lg.webp?v=3`;
   const media=p.vid
    ?`<video muted loop playsinline preload="none" data-poster="video/social/${p.vid}-poster.webp" width="${p.w}" height="${p.h}"><source src="video/social/${p.vid}-prev.mp4" type="video/mp4"></video><i class="so-play" aria-hidden="true"></i>`
    :`<img src="img/social/${p.img}-sm.webp" width="${p.w}" height="${p.h}" alt="${esc(p.c)} · ${esc(p.t)}" loading="lazy" decoding="async">`;
@@ -864,7 +864,7 @@ const SOCIAL=[
 /* Expresito: 178-frame render sequence painted on a canvas, driven by scroll */
 const EXSEQ=(()=>{
  const cv=document.getElementById('exCv'),g=cv.getContext('2d'),N=161,img=new Array(N);let want=0,shown=-1,started=false;
- const src=i=>`img/expresito-seq2/${String(i).padStart(3,'0')}.webp`;
+ const src=i=>`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=3`;
  const paint=i=>{let k=i;while(k>0&&!(img[k]&&img[k].complete&&img[k].naturalWidth))k--; // nearest loaded frame at or before i
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
  const load=()=>{if(started)return;started=true;
@@ -880,9 +880,9 @@ const EXSEQ=(()=>{
    on the body (arms cut) so she fills the screen. The canvas is never shown larger than the frame itself. */
 const EMSEQ=(()=>{
  const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
- const SETS={escritorio:{w:1348,h:1060},movil:{w:508,h:1060}};
+ const SETS={escritorio:{w:1348,h:1415},movil:{w:508,h:1415}};
  let set,img,shown,want=30,started;
- const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp`;
+ const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=3`;
  const pick=()=>{set=mq.matches?'movil':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
@@ -960,8 +960,8 @@ document.querySelectorAll('.card').forEach(c=>{
 {
  const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),vid=document.getElementById('lbVid'),T=document.getElementById('lbT'),S=document.getElementById('lbS'),N=document.getElementById('lbN');
  const GAL={
-  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp`,w:w.w,h:w.h,t:w.t,s:w.s})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
-  social:{items:SOCIAL.map(p=>p.vid?{vid:`video/social/${p.vid}.mp4`,poster:`video/social/${p.vid}-poster.webp`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}:{src:`img/social/${p.img}-lg.webp`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}),
+  art:{items:WORKS.map(w=>({src:`img/art-${w.k}-lg.webp?v=3`,w:w.w,h:w.h,t:w.t,s:w.s})),thumbs:()=>[...document.querySelectorAll('#track .card')].map(c=>c.querySelector('.art img'))},
+  social:{items:SOCIAL.map(p=>p.vid?{vid:`video/social/${p.vid}.mp4`,poster:`video/social/${p.vid}-poster.webp?v=3`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}:{src:`img/social/${p.img}-lg.webp?v=3`,w:p.w,h:p.h,t:p.t,s:`${p.c} · ${FMT[p.f]}`}),
    thumbs:()=>{const o=[];document.querySelectorAll('#social .so-t[data-i]').forEach(t=>o[+t.dataset.i]=t.querySelector('img,video'));return o}}
  };
  let g=GAL.art,cur=0,busy=false,lastFocus=null,m=img,musicWas=false,from=null,fromI=-1;
@@ -1391,7 +1391,7 @@ function introRun(){
   const img=u=>add(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u}));
   document.querySelectorAll('img').forEach(im=>{if(im.loading==='lazy')im.loading='eager';if(im.complete)return;add(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}))});
   document.querySelectorAll('video[data-poster]').forEach(v=>img(v.dataset.poster));
-  for(let i=0;i<EXSEQ.N;i++)img(`img/expresito-seq2/${String(i).padStart(3,'0')}.webp`);
+  for(let i=0;i<EXSEQ.N;i++)img(`img/expresito-seq2/${String(i).padStart(3,'0')}.webp?v=3`);
   for(let i=0;i<EMSEQ.N;i++)img(EMSEQ.src(i));
   const vid=v=>add(new Promise(r=>{if(v.readyState>=3)return r();v.preload='auto';v.addEventListener('canplaythrough',r,{once:true});v.addEventListener('error',r,{once:true});if(v.getAttribute('src'))v.load()}));
   document.querySelectorAll('#social video').forEach(vid);
