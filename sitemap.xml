@@ -14,4 +14,11 @@
   <image:image><image:loc>https://javigraphero.com/img/expresito-end.webp</image:loc></image:image>
   <image:image><image:loc>https://javigraphero.com/img/fia-photo.webp</image:loc></image:image>
  </url>
+ <url>
+  <loc>https://javigraphero.com/portfolio/emberlash/</loc>
+  <lastmod>2026-12-15</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+  <image:image><image:loc>https://designrodriguezcol.github.io/emberlash/assets/og/emberlash-compartir.jpg</image:loc></image:image>
+ </url>
 </urlset>
