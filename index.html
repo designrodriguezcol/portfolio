@@ -511,6 +511,30 @@ footer ul svg{display:block;width:20px;height:20px}
 footer a:hover{color:var(--red)}
 .note{color:var(--dim);font-size:13px;margin:0}
 a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+/* desplegable de Arte digital (escritorio) */
+nav .dd{position:relative}
+nav .dd>a{display:inline-flex;align-items:center;gap:7px}
+.dd-flecha{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+nav .dd:hover .dd-flecha,nav .dd:focus-within .dd-flecha,nav .dd.abierto .dd-flecha{transform:rotate(180deg)}
+nav .dd-sub{position:absolute;left:50%;top:100%;display:block;min-width:210px;margin:0;padding:10px;list-style:none;border-radius:14px;background:rgba(14,7,9,.94);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-shadow:none;opacity:0;visibility:hidden;translate:-50% 8px;transition:opacity .25s,translate .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+nav .dd-sub::before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+nav .dd:hover .dd-sub,nav .dd:focus-within .dd-sub,nav .dd.abierto .dd-sub{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .25s,translate .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
+nav .dd-sub a{display:block;padding:10px 14px;border-radius:9px;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+nav .dd-sub a:hover,nav .dd-sub a:focus-visible{background:rgba(224,18,43,.16);color:#fff}
+nav .dd-sub li+li{border-top:1px solid rgba(239,230,220,.07)}
+/* subsección en el menú de celular */
+.mm-fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mm-abre{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.mm-abre svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mm-abre[aria-expanded="true"]{border-color:var(--red);color:var(--red)}
+.mm-abre[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mm-abre:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mm .mm-sub{list-style:none;margin:0;padding:0 0 0 36px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1),padding .45s,visibility 0s .45s}
+.mm .mm-sub.on{max-height:280px;padding-bottom:12px;visibility:visible;transition:max-height .45s cubic-bezier(.2,.7,.2,1),padding .45s,visibility 0s}
+.mm .mm-sub>li{border:0;opacity:1;transform:none;transition:none}
+.mm .mm-sub a{display:block;padding:9px 0;font:600 18px Archivo,sans-serif;text-transform:none;color:var(--dim)}
+.mm .mm-sub a::before{content:'— ';color:var(--red)}
+.mm .mm-sub a:hover,.mm .mm-sub a:active{color:var(--ink)}
 /* menú de celular: hamburguesa + panel desde la derecha */
 .hb{display:none;position:relative;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
 .hb span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
@@ -576,7 +600,14 @@ html.mm-abierto,html.mm-abierto body{overflow:hidden}
  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar música" data-hover><i></i><i></i><i></i><i></i><span>Sonido</span><em class="snd-hint" id="sndHint" aria-hidden="true"><b>Silenciar</b><svg viewBox="0 0 40 12" width="34" height="12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></button>
  <ul>
   <li><a href="#about">Sobre mí</a></li>
-  <li><a href="#works">Arte digital</a></li>
+  <li class="dd"><a href="#works" aria-haspopup="true">Arte digital<svg class="dd-flecha" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <ul class="dd-sub" aria-label="Proyectos destacados">
+    <li><a href="#stele">Crimson Stele</a></li>
+    <li><a href="#expresito">Expresito</a></li>
+    <li><a href="#fia">Fuck IA</a></li>
+    <li><a href="#emberlash">Emberlash</a></li>
+   </ul>
+  </li>
   <li><a href="#services">Servicios</a></li>
   <li><a href="#contact">Contacto</a></li>
  </ul>
@@ -588,10 +619,16 @@ html.mm-abierto,html.mm-abierto body{overflow:hidden}
  <button class="mm-x" id="mmX" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
  <ul>
   <li><a href="#about"><i>01</i>Sobre mí</a></li>
-  <li><a href="#works"><i>02</i>Arte digital</a></li>
-  <li><a href="#emberlash"><i>03</i>Emberlash</a></li>
-  <li><a href="#services"><i>04</i>Servicios</a></li>
-  <li><a href="#contact"><i>05</i>Contacto</a></li>
+  <li class="mm-grupo"><div class="mm-fila"><a href="#works"><i>02</i>Arte digital</a><button class="mm-abre" type="button" aria-expanded="false" aria-controls="mmSub" aria-label="Ver proyectos destacados"><svg viewBox="0 0 12 8" width="16" height="11" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   <ul class="mm-sub" id="mmSub">
+    <li><a href="#stele">Crimson Stele</a></li>
+    <li><a href="#expresito">Expresito</a></li>
+    <li><a href="#fia">Fuck IA</a></li>
+    <li><a href="#emberlash">Emberlash</a></li>
+   </ul>
+  </li>
+  <li><a href="#services"><i>03</i>Servicios</a></li>
+  <li><a href="#contact"><i>04</i>Contacto</a></li>
  </ul>
  <p class="mm-pie">Javier E. Rodriguez · <span>Javigraphero</span></p>
 </aside>
@@ -1473,10 +1510,13 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   if(fineP){const ls=document.createElement('script');ls.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';ls.async=true;
    ls.onload=()=>{try{const lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000))}catch(e){}};document.head.appendChild(ls)}
   /* anchor jumps stop a little before the section so it never sits under the menu; About gets extra breathing room */
-  const navOffset=id=>id==='#hero'?0:id==='#about'?-Math.round(innerHeight*.2):-Math.round(Math.max(96,innerHeight*.1));
+  const PROY=['#stele','#expresito','#fia','#emberlash'];
+  const navOffset=id=>id==='#hero'||PROY.includes(id)?0:id==='#about'?-Math.round(innerHeight*.2):-Math.round(Math.max(96,innerHeight*.1));
+  const destino=id=>{const el=document.querySelector(id);if(!el)return null;const p=el.parentElement;return p&&p.classList.contains('pin-spacer')?p:el};
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href'),lenis=window.__lenis,top=id==='#hero'||id==='#top';
-   if(lenis){top?lenis.scrollTo(0,{duration:Math.min(3.2,1.2+scrollY/9000)}):lenis.scrollTo(id,{duration:1.6,offset:navOffset(id)});return}
-   const el=top?null:document.querySelector(id);scrollTo({top:top||!el?0:el.getBoundingClientRect().top+scrollY+navOffset(id),behavior:'smooth'})}));
+   const el=top?null:destino(id);
+   if(lenis){top||!el?lenis.scrollTo(0,{duration:Math.min(3.2,1.2+scrollY/9000)}):lenis.scrollTo(el,{duration:1.6,offset:navOffset(id)});return}
+   scrollTo({top:top||!el?0:el.getBoundingClientRect().top+scrollY+navOffset(id),behavior:'smooth'})}));
  }catch(e){}
 
  /* hero: portal opens, name flies through the screen */
@@ -1684,6 +1724,18 @@ requestAnimationFrame(()=>setTimeout(()=>{scenes();intro()},0));
  addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>cerrar(false),true));
  matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)cerrar(false)});
+})();
+</script>
+<script>/* desplegable de Arte digital y subsección del menú de celular */
+(()=>{const dd=document.querySelector('nav .dd'),enlace=dd.querySelector(':scope>a'),tactil=matchMedia('(hover:none)');
+ const cerrar=()=>{dd.classList.remove('abierto');enlace.setAttribute('aria-expanded','false')};
+ enlace.setAttribute('aria-expanded','false');
+ enlace.addEventListener('click',e=>{if(tactil.matches&&!dd.classList.contains('abierto')){e.preventDefault();e.stopImmediatePropagation();dd.classList.add('abierto');enlace.setAttribute('aria-expanded','true')}else cerrar()},true);
+ dd.querySelectorAll('.dd-sub a').forEach(a=>a.addEventListener('click',()=>{cerrar();a.blur()},true));
+ document.addEventListener('click',e=>{if(!dd.contains(e.target))cerrar()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.contains(document.activeElement)){cerrar();document.activeElement.blur()}});
+ const b=document.querySelector('.mm-abre'),sub=document.getElementById('mmSub');
+ b.addEventListener('click',()=>{const on=!sub.classList.contains('on');sub.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
 })();
 </script>
 </body>
