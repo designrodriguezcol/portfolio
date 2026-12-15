@@ -563,8 +563,12 @@ html.mm-abierto,html.mm-abierto body{overflow:hidden}
 /* small screens */
 @media(max-width:760px){
  #about .wrap{grid-template-columns:1fr}
- .track{grid-template-columns:1fr;padding-bottom:40px}
+ .track{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding-bottom:40px}
  .track .card:nth-child(n){margin-top:0;width:100%}
+ .track .card:nth-child(even){margin-top:44px}
+ .track .cap{flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+ .track .cap h3{font-size:clamp(17px,5vw,22px);line-height:1.1}
+ .track .cap span{font-size:12px;white-space:normal}
  .track{padding-right:max(5vw,16px)}
  .lb-btn{top:auto;bottom:18px;margin-top:0;width:52px;height:52px}
  .lb-fig img,.lb-fig video{max-width:94vw;max-height:calc(100svh - 190px)}
