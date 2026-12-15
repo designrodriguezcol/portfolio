@@ -376,7 +376,7 @@ html.lb-open{overflow:hidden}
 /* emberlash: a diagonal lash slices the screen open, the demon turns a full circle with the scroll */
 #emberlash .mask{background:var(--bg);clip-path:polygon(calc(50% - 1.2vmin - var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax - 14vmin) 100%,calc(50% - 1.2vmin - var(--k)*95vmax - 14vmin) 100%)}
 #emberlash .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),radial-gradient(circle at 50% 46%,#7a0f1c 0,#3d0710 18vmax,#1a0508 36vmax,var(--bg) 58vmax)}
-#emberlash .ch{left:50%;top:50%;width:min(100vw,calc(104svh*.749));height:auto;aspect-ratio:900/1202;translate:-50% -50%;object-fit:fill;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+#emberlash .ch{left:50%;top:auto;bottom:0;height:min(94svh,860px);width:auto;max-width:none;aspect-ratio:1348/860;translate:-50% 0;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
 #emberlash .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #emberlash .t h2{font-size:clamp(56px,13vw,220px)}
 #emberlash .t h2:last-child{color:var(--red)}
@@ -423,7 +423,7 @@ html.lb-open{overflow:hidden}
  .cs .info{right:max(5vw,16px);max-width:none;bottom:28px}
  #fia .ch{top:8%;height:84%}
  #emberlash .t{flex-direction:column;justify-content:center;gap:52svh}
- #emberlash .ch{width:min(118vw,calc(92svh*.749))}
+ #emberlash .ch{height:auto;width:min(100vw,508px);aspect-ratio:508/860;bottom:4svh}
 }
 
 /* social media */
@@ -875,17 +875,24 @@ const EXSEQ=(()=>{
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('expresito'));
  return{N,go:f=>{want=Math.max(0,Math.min(N-1,Math.round(f)));paint(want)},load};
 })();
-/* Emberlash: 60-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you) */
+/* Emberlash: 60-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you).
+   Frames are cropped to face and torso: desktop keeps the arms (lossless), phones get a narrower crop centred
+   on the body (arms cut) so she fills the screen. The canvas is never shown larger than the frame itself. */
 const EMSEQ=(()=>{
- const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,img=new Array(N);let shown=-1,want=30,started=false;
- const src=i=>`img/emberlash-seq/${String(i).padStart(2,'0')}.webp`;
+ const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
+ const SETS={escritorio:{w:1348,h:860},movil:{w:508,h:860}};
+ let set,img,shown,want=30,started;
+ const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp`;
+ const pick=()=>{set=mq.matches?'movil':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
- const load=()=>{if(started)return;started=true;let next=0;
+ const load=()=>{if(started)return;started=true;let next=0;const mine=set;
   const order=Array.from({length:N},(_,j)=>(30+j)%N);
-  const pump=()=>{if(next>=order.length)return;const i=order[next++],im=new Image();im.decoding='async';
-   im.onload=()=>{img[i]=im;paint(want);pump()};im.onerror=pump;im.src=src(i)};
+  const pump=()=>{if(set!==mine||next>=order.length)return;const i=order[next++],im=new Image();im.decoding='async';
+   im.onload=()=>{if(set!==mine)return;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{img[i]=im;paint(want);pump()})};im.onerror=pump;im.src=src(i)};
   for(let c=0;c<6;c++)pump()};
+ pick();
+ mq.addEventListener('change',()=>{pick();load()});
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('emberlash'));
  /* f: 0..1 → one full turn from the front back to the front */
  return{N,src,go:f=>{want=(30+Math.round(Math.max(0,Math.min(1,f))*N))%N;paint(want)},load};
@@ -1563,7 +1570,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const spin={f:0};
   const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#emberlash',start:'top top',end:'+=520%',scrub:SCR(1.2),pin:true}})
    .fromTo('#emberlash .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
-   .fromTo('#emberlash .ch',{scale:1.25},{scale:1,duration:.85,ease:'power2.out'},0)
+   .fromTo('#emberlash .ch',{scale:.9,yPercent:6},{scale:1,yPercent:0,duration:.85,ease:'power2.out'},0)
    .fromTo('#emberlash .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo('#emberlash .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
    .fromTo('#emberlash .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
