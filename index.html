@@ -377,7 +377,7 @@ html.lb-open{overflow:hidden}
 /* emberlash: a diagonal lash slices the screen open, the demon turns a full circle with the scroll */
 #emberlash .mask{background:var(--bg);clip-path:polygon(calc(50% - 1.2vmin - var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax - 14vmin) 100%,calc(50% - 1.2vmin - var(--k)*95vmax - 14vmin) 100%)}
 #emberlash .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),radial-gradient(circle at 50% 46%,#7a0f1c 0,#3d0710 18vmax,#1a0508 36vmax,var(--bg) 58vmax)}
-#emberlash .ch{left:50%;top:clamp(44px,6svh,84px);bottom:auto;width:min(1348px,100vw);height:auto;max-width:none;aspect-ratio:1348/1415;translate:-50% 0;object-fit:fill;transform-origin:50% 0}
+#emberlash .ch{left:50%;top:clamp(52px,6svh,84px);bottom:auto;width:clamp(868px,calc(868px + (100vw - 390px)*.676),1348px);height:auto;max-width:none;aspect-ratio:1348/1415;translate:-50% 0;object-fit:fill;transform-origin:50% 0}
 #emberlash .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #emberlash .t h2{font-size:clamp(56px,13vw,220px)}
 #emberlash .t h2:last-child{color:var(--red)}
@@ -430,7 +430,6 @@ html.lb-open{overflow:hidden}
  #emberlash{height:100lvh}
  #emberlash .info{bottom:calc(28px + 100lvh - 100svh)}
  #emberlash .mask::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;background:linear-gradient(to top,var(--bg) 0,var(--bg) 12%,rgba(11,7,8,0) 100%)}
- #emberlash .ch{top:56px;height:auto;width:min(100vw,606px);aspect-ratio:606/1415}
 }
 
 /* social media */
@@ -883,14 +882,14 @@ const EXSEQ=(()=>{
  return{N,go:f=>{want=Math.max(0,Math.min(N-1,Math.round(f)));paint(want)},load};
 })();
 /* Emberlash: 60-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you).
-   Frames are cropped to face and torso: desktop keeps the arms (lossless), phones get a narrower crop centred
-   on the body (arms cut) so she fills the screen. The canvas is never shown larger than the frame itself. */
+   One frame set (head to feet, arms included). The canvas grows smoothly from 64% on phones to 100% at 1100px+,
+   is never shown above its real size, and only the window edges crop it. */
 const EMSEQ=(()=>{
  const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
- const SETS={escritorio:{w:1348,h:1415},movil:{w:606,h:1415}};
+ const SETS={escritorio:{w:1348,h:1415}};
  let set,img,shown,want=30,started;
  const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=4`;
- const pick=()=>{set=mq.matches?'movil':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
+ const pick=()=>{set='escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
  const load=()=>{if(started)return;started=true;let next=0;const mine=set;
