@@ -598,6 +598,31 @@ footer .pol-link:hover{color:#fff}
 html.pol-abierta{overflow:hidden}
 html.pol-abierta.cc .pol,html.pol-abierta.cc .pol *{cursor:auto!important}
 html.pol-abierta.cc .pol-x{cursor:pointer!important}
+
+/* emberlash: aviso +18 entre la máscara del latigazo y el visor; el personaje queda desenfocado hasta aceptar */
+#emberlash .ch{transition:filter .6s}
+#emberlash.em-bloq .ch{filter:blur(28px) saturate(.8)}
+#emberlash.em-bloq .info{visibility:hidden}
+#emberlash .em-gate{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:max(4vw,16px);transition:opacity .4s,visibility 0s .4s}
+#emberlash:not(.em-bloq) .em-gate{opacity:0;visibility:hidden;pointer-events:none}
+.em-gate-caja{width:min(100%,460px);max-height:calc(100svh - 32px);overflow-y:auto;padding:clamp(22px,4.5vw,34px);border-radius:18px;background:rgba(17,9,11,.94);border:1.5px solid rgba(224,18,43,.5);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 30px rgba(224,18,43,.25);text-align:center;font-family:Archivo,sans-serif}
+.em-gate-sello{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:700 18px/1 Archivo,sans-serif}
+.em-gate-caja h3{margin:16px 0 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(22px,5vw,26px);line-height:1.15;text-transform:none;letter-spacing:0}
+.em-gate-caja h3 small{display:block;margin-top:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.em-gate-caja p{margin:0 0 18px;text-align:left;font-size:15px;line-height:1.5;color:rgba(239,230,220,.88)}
+.em-gate-caja p a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.em-gate-casilla{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(224,18,43,.45);background:rgba(224,18,43,.08);text-align:left;font-size:14.5px;line-height:1.45;color:#fff;cursor:pointer}
+.em-gate-casilla input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+.em-gate-acc{display:grid;grid-template-columns:1fr auto;gap:10px}
+.em-gate-acc button{padding:14px 20px;border-radius:999px;font:700 15px Archivo,sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s,border-color .25s}
+.em-gate-si{border:0;background:var(--red);color:#fff}
+.em-gate-si:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(224,18,43,.45)}
+.em-gate-si:disabled{opacity:.4;cursor:not-allowed}
+.em-gate-no{border:1px solid rgba(239,230,220,.3);background:transparent;color:var(--ink)}
+.em-gate-no:hover{border-color:var(--ink)}
+.em-gate-acc button:focus-visible,.em-gate-caja a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.em-gate-caja .em-gate-pie{margin:14px 0 0;text-align:center;font-size:12px;color:rgba(239,230,220,.55)}
+@media(max-width:420px){.em-gate-acc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -760,8 +785,22 @@ html.pol-abierta.cc .pol-x{cursor:pointer!important}
  </div>
 </section>
 
-<section id="emberlash" class="cs">
- <div class="mask"><div class="bg"></div><canvas class="ch" id="emCv" width="900" height="1202" role="img" aria-label="Emberlash, personaje 3D, dando una vuelta completa"></canvas></div>
+<section id="emberlash" class="cs em-bloq">
+ <div class="mask"><div class="bg"></div><canvas class="ch" id="emCv" width="900" height="1202" role="img" aria-label="Emberlash, personaje 3D, dando una vuelta completa"></canvas>
+  <div class="em-gate" role="group" aria-labelledby="emGateT" aria-describedby="emGateP">
+   <div class="em-gate-caja">
+    <span class="em-gate-sello" aria-hidden="true">18+</span>
+    <h3 id="emGateT">Contenido explícito<small>Solo mayores de 18 años</small></h3>
+    <p id="emGateP">Esta sección contiene obras artísticas con desnudez estilizada y temas para adultos. Todos los personajes son ficticios y mayores de edad. Al continuar declaras que tienes 18 años o más, que eliges ver este contenido de forma voluntaria y que aceptas la <a href="/politica/" data-politica data-hover>Política de contenido y derechos de autor</a>, incluida la renuncia a reclamaciones por la naturaleza del contenido.</p>
+    <label class="em-gate-casilla" data-hover><input type="checkbox" id="emGateOk"><span>Confirmo que soy mayor de 18 años y que leí y acepto la política.</span></label>
+    <div class="em-gate-acc">
+     <button type="button" class="em-gate-si" id="emGateSi" disabled data-hover>Acepto y ver</button>
+     <button type="button" class="em-gate-no" id="emGateNo" data-hover>Saltar sección</button>
+    </div>
+    <p class="em-gate-pie">© Javier E. Rodriguez (Javigraphero). Prohibida la reproducción, descarga o uso para entrenar IA sin autorización.</p>
+   </div>
+  </div>
+ </div>
  <div class="fade"></div>
  <div class="t"><h2 class="disp">Ember</h2><h2 class="disp">lash</h2></div>
  <div class="info">
@@ -824,6 +863,16 @@ html.pol-abierta.cc .pol-x{cursor:pointer!important}
  <p class="note">Música: “Bloodrush” de Independence (No Copyright Music). © 2026 Javigraphero · <a class="pol-link" href="/politica/" data-politica data-hover>Política de contenido y derechos de autor</a></p>
 </footer>
 
+<script>
+/* aviso +18 de la sección Emberlash: la casilla activa "Acepto y ver"; "Saltar sección" lleva a lo que sigue */
+(()=>{const sec=document.getElementById('emberlash'),ok=document.getElementById('emGateOk'),si=document.getElementById('emGateSi'),no=document.getElementById('emGateNo');
+ ok.addEventListener('change',()=>{si.disabled=!ok.checked});
+ si.addEventListener('click',()=>{if(ok.checked)sec.classList.remove('em-bloq')});
+ no.addEventListener('click',()=>{const st=window.ScrollTrigger&&ScrollTrigger.getAll().find(t=>t.trigger===sec),
+   box=(sec.parentElement.classList.contains('pin-spacer')?sec.parentElement:sec).getBoundingClientRect(),
+   y=st?st.end+2:box.bottom+scrollY+2,l=window.__lenis;l?l.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
+})();
+</script>
 <div class="pol" id="pol" role="dialog" aria-modal="true" aria-labelledby="polT" hidden>
  <div class="pol-caja">
   <div class="pol-cab"><b id="polT">Política de contenido y derechos de autor</b><button type="button" class="pol-x" aria-label="Cerrar política"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
