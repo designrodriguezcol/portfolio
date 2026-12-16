@@ -376,8 +376,9 @@ html.lb-open{overflow:hidden}
 #expresito .mask{background:var(--bg)}
 /* emberlash: a diagonal lash slices the screen open, the demon turns a full circle with the scroll */
 #emberlash .mask{background:var(--bg);clip-path:polygon(calc(50% - 1.2vmin - var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax + 14vmin) 0,calc(50% + 1.2vmin + var(--k)*95vmax - 14vmin) 100%,calc(50% - 1.2vmin - var(--k)*95vmax - 14vmin) 100%)}
-#emberlash .bg{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),radial-gradient(circle at 50% 46%,#7a0f1c 0,#3d0710 18vmax,#1a0508 36vmax,var(--bg) 58vmax)}
-#emberlash .ch{left:50%;top:clamp(52px,6svh,84px);bottom:auto;width:clamp(868px,calc(868px + (100vw - 390px)*.676),1348px);height:auto;max-width:none;aspect-ratio:1348/1415;translate:-50% 0;object-fit:fill;transform-origin:50% 0}
+#emberlash .mask.abierta{clip-path:none;will-change:auto}
+#emberlash .bg{position:absolute;inset:0;will-change:transform;background:linear-gradient(to bottom,var(--bg) 0,rgba(11,7,8,0) 16%,rgba(11,7,8,0) 74%,var(--bg) 100%),radial-gradient(circle at 50% 46%,#7a0f1c 0,#3d0710 18vmax,#1a0508 36vmax,var(--bg) 58vmax)}
+#emberlash .ch{left:50%;top:clamp(52px,6svh,84px);bottom:auto;width:clamp(868px,calc(868px + (100vw - 390px)*.676),1348px);height:auto;max-width:none;aspect-ratio:1348/1415;translate:-50% 0;object-fit:fill;transform-origin:50% 0;will-change:transform}
 #emberlash .t{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(5vw,16px);pointer-events:none;z-index:2}
 #emberlash .t h2{font-size:clamp(56px,13vw,220px)}
 #emberlash .t h2:last-child{color:var(--red)}
@@ -960,16 +961,21 @@ const EXSEQ=(()=>{
  return{N,go:f=>{want=Math.max(0,Math.min(N-1,Math.round(f)));paint(want)},load};
 })();
 /* Emberlash: 60-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you).
-   One frame set (head to feet, arms included). The canvas grows smoothly from 64% on phones to 100% at 1100px+,
-   is never shown above its real size, and only the window edges crop it. */
+   Desktop set: full frame (head to feet, arms included). Phone set (≤760px): the same frames at the same resolution,
+   cropped to the central strip a phone can actually see (x 175–1173), so each frame downloads and decodes ~30% lighter;
+   the canvas keeps the full-frame box, so the layout is identical. The frames just ahead of the finger are decoded
+   in advance, so drawing never stalls on a decode mid-scroll. */
 const EMSEQ=(()=>{
  const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
- const SETS={escritorio:{w:1348,h:1415}};
+ const SETS={escritorio:{w:1348,h:1415,x:0},celular:{w:1348,h:1415,x:175}};
  let set,img,shown,want=30,started;
  const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=4`;
- const pick=()=>{set='escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
+ const pick=()=>{set=mq.matches?'celular':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
-  const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)};
+  const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;
+  const dir=shown<0||(k-shown+N)%N<N/2?1:-1;shown=k; // which way the finger is turning her
+  g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,SETS[set].x,0);
+  if(im.decode)for(let d=1;d<=4;d++){const n=img[(k+dir*d+N)%N];n&&n.decode().catch(()=>{})}};
  const load=()=>{if(started)return;started=true;let next=0;const mine=set;
   const order=Array.from({length:N},(_,j)=>(30+j)%N);
   const pump=()=>{if(set!==mine||next>=order.length)return;const i=order[next++],im=new Image();im.decoding='async';
@@ -1654,17 +1660,19 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  }
  /* emberlash: the lash opens, the title splits, she turns a full circle, then the project link */
  {
-  const spin={f:0};
-  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#emberlash',start:'top top',end:'+=520%',scrub:SCR(1.2),pin:true}})
-   .fromTo('#emberlash .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut'},0)
+  const spin={f:0},mask=document.querySelector('#emberlash .mask');
+  /* one turn ≈ 1.75 screens of scroll (was ≈ 3.3) */
+  const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#emberlash',start:'top top',end:'+=360%',scrub:SCR(1.2),pin:true,anticipatePin:1}})
+   .fromTo('#emberlash .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut',
+     onUpdate(){mask.classList.toggle('abierta',this.progress()>=1)}},0)
    .fromTo('#emberlash .ch',{scale:.94,yPercent:3},{scale:1,yPercent:0,duration:.85,ease:'power2.out'},0)
    .fromTo('#emberlash .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo('#emberlash .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
    .fromTo('#emberlash .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
-   .fromTo(spin,{f:0},{f:1,duration:2.2,ease:'none',onUpdate:()=>EMSEQ.go(spin.f)},.55)
-   .fromTo('#emberlash .fade',{opacity:0},{opacity:1,duration:.2},2.55)
-   .fromTo('#emberlash .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.25},2.6)
-   .to({},{duration:.6},2.85);
+   .fromTo(spin,{f:0},{f:1,duration:1.25,ease:'none',onUpdate:()=>EMSEQ.go(spin.f)},.55)
+   .fromTo('#emberlash .fade',{opacity:0},{opacity:1,duration:.2},1.75)
+   .fromTo('#emberlash .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.25},1.8)
+   .to({},{duration:.5},2.05);
  }
  gsap.from('.svc li',{y:80,opacity:0,rotateX:-50,transformPerspective:800,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
  /* social: the section pins and scrolling walks both rows to their last piece */
