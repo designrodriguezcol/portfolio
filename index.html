@@ -864,13 +864,12 @@ html.pol-abierta.cc .pol-x{cursor:pointer!important}
 </footer>
 
 <script>
-/* aviso +18 de la sección Emberlash: la casilla activa "Acepto y ver"; "Saltar sección" lleva a lo que sigue */
+/* aviso +18 de la sección Emberlash: la casilla activa "Acepto y ver"; "Saltar sección" lleva a Servicios */
 (()=>{const sec=document.getElementById('emberlash'),ok=document.getElementById('emGateOk'),si=document.getElementById('emGateSi'),no=document.getElementById('emGateNo');
  ok.addEventListener('change',()=>{si.disabled=!ok.checked});
  si.addEventListener('click',()=>{if(ok.checked)sec.classList.remove('em-bloq')});
- no.addEventListener('click',()=>{const st=window.ScrollTrigger&&ScrollTrigger.getAll().find(t=>t.trigger===sec),
-   box=(sec.parentElement.classList.contains('pin-spacer')?sec.parentElement:sec).getBoundingClientRect(),
-   y=st?st.end+2:box.bottom+scrollY+2,l=window.__lenis;l?l.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
+ no.addEventListener('click',()=>{const a=document.querySelector('a[href="#services"]'); // mismo desplazamiento que el menú
+   if(a)a.click();else document.getElementById('services').scrollIntoView({behavior:'smooth'})});
 })();
 </script>
 <div class="pol" id="pol" role="dialog" aria-modal="true" aria-labelledby="polT" hidden>
