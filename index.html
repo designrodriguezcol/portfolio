@@ -792,7 +792,7 @@ html.pol-abierta.cc .pol-x{cursor:pointer!important}
     <span class="em-gate-sello" aria-hidden="true">18+</span>
     <h3 id="emGateT">Contenido explícito<small>Solo mayores de 18 años</small></h3>
     <p id="emGateP">Esta sección contiene obras artísticas con desnudez estilizada y temas para adultos. Todos los personajes son ficticios y mayores de edad. Al continuar declaras que tienes 18 años o más, que eliges ver este contenido de forma voluntaria y que aceptas la <a href="/politica/" data-politica data-hover>Política de contenido y derechos de autor</a>, incluida la renuncia a reclamaciones por la naturaleza del contenido.</p>
-    <label class="em-gate-casilla" data-hover><input type="checkbox" id="emGateOk"><span>Confirmo que soy mayor de 18 años y que leí y acepto la política.</span></label>
+    <label class="em-gate-casilla" data-hover><input type="checkbox" id="emGateOk" autocomplete="off"><span>Confirmo que soy mayor de 18 años y que leí y acepto la política.</span></label>
     <div class="em-gate-acc">
      <button type="button" class="em-gate-si" id="emGateSi" disabled data-hover>Acepto y ver</button>
      <button type="button" class="em-gate-no" id="emGateNo" data-hover>Saltar sección</button>
@@ -866,6 +866,9 @@ html.pol-abierta.cc .pol-x{cursor:pointer!important}
 <script>
 /* aviso +18 de la sección Emberlash: la casilla activa "Acepto y ver"; "Saltar sección" lleva a Servicios */
 (()=>{const sec=document.getElementById('emberlash'),ok=document.getElementById('emGateOk'),si=document.getElementById('emGateSi'),no=document.getElementById('emGateNo');
+ /* el aviso se pide en cada visita: también al recargar y al volver con "Atrás" (la página restaurada de la caché) */
+ const bloquear=()=>{ok.checked=false;si.disabled=true;sec.classList.add('em-bloq')};
+ bloquear();addEventListener('pageshow',e=>{if(e.persisted)bloquear()});
  ok.addEventListener('change',()=>{si.disabled=!ok.checked});
  si.addEventListener('click',()=>{if(ok.checked)sec.classList.remove('em-bloq')});
  no.addEventListener('click',()=>{const a=document.querySelector('a[href="#services"]'); // mismo desplazamiento que el menú
