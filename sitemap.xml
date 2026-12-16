@@ -21,4 +21,10 @@
   <priority>0.8</priority>
   <image:image><image:loc>https://designrodriguezcol.github.io/emberlash/assets/og/emberlash-compartir.jpg</image:loc></image:image>
  </url>
+ <url>
+  <loc>https://javigraphero.com/politica/</loc>
+  <lastmod>2026-12-16</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.3</priority>
+ </url>
 </urlset>
