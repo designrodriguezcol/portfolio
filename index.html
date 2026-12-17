@@ -1046,16 +1046,17 @@ const EXSEQ=(()=>{
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('expresito'));
  return{N,go:f=>{want=Math.max(0,Math.min(N-1,Math.round(f)));paint(want)},load};
 })();
-/* Emberlash: 60-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you).
+/* Emberlash: 120-frame 360° turn painted on a canvas, driven by scroll (starts and ends facing you).
+   Frames rendered at 2696 × 3600 in KeyShot and reduced to this size, cropped from the thighs up (y 193–1608 of 1348 × 1800).
    Desktop set: full frame (head to feet, arms included). Phone set (≤760px): the same frames at the same resolution,
    cropped to the central strip a phone can actually see (x 175–1173), so each frame downloads and decodes ~30% lighter;
    the canvas keeps the full-frame box, so the layout is identical. The frames just ahead of the finger are decoded
    in advance, so drawing never stalls on a decode mid-scroll. */
 const EMSEQ=(()=>{
- const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=60,mq=matchMedia('(max-width:760px)');
+ const cv=document.getElementById('emCv'),g=cv.getContext('2d'),N=120,F0=60,mq=matchMedia('(max-width:760px)');
  const SETS={escritorio:{w:1348,h:1415,x:0},celular:{w:1348,h:1415,x:175}};
- let set,img,shown,want=30,started;
- const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(2,'0')}.webp?v=4`;
+ let set,img,shown,want=F0,started;
+ const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(3,'0')}.webp?v=5`;
  const pick=()=>{set=mq.matches?'celular':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
  const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;
@@ -1063,7 +1064,7 @@ const EMSEQ=(()=>{
   g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,SETS[set].x,0);
   if(im.decode)for(let d=1;d<=4;d++){const n=img[(k+dir*d+N)%N];n&&n.decode().catch(()=>{})}};
  const load=()=>{if(started)return;started=true;let next=0;const mine=set;
-  const order=Array.from({length:N},(_,j)=>(30+j)%N);
+  const order=Array.from({length:N},(_,j)=>(F0+j)%N);
   const pump=()=>{if(set!==mine||next>=order.length)return;const i=order[next++],im=new Image();im.decoding='async';
    im.onload=()=>{if(set!==mine)return;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{img[i]=im;paint(want);pump()})};im.onerror=pump;im.src=src(i)};
   for(let c=0;c<6;c++)pump()};
@@ -1071,7 +1072,7 @@ const EMSEQ=(()=>{
  mq.addEventListener('change',()=>{pick();load()});
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('emberlash'));
  /* f: 0..1 → one full turn from the front back to the front */
- return{N,src,go:f=>{want=(30+Math.round(Math.max(0,Math.min(1,f))*N))%N;paint(want)},load};
+ return{N,src,go:f=>{want=(F0+Math.round(Math.max(0,Math.min(1,f))*N))%N;paint(want)},load};
 })();
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li data-k="${s.k}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></li>`).join('');
 const say=document.getElementById('say');
