@@ -1664,7 +1664,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
        start of the return, so the phone has prepared them before the circle starts closing instead of all at once */
     const up=self.direction<0;window.__heroP=self.progress;
     {const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',up?p>.97:p>.74);if(!fineP)heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
-    const f=self.progress>(up?(fineP?.97:.6):.75); // phones: the video wakes up a little later on the way back, after the circle has started closing, so its decoder doesn't start in the same frames as that transitionif(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+    /* phones: the video wakes up a little later on the way back, after the circle has started closing, so its decoder doesn't start in the same frames as that transition */
+    const f=self.progress>(up?(fineP?.97:.6):.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   /* phones: the logo and the photo are moved and faded through their own transform/opacity, not through CSS variables on
      the parent: a variable change makes the phone re-check every element inside (the logo's SVG has hundreds) on every frame */
