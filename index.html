@@ -1770,7 +1770,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     s=Math.max(1,Math.min((bot0-top0)/((y1-y0)*k),innerWidth/(470*k)));return{s,y:(top0+bot0)/2-T-s*k*(y0+y1)/2}};
   const tl=gsap.timeline({defaults:{immediateRender:false},scrollTrigger:{trigger:'#emberlash',start:'top top',end:'+=360%',scrub:SCR(.4),pin:true,anticipatePin:1,invalidateOnRefresh:true}})
    .fromTo('#emberlash .mask',{'--k':0},{'--k':1,duration:.75,ease:'power2.inOut',
-     onUpdate(){mask.classList.toggle('abierta',this.progress()>=1)}},0)
+     onUpdate(){mask.classList.toggle('abierta',this.progress()>=.999)}},0)
    .fromTo('#emberlash .ch',{scale:.94,yPercent:3},{scale:1,yPercent:0,duration:.85,ease:'power2.out'},0)
    .fromTo('#emberlash .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo('#emberlash .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
