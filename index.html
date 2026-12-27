@@ -236,10 +236,9 @@ html.gs #about{margin-top:-52svh;padding-top:0}
 /* lightweight rendering shared by desktop and phones (same look, less work per frame) */
 .name.fly .lg-m,.name.fly .lg-s{filter:none}
 #hero.hgone :is(.flo,#mbtn,#cue){visibility:hidden}
-.portal.popen{clip-path:none}
-/* desktop: once open, the circle is frozen just past the screen corners instead of being removed: dropping and re-adding the clip
-   rebuilt the portal's layers for one frame each time the circle finished opening or started closing */
-html.cc .portal.popen{clip-path:circle(var(--far,160vmax) at var(--cx) var(--cy))}
+/* once open, the circle is frozen just past the screen corners instead of being removed: dropping and re-adding the clip
+   rebuilt the portal's layers (and repainted the bear) for a frame each time the circle finished opening or started closing */
+.portal.popen{clip-path:circle(var(--far,160vmax) at var(--cx) var(--cy))}
 /* desktop: the portal's bottom fade was a gradient mask redrawn on every frame of the opening; the dark .hfade overlay above it
    already blends the bottom into the page, as on phones */
 html.cc .portal{-webkit-mask-image:none;mask-image:none}
@@ -264,14 +263,15 @@ nav svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.4))}
  /* end of the hero: layers that have faded out stop being drawn at all, so the About text slides over far fewer layers */
  /* photo, logo, glow, shade and video are already at opacity 0 here: the phone skips drawing them but keeps them ready in memory,
     so they are not hidden (hiding would throw them away and force a rebuild on the way back). Only the small extras still showing go. */
- #hero.hdone :is(.portal,.hbot,.hfade,.wave){visibility:hidden}
+ /* the portal itself stays: hiding it threw away the bear's drawing, which then had to be redrawn on the way back up (the bear is at opacity 0 here, so it costs nothing to keep) */
+ #hero.hdone :is(.hbot,.hfade,.wave){visibility:hidden}
  /* once the circle has filled the screen the clip does nothing: drop it so the portal stops being a masked surface */
  /* the menu's "difference" blend forced the phone to re-blend the whole screen behind it on every frame of scrolling
     (worst over the hero's many layers): on phones it is drawn normally, with a soft shadow to stay legible */
  html.dnf .hfade{display:none}
  html.t-video .hblur,html.t-sintambor .drum,html.t-sinbrillo .me-glow{display:none}
  /* bear art: the edge fade is painted as two dark overlays (same result over the dark portal) instead of a GPU mask that is recomposited every frame */
- .portal .par{transform:none;transform-style:flat}
+ .portal .par{transform:none;transform-style:flat;will-change:transform} /* its own layer always, so switching to the scaled mode and back never rebuilds it */
 }
 #about .say,#about .skills li{text-shadow:0 2px 28px rgba(11,7,8,.9),0 0 2px rgba(11,7,8,.6)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,5vw,80px)}
