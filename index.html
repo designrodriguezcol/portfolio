@@ -1775,11 +1775,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    .fromTo('#emberlash .bg',{scale:1.15},{scale:1,duration:.9,ease:'power1.out'},0)
    .fromTo('#emberlash .t h2:first-child',{xPercent:0,opacity:1},{xPercent:-60,opacity:0,duration:.55,ease:'power2.in'},.05)
    .fromTo('#emberlash .t h2:last-child',{xPercent:0,opacity:1},{xPercent:60,opacity:0,duration:.55,ease:'power2.in'},.05)
-   .fromTo(spin,{f:0},{f:1,duration:1.25,ease:'none',onUpdate:()=>EMSEQ.go(spin.f)},.55)
-   .fromTo('#emberlash .ch',{scale:1,yPercent:0,y:0},{scale:()=>zoom().s,yPercent:0,y:()=>zoom().y,duration:.95,ease:'power1.out'},.85)
-   .fromTo('#emberlash .fade',{opacity:0},{opacity:1,duration:.2},1.75)
-   .fromTo('#emberlash .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.25},1.8)
-   .to({},{duration:.5},2.05);
+   .fromTo(spin,{f:0},{f:1,duration:1.25,ease:'none',onUpdate:()=>EMSEQ.go(spin.f)},.75) // she starts turning only once the lash has fully opened
+   .fromTo('#emberlash .ch',{scale:1,yPercent:0,y:0},{scale:()=>zoom().s,yPercent:0,y:()=>zoom().y,duration:1.15,ease:'power1.out'},.85)
+   .fromTo('#emberlash .fade',{opacity:0},{opacity:1,duration:.2},1.95)
+   .fromTo('#emberlash .info',{opacity:0,y:0},{opacity:1,y:-10,duration:.25},2.0)
+   .to({},{duration:.5},2.25);
  }
  gsap.from('.svc li',{y:80,opacity:0,rotateX:-50,transformPerspective:800,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
  /* social: the section pins and scrolling walks both rows to their last piece */
@@ -1803,9 +1803,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   const ST=window.ScrollTrigger;if(!ST)return;
   const vh=()=>innerHeight,maxY=()=>document.documentElement.scrollHeight-innerHeight;
   /* key moments, in each pinned timeline's own seconds */
-  const BEATS={'hero-wrap':[0,.28],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.05],social:[0]};
+  const BEATS={'hero-wrap':[0],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.25],social:[0]};
   /* slow travels (ms) so the turns can be enjoyed: arriving at beat i of that project, or leaving it backwards */
-  const SLOW={'hero-wrap':{1:1500},expresito:{1:6000},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
+  const SLOW={expresito:{1:6000},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
   const FREE=['about','works','services','contact'];
   const offs=id=>id==='about'?-Math.round(vh()*.2):-Math.round(Math.max(96,vh()*.1));
   let stops=[],slow=[],zones=[];
@@ -1824,7 +1824,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    /* free content taller than a screen gets intermediate stops, so nothing is skipped */
    const out=[];ys.forEach(y=>{const l=out[out.length-1];if(l!=null&&y-l<40)return;
     if(l!=null&&!inPin(l)&&!zones.some(z=>z.a===l)&&y-l>vh()*1.15){const n=Math.ceil((y-l)/(vh()*.8));for(let i=1;i<n;i++)out.push(Math.round(l+(y-l)*i/n))}out.push(y)});
-   stops=out};
+   /* first step (portal opening, into Sobre mí): unhurried and even, so the bear is fully seen as the circle opens */
+  if(tops[0]!=null)slow.push({a:0,b:Math.round(tops[0]),ms:1800});
+  stops=out};
   build();ST.addEventListener('refresh',build);addEventListener('load',()=>setTimeout(build,300));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,soft=t=>-(Math.cos(Math.PI*t)-1)/2,outSoft=t=>Math.sin(t*Math.PI/2);
   let moving=false,raf=0,endAt=0,trip=0,origin=0,dirNow=0,native=false;
