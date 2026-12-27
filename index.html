@@ -93,7 +93,7 @@ nav .logo:hover svg{transform:scale(1.05)}
 @keyframes waNudge{0%,84%,100%{transform:none}86%{transform:translateY(-6px) rotate(-10deg)}88.5%{transform:translateY(-6px) rotate(9deg)}91%{transform:translateY(-3px) rotate(-6deg)}93.5%{transform:rotate(3deg)}96%{transform:none}}
 @keyframes waRing{0%,84%{opacity:0;transform:scale(1)}86%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
 @media(max-width:600px){.wa{height:54px;min-width:54px;padding:0 14px}}
-.totop{position:fixed;z-index:60;right:max(2.2vw,16px);bottom:calc(max(2.2vw,16px) + 72px);width:48px;height:48px;margin-right:6px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:rgba(20,10,12,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-decoration:none;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
+.totop{position:fixed;z-index:60;right:max(2.2vw,16px);bottom:calc(max(2.2vw,16px) + 72px);width:48px;height:48px;margin-right:6px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:rgba(20,10,12,.9);border:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--red);border-color:var(--red)}
 .totop:hover svg{transform:translateY(-2px)}
@@ -174,10 +174,10 @@ html.cc.in #cur,html.cc.in #dot{opacity:1}
 .hblur{position:absolute;inset:0;--px:50%;--py:45%;--lr:0px;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1));mask-image:radial-gradient(circle at var(--px) var(--py),transparent 0,transparent var(--lr),rgba(0,0,0,.55) calc(var(--lr) * 1.9),#000 calc(var(--lr) * 3.1))}
 .hbg{--hit:0}
 .hbg .hpost{transition:opacity 1.6s cubic-bezier(.4,0,.2,1),filter 1.6s cubic-bezier(.4,0,.2,1)}.hbg .hpost.gone{opacity:0;filter:blur(6px)}
-.lz{filter:opacity(0) blur(8px);transition:filter 1s cubic-bezier(.2,.7,.2,1)}.lz.lzd{filter:opacity(1) blur(0)}
+.lz{filter:opacity(0) blur(8px);transition:filter 1s cubic-bezier(.2,.7,.2,1)}.lz.lzd{filter:none}
 /* phones: every live blur is swapped for pre-blurred media or plain fades, so scrolling stays light */
 @media (hover:none),(pointer:coarse){
- .lz{filter:opacity(0)}.lz.lzd{filter:opacity(1)}
+ .lz{filter:opacity(0)}.lz.lzd{filter:none}
  .hbg .hpost.gone{filter:none}
  #expresito .xo,#fia .xo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  .totop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,10,12,.92)}
@@ -452,7 +452,7 @@ a.so-t:hover em{transform:none}
 .so-ph b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,2vw,30px);text-transform:uppercase;color:rgba(239,230,220,.32)}
 .so-t video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 a.so-t:hover video{transform:scale(1.06)}
-.so-play{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/70% no-repeat;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.so-play{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/70% no-repeat}
 @media(max-width:760px){.so-row{--h:min(200px,26svh)}.so-rows{transform:rotate(-4deg)}}
 
 /* services */
@@ -600,8 +600,9 @@ html.pol-abierta.cc .pol,html.pol-abierta.cc .pol *{cursor:auto!important}
 html.pol-abierta.cc .pol-x{cursor:pointer!important}
 
 /* emberlash: aviso +18 entre la máscara del latigazo y el visor; el personaje queda desenfocado hasta aceptar */
-#emberlash .ch{transition:filter .6s}
-#emberlash.em-bloq .ch{filter:blur(28px) saturate(.8)}
+/* mientras está bloqueado, el lienzo muestra un fotograma ya desenfocado (pintado una sola vez); al aceptar se revela con una transición corta */
+#emberlash .ch.em-revela{animation:emRevela .6s ease-out}
+@keyframes emRevela{from{filter:blur(28px) saturate(.8)}to{filter:blur(0) saturate(1)}}
 #emberlash.em-bloq .info{visibility:hidden}
 #emberlash .em-gate{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:max(4vw,16px);transition:opacity .4s,visibility 0s .4s}
 #emberlash:not(.em-bloq) .em-gate{opacity:0;visibility:hidden;pointer-events:none}
@@ -1057,8 +1058,17 @@ const EMSEQ=(()=>{
  const SETS={escritorio:{w:1348,h:1415,x:0},celular:{w:1348,h:1415,x:175}};
  let set,img,shown,want=F0,started;
  const src=i=>`img/emberlash-seq/${set}/${String(i).padStart(3,'0')}.webp?v=5`;
- const pick=()=>{set=mq.matches?'celular':'escritorio';img=new Array(N);shown=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
- const paint=i=>{let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
+ const pick=()=>{set=mq.matches?'celular':'escritorio';img=new Array(N);shown=-1;bloq=-1;started=false;cv.width=SETS[set].w;cv.height=SETS[set].h;cv.dataset.set=set};
+ const sec=document.getElementById('emberlash');let bloq=-1;
+ /* behind the 18+ notice: one frame blurred once, at quarter size, into the canvas (a live CSS blur re-ran on every scroll frame) */
+ const paintBloq=()=>{const im=img[F0];if(!im||!im.complete||!im.naturalWidth||bloq===F0)return;bloq=F0;shown=-1;
+  const W=cv.width,H=cv.height,q=4,t=document.createElement('canvas');t.width=Math.ceil(W/q);t.height=Math.ceil(H/q);const tg=t.getContext('2d');
+  const r=W/Math.max(1,cv.getBoundingClientRect().width||W*.66); // canvas px per CSS px
+  if('filter' in tg){tg.filter=`blur(${(28*r/q).toFixed(1)}px) saturate(.8)`;tg.drawImage(im,SETS[set].x/q,0,im.naturalWidth/q,im.naturalHeight/q)}
+  else{const u=document.createElement('canvas');u.width=Math.ceil(W/32);u.height=Math.ceil(H/32);u.getContext('2d').drawImage(im,SETS[set].x/32,0,im.naturalWidth/32,im.naturalHeight/32);tg.imageSmoothingQuality='high';tg.drawImage(u,0,0,t.width,t.height)}
+  g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(t,0,0,W,H)};
+ const paint=i=>{if(sec.classList.contains('em-bloq')){paintBloq();return}bloq=-1;
+  let k=i,d=0;while(d<N&&!(img[k]&&img[k].complete&&img[k].naturalWidth)){d++;k=(i+d)%N} // nearest loaded frame
   const im=img[k];if(!im||!im.complete||!im.naturalWidth||k===shown)return;
   const dir=shown<0||(k-shown+N)%N<N/2?1:-1;shown=k; // which way the finger is turning her
   g.clearRect(0,0,cv.width,cv.height);g.drawImage(im,SETS[set].x,0);
@@ -1070,6 +1080,10 @@ const EMSEQ=(()=>{
   for(let c=0;c<6;c++)pump()};
  pick();
  mq.addEventListener('change',()=>{pick();load()});
+ /* the notice is accepted (or shown again): redraw sharp with a short reveal, or blurred */
+ new MutationObserver(()=>{const b=sec.classList.contains('em-bloq');bloq=-1;shown=-1;
+  if(!b){cv.classList.remove('em-revela');void cv.offsetWidth;cv.classList.add('em-revela')}paint(want)}).observe(sec,{attributes:true,attributeFilter:['class']});
+ cv.addEventListener('animationend',()=>cv.classList.remove('em-revela'));
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(document.getElementById('emberlash'));
  /* f: 0..1 → one full turn from the front back to the front */
  return{N,src,go:f=>{want=(F0+Math.round(Math.max(0,Math.min(1,f))*N))%N;paint(want)},load};
