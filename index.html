@@ -1407,7 +1407,10 @@ if(!reduce){
    if(on&&!window.__heroFaded){
     const t=(now-t0)/1000;
     const bar=playing?Math.floor((song.currentTime-SONG_OFF_D)/SONG_BAR_D):Math.floor(t/2.5);
-    if(bar!==lastBar){if(lastBar!==-1){from=pos;to=Math.round(pos)+1;tStart=t;dur=playing?.62:.85}lastBar=bar}
+    /* a new roll only starts while the hero sits still at the top: starting one while the portal opens or closes (above all on the
+       way back up, when the drum wakes up) made the phone redraw the blurred words in the middle of that transition */
+    const rest=(window.__heroP||0)<.005;
+    if(bar!==lastBar&&(rest||lastBar===-1)){if(lastBar!==-1){from=pos;to=Math.round(pos)+1;tStart=t;dur=playing?.62:.85}lastBar=bar}
     if(t-tStart<dur+.05&&to!==from){pos=from+(to-from)*ease(Math.min(1,(t-tStart)/dur));dirty=true}
     if(dirty){render();dirty=false}
    }
@@ -1659,9 +1662,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    onUpdate:self=>{
     /* on the way back up, the hidden layers come back (still fully transparent) and the video restarts right at the
        start of the return, so the phone has prepared them before the circle starts closing instead of all at once */
-    const up=self.direction<0;
+    const up=self.direction<0;window.__heroP=self.progress;
     {const p=self.progress;nameEl.classList.toggle('fly',p>.02);heroEl.classList.toggle('hgone',up?p>.97:p>.74);if(!fineP)heroEl.classList.toggle('hdone',up?p>.998:p>.985)}
-    const f=self.progress>(up?.97:.75);if(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
+    const f=self.progress>(up?(fineP?.97:.6):.75); // phones: the video wakes up a little later on the way back, after the circle has started closing, so its decoder doesn't start in the same frames as that transitionif(f!==!!window.__heroFaded){window.__heroFaded=f;if(f)hv.pause();else if(hv.src&&!reduce){const p=hv.play();p&&p.catch(()=>{})}}}}})
   .fromTo('.portal',{'--po':0},{'--po':1,ease:'none',immediateRender:false},0)
   /* phones: the logo and the photo are moved and faded through their own transform/opacity, not through CSS variables on
      the parent: a variable change makes the phone re-check every element inside (the logo's SVG has hundreds) on every frame */
