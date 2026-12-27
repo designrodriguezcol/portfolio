@@ -1829,7 +1829,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    ST.getAll().forEach(s=>{const t=s.trigger;if(!t)return;const k=t.id||(t.classList&&t.classList.contains('hero-wrap')?'hero-wrap':'');
     if(!BEATS[k]||!s.animation)return;const d=s.animation.duration()||1,Y=x=>Math.round(s.start+(x/d)*(s.end-s.start));
     pins.push({k,a:s.start,b:s.end,ys:BEATS[k].map(Y)});
-    Object.entries(SLOW[k]||{}).forEach(([i,ms])=>slow.push({a:Y(BEATS[k][i-1]),b:Y(BEATS[k][i]),ms,out:!!LAUNCH[k]}))});
+    Object.entries(SLOW[k]||{}).forEach(([i,ms])=>slow.push({k,a:Y(BEATS[k][i-1]),b:Y(BEATS[k][i]),ms,out:!!LAUNCH[k]}))});
    const tops=FREE.map(id=>{const e=document.getElementById(id);return e?Math.max(0,e.getBoundingClientRect().top+scrollY+offs(id)):null});
    /* free scrolling: Arte digital (until Stele pins), and from Servicios through Redes sociales to the end */
   const pa=k=>{const p=pins.find(p=>p.k===k);return p?p.a:null};
@@ -1846,17 +1846,17 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   build();ST.addEventListener('refresh',build);addEventListener('load',()=>setTimeout(build,300));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,soft=t=>-(Math.cos(Math.PI*t)-1)/2,outSoft=t=>Math.sin(t*Math.PI/2);
   let moving=false,raf=0,endAt=0,trip=0,origin=0,dirNow=0,native=false;
-  let goal=0,tStart=0,tMs=0,lastAcc=0;
+  let goal=0,tStart=0,tMs=0,lastAcc=0,seg='';const NOACC={expresito:1}; // NOACC: travels that keep their pace (Expresito's turn is meant to be watched)
   const go=(y,fast)=>{const from=scrollY,dist=Math.abs(y-from);if(dist<2)return;if(!fast)origin=from;moving=true;native=false;dirNow=Math.sign(y-from);
    const sl=slow.find(s=>Math.abs(Math.min(from,y)-s.a)<12&&Math.abs(Math.max(from,y)-s.b)<12);
    const ms=fast||(matchMedia('(prefers-reduced-motion: reduce)').matches?250:sl?sl.ms:Math.min(2400,800+dist*.25)),ez=fast||sl&&sl.out?outSoft:sl?soft:ease;
-   goal=y;tStart=performance.now();tMs=ms;
+   goal=y;tStart=performance.now();tMs=ms;if(!fast)seg=sl?sl.k:'';
    const id=++trip,done=()=>{if(id!==trip)return;moving=false;endAt=performance.now()};const l=window.__lenis;
    if(l){l.scrollTo(y,{duration:ms/1000,easing:ez,lock:true,force:true,onComplete:done});setTimeout(done,ms+400);return}
    cancelAnimationFrame(raf);const t0=performance.now();
    const step=t=>{if(id!==trip)return;const p=Math.min(1,(t-t0)/ms);window.scrollTo(0,from+(y-from)*ez(p));if(p<1)raf=requestAnimationFrame(step);else done()};raf=requestAnimationFrame(step)};
   /* each push in the same direction while travelling cuts what is left of the travel to 55%, continuing at full speed */
-  const accel=()=>{const now=performance.now();if(now-lastAcc<140)return;const left=tMs-(now-tStart);if(left<220)return;lastAcc=now;go(goal,Math.max(200,left*.55))};
+  const accel=()=>{if(NOACC[seg])return;const now=performance.now();if(now-lastAcc<140)return;const left=tMs-(now-tStart);if(left<220)return;lastAcc=now;go(goal,Math.max(200,left*.55))};
   const next=dir=>{const y=scrollY;
    /* mid-travel: the opposite direction turns back to where it came from; the same direction speeds the change up */
    if(moving){if(dir!==dirNow)go(origin);else accel();return}
