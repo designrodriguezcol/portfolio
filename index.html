@@ -1597,12 +1597,18 @@ function introRun(){
   document.querySelectorAll('#social video').forEach(vid);
   if(window.__heroStart){window.__heroStart();vid(hv)}
   if(document.fonts)add(document.fonts.ready);
+  /* the bear behind the portal is decoded now, during the loader, instead of the first time the circle opens */
+  {const b=document.querySelector('#heroArt img');if(b&&b.decode)add(new Promise(r=>{const go=()=>b.decode().catch(()=>{}).then(r);b.complete?go():b.addEventListener('load',go,{once:true});setTimeout(r,8000)}))}
   return{get p(){return total?done/total:1}}})();
  const tl=gsap.timeline({paused:true});
  const t0=performance.now();let shown=0;
  const pull=()=>{const el=performance.now()-t0,tgt=el>15000?1:Math.min(PRE.p,el/1500);shown+=(tgt-shown)*.1;if(tgt>=1&&shown>.996)shown=1;
   cnt.textContent=Math.round(shown*100);lm.style.strokeDashoffset=1-shown;
-  if(shown>=1){gsap.ticker.remove(pull);tl.play()}};
+  if(shown>=1){gsap.ticker.remove(pull);
+   /* while the loader still covers everything, the portal is drawn fully open for a few frames so the phone paints the whole bear
+      once (with the small circle it only painted the middle, and the rest had to be painted while the circle was opening) */
+   const pe=document.querySelector('.portal');if(pe){pe.style.clipPath='none';requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{pe.style.clipPath=''})))}
+   tl.play()}};
  gsap.ticker.add(pull);
  tl
   .to('#load .lm',{fillOpacity:1,duration:.4})
