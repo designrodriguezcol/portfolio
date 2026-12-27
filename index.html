@@ -1026,11 +1026,11 @@ const SOCIAL=[
  document.getElementById('soRow1').innerHTML=row(r1);
  document.getElementById('soRow2').innerHTML=row(r2);
  document.getElementById('soRow2').removeAttribute('aria-hidden');
- /* reel previews only play while the section is on screen */
+ /* reel previews only play while they are on screen */
  const vids=[...document.querySelectorAll('#social video')];
  new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();
   vids.forEach(v=>{const u=v.dataset.poster;if(!u)return;v.classList.add('lz');const im=new Image();im.onload=im.onerror=()=>{v.poster=u;requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('lzd')))};im.src=u})},{rootMargin:'120% 0px'}).observe(document.getElementById('social'));
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()})),{rootMargin:'200px 0px'}).observe(document.getElementById('social'));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{rootMargin:'100px'});vids.forEach(v=>io.observe(v))} // each preview plays only while it is actually on screen (the rows are wider than the window)
 }
 {const t=document.querySelector('#expresito .ttl');t.innerHTML='<span class="ln" aria-hidden="true">'+[...t.textContent].map(c=>`<span>${c}</span>`).join('')+'</span>'}
 /* Expresito: 178-frame render sequence painted on a canvas, driven by scroll */
