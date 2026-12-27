@@ -1830,16 +1830,20 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   build();ST.addEventListener('refresh',build);addEventListener('load',()=>setTimeout(build,300));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,soft=t=>-(Math.cos(Math.PI*t)-1)/2,outSoft=t=>Math.sin(t*Math.PI/2);
   let moving=false,raf=0,endAt=0,trip=0,origin=0,dirNow=0,native=false;
-  const go=y=>{const from=scrollY,dist=Math.abs(y-from);if(dist<2)return;moving=true;origin=from;native=false;dirNow=Math.sign(y-from);
+  let goal=0,tStart=0,tMs=0,lastAcc=0;
+  const go=(y,fast)=>{const from=scrollY,dist=Math.abs(y-from);if(dist<2)return;if(!fast)origin=from;moving=true;native=false;dirNow=Math.sign(y-from);
    const sl=slow.find(s=>Math.abs(Math.min(from,y)-s.a)<12&&Math.abs(Math.max(from,y)-s.b)<12);
-   const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?250:sl?sl.ms:Math.min(2400,800+dist*.25),ez=sl?(sl.out?outSoft:soft):ease;
+   const ms=fast||(matchMedia('(prefers-reduced-motion: reduce)').matches?250:sl?sl.ms:Math.min(2400,800+dist*.25)),ez=fast||sl&&sl.out?outSoft:sl?soft:ease;
+   goal=y;tStart=performance.now();tMs=ms;
    const id=++trip,done=()=>{if(id!==trip)return;moving=false;endAt=performance.now()};const l=window.__lenis;
    if(l){l.scrollTo(y,{duration:ms/1000,easing:ez,lock:true,force:true,onComplete:done});setTimeout(done,ms+400);return}
    cancelAnimationFrame(raf);const t0=performance.now();
    const step=t=>{if(id!==trip)return;const p=Math.min(1,(t-t0)/ms);window.scrollTo(0,from+(y-from)*ez(p));if(p<1)raf=requestAnimationFrame(step);else done()};raf=requestAnimationFrame(step)};
+  /* each push in the same direction while travelling cuts what is left of the travel to 55%, continuing at full speed */
+  const accel=()=>{const now=performance.now();if(now-lastAcc<140)return;const left=tMs-(now-tStart);if(left<220)return;lastAcc=now;go(goal,Math.max(200,left*.55))};
   const next=dir=>{const y=scrollY;
-   /* mid-travel: the opposite direction turns back to where it came from (useful during the slow turns); the same one waits */
-   if(moving){if(dir!==dirNow)go(origin);return}
+   /* mid-travel: the opposite direction turns back to where it came from; the same direction speeds the change up */
+   if(moving){if(dir!==dirNow)go(origin);else accel();return}
    let t;if(dir>0)t=stops.find(s=>s>y+8);else for(let i=stops.length-1;i>=0;i--)if(stops[i]<y-8){t=stops[i];break}
    if(t!=null)go(t)};
   /* inside a free section the page scrolls freely; a gesture that would leave it travels to its edge instead */
@@ -1858,8 +1862,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    const dir=dy>0?1:-1,l=window.__lenis,y=l?l.targetScroll:scrollY;
    if(!moving&&free(dir,y)){if(!leave(dir,y+dy))return;e.preventDefault();e.stopPropagation();go(dir>0?zone.b:zone.a);lastW=performance.now();return}
    e.preventDefault();e.stopPropagation();const now=performance.now(),mag=Math.abs(dy),gap=now-lastW;lastW=now;
-   const fresh=gap>160||mag>lastMag*1.6&&mag>12;lastMag=mag;
-   if(Math.abs(dy)<2||!fresh&&(moving||now-endAt<900))return;next(dir)},{passive:false,capture:true});
+   const fresh=gap>160||mag>lastMag*1.6&&mag>12,spin=mag>=50&&gap>30&&mag>=lastMag;lastMag=mag;
+   if(Math.abs(dy)<2)return;
+   if(moving){if(dir===dirNow?(fresh||spin)&&now-tStart>200:fresh)next(dir);return}
+   if(!fresh&&now-endAt<900)return;next(dir)},{passive:false,capture:true});
   /* keys */
   addEventListener('keydown',e=>{if(blocked()||e.altKey||e.ctrlKey||e.metaKey)return;const a=document.activeElement;
    if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
