@@ -1648,7 +1648,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   heroTrig={trigger:wrap,start:'top top',end:()=>'+='+Math.round(innerHeight*1.25)}}
  gsap.timeline({onUpdate:()=>{const po=parseFloat(gsap.getProperty('.portal','--po'))||0,r=PG.cr+po*(PG.rx-PG.cr),open=r>=PG.far,ps=r/PG.rx;
    portalEl.classList.toggle('popen',open);if(!fineP){portalEl.classList.toggle('pscale',!open&&ps>.3);if(!open&&ps>.3)portalEl.style.setProperty('--ps',ps.toFixed(5))}}, /* follows the animated circle, not the raw scroll */
-  scrollTrigger:{...heroTrig,scrub:SCR(1),
+  scrollTrigger:{...heroTrig,scrub:SCR(.6),
    /* once the background has faded out, stop the video and the skills drum: nobody sees them, the phone shouldn't pay for them */
    onUpdate:self=>{
     /* on the way back up, the hidden layers come back (still fully transparent) and the video restarts right at the
@@ -1798,14 +1798,14 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* section-by-section scrolling: each wheel notch, swipe or key press travels to the next stop instead of scrolling freely.
     Stops are the start of each section plus the key moments inside the pinned projects (computed from their own
     timelines, so they follow any layout); the scrubbed animations play by themselves during each travel.
-    Arte digital and Servicios are the exception: once inside, they scroll freely, and leaving them hands back to the stops. */
+    Arte digital, Servicios and Redes sociales are the exception: once inside, they scroll freely, and leaving them hands back to the stops. */
  (()=>{
   const ST=window.ScrollTrigger;if(!ST)return;
   const vh=()=>innerHeight,maxY=()=>document.documentElement.scrollHeight-innerHeight;
   /* key moments, in each pinned timeline's own seconds */
-  const BEATS={'hero-wrap':[0],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.05],social:[0,.25,.5]};
+  const BEATS={'hero-wrap':[0,.28],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.05],social:[0]};
   /* slow travels (ms) so the turns can be enjoyed: arriving at beat i of that project, or leaving it backwards */
-  const SLOW={expresito:{1:6000},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
+  const SLOW={'hero-wrap':{1:1500},expresito:{1:6000},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
   const FREE=['about','works','services','contact'];
   const offs=id=>id==='about'?-Math.round(vh()*.2):-Math.round(Math.max(96,vh()*.1));
   let stops=[],slow=[],zones=[];
@@ -1815,9 +1815,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     pins.push({k,a:s.start,b:s.end,ys:BEATS[k].map(Y)});
     Object.entries(SLOW[k]||{}).forEach(([i,ms])=>slow.push({a:Y(BEATS[k][i-1]),b:Y(BEATS[k][i]),ms,out:!!LAUNCH[k]}))});
    const tops=FREE.map(id=>{const e=document.getElementById(id);return e?Math.max(0,e.getBoundingClientRect().top+scrollY+offs(id)):null});
-   /* free scrolling: Arte digital (until Stele pins) and Servicios (until Redes pins) */
+   /* free scrolling: Arte digital (until Stele pins), and from Servicios through Redes sociales to the end */
   const pa=k=>{const p=pins.find(p=>p.k===k);return p?p.a:null};
-  zones=[[tops[1],pa('stele')],[tops[2],pa('social')]].filter(([a,b])=>a!=null&&b!=null&&b>a).map(([a,b])=>({a:Math.round(a),b:Math.round(b)}));
+  zones=[[tops[1],pa('stele')],[tops[2],pa('social')],[pa('social'),maxY()]].filter(([a,b])=>a!=null&&b!=null&&b>a).map(([a,b])=>({a:Math.round(a),b:Math.round(b)}))
+   .reduce((m,z)=>{const l=m[m.length-1];if(l&&z.a-l.b<4)l.b=Math.max(l.b,z.b);else m.push(z);return m},[]); // touching zones join into one
    let ys=[0,...pins.flatMap(p=>p.ys),...tops.filter(y=>y!=null),maxY()].map(y=>Math.round(Math.min(maxY(),Math.max(0,y)))).map(y=>maxY()-y<vh()*.3?maxY():y).sort((a,b)=>a-b);
    const inPin=y=>pins.some(p=>y>=p.a-2&&y<=p.b+2);
    /* free content taller than a screen gets intermediate stops, so nothing is skipped */
