@@ -1798,29 +1798,31 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  /* section-by-section scrolling: each wheel notch, swipe or key press travels to the next stop instead of scrolling freely.
     Stops are the start of each section plus the key moments inside the pinned projects (computed from their own
     timelines, so they follow any layout); the scrubbed animations play by themselves during each travel.
-    Arte digital is the exception: once inside, it scrolls freely, and leaving it hands back to the stops. */
+    Arte digital and Servicios are the exception: once inside, they scroll freely, and leaving them hands back to the stops. */
  (()=>{
   const ST=window.ScrollTrigger;if(!ST)return;
   const vh=()=>innerHeight,maxY=()=>document.documentElement.scrollHeight-innerHeight;
   /* key moments, in each pinned timeline's own seconds */
   const BEATS={'hero-wrap':[0],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.05],social:[0,.25,.5]};
   /* slow travels (ms) so the turns can be enjoyed: arriving at beat i of that project, or leaving it backwards */
-  const SLOW={expresito:{1:6000},emberlash:{2:5500}};
+  const SLOW={expresito:{1:6000},emberlash:{2:4000}};
   const FREE=['about','works','services','contact'];
   const offs=id=>id==='about'?-Math.round(vh()*.2):-Math.round(Math.max(96,vh()*.1));
-  let stops=[],slow=[],zone=null;
+  let stops=[],slow=[],zones=[];
   const build=()=>{const pins=[];slow=[];
    ST.getAll().forEach(s=>{const t=s.trigger;if(!t)return;const k=t.id||(t.classList&&t.classList.contains('hero-wrap')?'hero-wrap':'');
     if(!BEATS[k]||!s.animation)return;const d=s.animation.duration()||1,Y=x=>Math.round(s.start+(x/d)*(s.end-s.start));
     pins.push({k,a:s.start,b:s.end,ys:BEATS[k].map(Y)});
     Object.entries(SLOW[k]||{}).forEach(([i,ms])=>slow.push({a:Y(BEATS[k][i-1]),b:Y(BEATS[k][i]),ms}))});
    const tops=FREE.map(id=>{const e=document.getElementById(id);return e?Math.max(0,e.getBoundingClientRect().top+scrollY+offs(id)):null});
-   const st=pins.find(p=>p.k==='stele');zone=tops[1]!=null&&st?{a:Math.round(tops[1]),b:Math.round(st.a)}:null; // Arte digital: free scrolling
+   /* free scrolling: Arte digital (until Stele pins) and Servicios (until Redes pins) */
+  const pa=k=>{const p=pins.find(p=>p.k===k);return p?p.a:null};
+  zones=[[tops[1],pa('stele')],[tops[2],pa('social')]].filter(([a,b])=>a!=null&&b!=null&&b>a).map(([a,b])=>({a:Math.round(a),b:Math.round(b)}));
    let ys=[0,...pins.flatMap(p=>p.ys),...tops.filter(y=>y!=null),maxY()].map(y=>Math.round(Math.min(maxY(),Math.max(0,y)))).map(y=>maxY()-y<vh()*.3?maxY():y).sort((a,b)=>a-b);
    const inPin=y=>pins.some(p=>y>=p.a-2&&y<=p.b+2);
    /* free content taller than a screen gets intermediate stops, so nothing is skipped */
    const out=[];ys.forEach(y=>{const l=out[out.length-1];if(l!=null&&y-l<40)return;
-    if(l!=null&&!inPin(l)&&!(zone&&l===zone.a)&&y-l>vh()*1.15){const n=Math.ceil((y-l)/(vh()*.8));for(let i=1;i<n;i++)out.push(Math.round(l+(y-l)*i/n))}out.push(y)});
+    if(l!=null&&!inPin(l)&&!zones.some(z=>z.a===l)&&y-l>vh()*1.15){const n=Math.ceil((y-l)/(vh()*.8));for(let i=1;i<n;i++)out.push(Math.round(l+(y-l)*i/n))}out.push(y)});
    stops=out};
   build();ST.addEventListener('refresh',build);addEventListener('load',()=>setTimeout(build,300));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,soft=t=>-(Math.cos(Math.PI*t)-1)/2;
@@ -1837,10 +1839,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    if(moving){if(dir!==dirNow)go(origin);return}
    let t;if(dir>0)t=stops.find(s=>s>y+8);else for(let i=stops.length-1;i>=0;i--)if(stops[i]<y-8){t=stops[i];break}
    if(t!=null)go(t)};
-  /* inside Arte digital the page scrolls freely; a gesture that would leave it travels to its edge instead */
-  const free=(dir,y)=>zone&&(dir>0?y>=zone.a-2&&y<zone.b-2:y>zone.a+2&&y<=zone.b+2);
+  /* inside a free section the page scrolls freely; a gesture that would leave it travels to its edge instead */
+  let zone=null;const free=(dir,y)=>!!(zone=zones.find(z=>dir>0?y>=z.a-2&&y<z.b-2:y>z.a+2&&y<=z.b+2));
   const leave=(dir,to)=>dir>0?to>=zone.b:to<=zone.a;
-  window.__pasos={next,go,stops:()=>stops,zone:()=>zone,build,moving:()=>moving};
+  window.__pasos={next,go,stops:()=>stops,zones:()=>zones,build,moving:()=>moving};
   /* when not to take over: a dialog, the lightbox or the phone menu is open, or the finger/wheel is inside something that scrolls on its own */
   const blocked=()=>{const r=document.documentElement,l=window.__lenis;
    return r.classList.contains('lb-open')||r.classList.contains('pol-abierta')||!!document.querySelector('.mm.on')||(l&&l.isStopped)};
@@ -1863,7 +1865,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    if(!dn&&!up)return;if(k===' '&&a&&/^(BUTTON|A)$/.test(a.tagName))return;
    if(!moving&&(k==='ArrowDown'||k==='ArrowUp')&&free(dn?1:-1,scrollY)&&!leave(dn?1:-1,scrollY+(dn?60:-60)))return;
    e.preventDefault();if(!moving&&free(dn?1:-1,scrollY))go(dn?zone.b:zone.a);else next(dn?1:-1)},{capture:true});
-  /* touch: a vertical swipe is one step; sideways swipes, scrollable boxes and Arte digital keep native scrolling */
+  /* touch: a vertical swipe is one step; sideways swipes, scrollable boxes and the free sections keep native scrolling */
   let sx=0,sy=0,axis=0,tracking=false;
   addEventListener('touchstart',e=>{if(e.touches.length!==1||blocked()){tracking=false;return}tracking=true;axis=0;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true,capture:true});
   addEventListener('touchmove',e=>{if(!tracking)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
@@ -1872,7 +1874,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
    if(axis===1||moving&&axis!==2&&axis!==3)e.preventDefault()},{passive:false,capture:true});
   addEventListener('touchend',e=>{if(!tracking)return;tracking=false;if(axis!==1)return;const dy=e.changedTouches[0].clientY-sy;
    if(Math.abs(dy)>30)next(dy<0?1:-1)},{capture:true});
-  /* a native flick out of Arte digital settles on its edge instead of drifting into the next scene */
+  /* a native flick out of a free section settles on its edge instead of drifting into the next scene */
   addEventListener('scroll',()=>{if(!native||moving||!zone)return;const y=scrollY;
    if(y>zone.b+4){native=false;go(zone.b)}else if(y<zone.a-4){native=false;go(zone.a)}},{passive:true});
  })();
