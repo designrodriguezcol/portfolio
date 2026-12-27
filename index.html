@@ -1802,7 +1802,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   /* key moments, in each pinned timeline's own seconds */
   const BEATS={'hero-wrap':[0],stele:[0,1,1.75,2.45,3.15,3.85],expresito:[0,2.72],fia:[0,.8,1.6,2.5,3.4,3.75],emberlash:[0,.75,2.25],social:[0]};
   /* slow travels (ms) so the turns can be enjoyed: arriving at beat i of that project, or leaving it backwards */
-  const SLOW={expresito:{1:6000},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
+  const SLOW={expresito:{1:7500},emberlash:{2:4000}},LAUNCH={emberlash:1}; // LAUNCH: the turn starts at full speed (no slow start) and only eases at the end
   const FREE=['about','works','services','contact'];
   const offs=id=>id==='about'?-Math.round(vh()*.2):-Math.round(Math.max(96,vh()*.1));
   let stops=[],slow=[],zones=[];
